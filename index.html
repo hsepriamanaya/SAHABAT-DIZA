@@ -50,8 +50,8 @@ async function auth(a){msg("Memproses...");try{
 }catch(e){msg("Tidak ada koneksi. Coba lagi.")}}
 
 function menu(){const c=S.masters.cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;$("#app").innerHTML=`<div class=c><div class=top><span>${esc(S.profil.nama)}</span><a onclick=keluar()>Keluar</a></div>
-<h2>Menu SAP</h2><button class=m onclick="form('hazard')">Hazard report</button>
-<button class=m onclick="form('safetytalk')">Safety talk/P5M</button><button class=m onclick="form('inspeksi')">Inspeksi</button><button class=m onclick="form('observasi')">Observasi</button>
+<h2>Menu SAP</h2><button class=m onclick="bukaForm('hazard')">Hazard report</button>
+<button class=m onclick="bukaForm('safetytalk')">Safety talk/P5M</button><button class=m onclick="bukaForm('inspeksi')">Inspeksi</button><button class=m onclick="bukaForm('observasi')">Observasi</button>
 <button class="m sos" onclick=kontak()>Emergency call</button>${g?`<a class=m href="${esc(g)}" target=_blank rel=noopener>Graphic</a>`:`<button class=m disabled>Graphic (belum diatur)</button>`}<a class=m href="${esc(f)}" target=_blank rel=noopener>Follow up</a><p id=q></p></div>`;
  Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();save()}}).catch(()=>{})}
 function kontak(){const K=S.masters.kontak||[];$("#app").innerHTML=`<div class=c><a onclick=menu()>‹ Kembali</a><h2>Emergency call</h2>${K.length?K.map(k=>`<a class="m sos" href="tel:${esc(k[1].replace(/[^0-9+]/g,""))}">${esc(k[0])}<br><small>${esc(k[1])} ${esc(k[2])}</small></a>`).join(""):"<p>Belum ada kontak darurat. Admin HSE mengisinya di tab KONTAK DARURAT.</p>"}</div>`}
@@ -102,7 +102,7 @@ function pad(c){const g=c.getContext("2d");clr();g.lineWidth=3;g.lineCap="round"
  const P=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
  c.onpointerdown=e=>{on=1;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...P(e))};
  c.onpointermove=e=>{if(on){g.lineTo(...P(e));g.stroke();c.dataset.d=1}};c.onpointerup=()=>on=0}
-function form(n){cur=n;const F=FORMS[n];$("#app").innerHTML=`<form class=c onsubmit="kirimF(event,'${n}')"><a onclick=menu()>‹ Kembali</a><h2>${F.t}</h2><small>${esc(S.profil.nama)} · NIK ${esc(S.profil.nik)} · ${esc(S.profil.jabatan)}</small>${F.f.map(fld).join("")}${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<button class=go>Kirim laporan</button><p id=msg></p></form>`;
+function bukaForm(n){cur=n;const F=FORMS[n];$("#app").innerHTML=`<form class=c onsubmit="kirimF(event,'${n}')"><a onclick=menu()>‹ Kembali</a><h2>${F.t}</h2><small>${esc(S.profil.nama)} · NIK ${esc(S.profil.nik)} · ${esc(S.profil.jabatan)}</small>${F.f.map(fld).join("")}${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<button class=go>Kirim laporan</button><p id=msg></p></form>`;
  const f=$("form");f.addEventListener("input",upd);f.addEventListener("change",upd);
  F.f.forEach(x=>{if(x.d)$("#f_"+x.k).value=x.d()});pad($("#f_ttd"));if(n=="inspeksi")tmb();upd()}
 async function kirimF(e,n){e.preventDefault();const b=$("button.go"),tt=$("#f_ttd");
