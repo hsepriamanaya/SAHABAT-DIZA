@@ -52,7 +52,7 @@ async function auth(a){msg("Memproses...");try{
 function menu(){const c=S.masters.cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;$("#app").innerHTML=`<div class=c><div class=top><span>${esc(S.profil.nama)}</span><a onclick=keluar()>Keluar</a></div>
 <h2>Menu SAP</h2><button class=m onclick="bukaForm('hazard')">Hazard report</button>
 <button class=m onclick="bukaForm('safetytalk')">Safety talk/P5M</button><button class=m onclick="bukaForm('inspeksi')">Inspeksi</button><button class=m onclick="bukaForm('observasi')">Observasi</button>
-<button class="m sos" onclick=kontak()>Emergency call</button>${g?`<a class=m href="${esc(g)}" target=_blank rel=noopener>Graphic</a>`:`<button class=m disabled>Graphic (belum diatur)</button>`}<a class=m href="${esc(f)}" target=_blank rel=noopener>Follow up</a><p id=q></p></div>`;
+<button class="m sos" onclick=kontak()>Emergency call</button>${g?`<a class=m href="${esc(g)}" target=_blank rel=noopener>Graphic</a>`:`<button class=m disabled>Graphic (belum diatur)</button>`}<a class=m href="${esc(f)}" target=_blank rel=noopener>Follow up</a><p id=q></p>${Q().length?`<a onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}</div>`;
  Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();save()}}).catch(()=>{})}
 function kontak(){const K=S.masters.kontak||[];$("#app").innerHTML=`<div class=c><a onclick=menu()>‹ Kembali</a><h2>Emergency call</h2>${K.length?K.map(k=>`<a class="m sos" href="tel:${esc(k[1].replace(/[^0-9+]/g,""))}">${esc(k[0])}<br><small>${esc(k[1])} ${esc(k[2])}</small></a>`).join(""):"<p>Belum ada kontak darurat. Admin HSE mengisinya di tab KONTAK DARURAT.</p>"}</div>`}
 function keluar(){localStorage.removeItem("sahabat");Object.keys(S).forEach(k=>delete S[k]);login()}
@@ -116,12 +116,14 @@ try{const f={},fl=k=>Promise.all([...($("#f_"+k)?.disabled?[]:$("#f_"+k)?.files|
  if(n=="hazard"){const T=v("kategori")[0]=="T";f.tta=T?f.sub:[];f.kta=T?[]:f.sub;delete f.sub}
  setQ([...Q(),{action:"sahabatForm",form:n,id:newId(),fotos:await fl("foto"),fotos2:await fl("foto2"),fotoc:await fl("fotoc"),ttd:tt.toDataURL("image/png"),f}]);
  if(await kirimAntrian()===false)return;
- menu();$("#q").textContent=Q().length?"Tersimpan di HP. Akan dikirim otomatis saat ada sinyal.":"Laporan terkirim."
+ menu();$("#q").textContent=Q().length?(galat?"Belum terkirim: "+galat:"Tersimpan di HP. Akan dikirim otomatis saat ada sinyal."):"Laporan terkirim."
 }catch(x){msg("Gagal: "+x.message);b.disabled=false}}
 
-async function kirimAntrian(){for(const j of Q()){try{const r=await post({action:"sahabatHazard",token:S.token,...j});
+let galat="";
+async function kirimAntrian(){galat="";for(const j of Q()){try{const r=await post({action:"sahabatHazard",token:S.token,...j});
  if(r.auth===false){login();return false}
- if(!r.success)break;setQ(Q().filter(x=>x.id!=j.id))}catch(e){break}}return true}
+ if(!r.success){galat=r.message||"server menolak laporan";break}setQ(Q().filter(x=>x.id!=j.id))}catch(e){galat=e instanceof SyntaxError?"respons server tidak valid (cek deploy Apps Script)":"";break}}
+ const e=$("#q");if(e&&Q().length)e.textContent=galat?"Belum terkirim: "+galat:"Menunggu sinyal. Laporan akan dikirim otomatis.";return true}
 addEventListener("online",()=>S.token&&kirimAntrian());
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 S.token&&S.profil&&S.masters?(menu(),kirimAntrian()):login();
