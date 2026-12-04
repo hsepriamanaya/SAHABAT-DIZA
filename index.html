@@ -4,26 +4,65 @@
 <meta name="theme-color" content="#0b3a7e"><link rel="manifest" href="manifest.json">
 <title>SAHABAT</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.4 system-ui,sans-serif;background:linear-gradient(#cdeef7,#e8f7fb);color:#0b2a5b;min-height:100vh}
-.c{max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
-h1{margin:16px 0 0;font-size:2.6rem;color:#0b3a7e}
-h2{margin:4px 0;padding:10px;border-radius:26px;background:#0b0b8a;color:#fff;text-align:center;font-size:1.3rem;font-weight:500}
-p{margin:0}a{color:#0b3a7e;font-weight:600;cursor:pointer}
-label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem}
-input,select,textarea{font:inherit;padding:11px;border:1px solid #8fc4d3;border-radius:10px;background:#fff;color:inherit}
-textarea{min-height:84px}
-button,.m{font:inherit;font-weight:600;padding:14px;border:3px solid #4de3c8;border-radius:14px;background:#fff;color:#0b2a5b;text-align:center;text-decoration:none}
-button.s{border-color:#8fc4d3}button:disabled{opacity:.5}
-.k{flex-direction:row;align-items:center;gap:8px;font-weight:400;font-size:1rem}
-#sub{display:flex;flex-direction:column;gap:8px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.top{display:flex;justify-content:space-between;font-size:.9rem}
-.r{padding:8px;border-radius:8px;text-align:center;color:#fff;font-weight:700}.rh{background:#c62828}.rm{background:#b26a00}.rl{background:#2e7d32}
-.tm{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid #8fc4d3;border-radius:12px}
-.sos{border-color:#c62828}small{font-weight:400}
-[hidden]{display:none!important}canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1px solid #8fc4d3;border-radius:10px;touch-action:none}
-:focus-visible{outline:3px solid #0b3a7e;outline-offset:2px}
+:root{--navy:#0B2559;--blue:#1747A8;--teal:#12B5A6;--tl:#E3F8F5;--bg:#F2F5FA;--ink:#0F1B33;--mut:#5B6B85;--line:#DAE1ED;--red:#D92D20;--amb:#F79009;--grn:#12B76A}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none;cursor:pointer}p{margin:0}h1,h2,h3{margin:0}small{color:var(--mut);font-size:12.5px}[hidden]{display:none!important}
+.ic{width:20px;height:20px;flex:none}
+.logo{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:800}
+.app{min-height:100vh;display:flex}.side{display:none}.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;flex:1}.who{font-size:12px;color:var(--mut);max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--bg)}
+.page{width:100%;max-width:900px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:4px;position:relative}
+.tb{font-style:normal;background:var(--red);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:0 7px;line-height:18px;margin-left:auto}.tb:empty{display:none}.tabs .tb{position:absolute;top:0;left:56%;margin:0}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:20px;background:linear-gradient(135deg,var(--navy),var(--blue) 70%,#0E8A95)}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero small{color:#B9C9EA}.hero h2{font-size:21px;margin:2px 0}.hero p{color:#D5E0F7;font-size:13.5px}
+.sec{font-size:14px;font-weight:700;color:var(--mut);margin:22px 2px 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(15,27,51,.04);transition:.15s}
+.tile:hover,.row:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,27,51,.09)}.tile b{margin-top:8px;font-size:15px}
+.ti{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--tl);color:#0B8F83}
+.a1 .ti{background:#FEECEA;color:var(--red)}.a2 .ti{background:#E8EFFD;color:var(--blue)}.a3 .ti{background:#FFF3DC;color:#B26A00}.a4 .ti{background:var(--tl)}
+.list{display:grid;gap:10px}.row{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:.15s}.row div{flex:1}.row b{display:block}.row.off{opacity:.55;pointer-events:none}
+.sos{display:flex;align-items:center;gap:14px;margin-top:14px;padding:15px 18px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#B42318,#E5484D)}.sos div{flex:1}.sos b{display:block;font-size:16px}.sos small{color:#FFD9D5}
+.note{margin-top:14px;color:var(--mut);font-size:13px}.lnk{display:inline-block;margin-top:8px;color:var(--blue);font-weight:600;font-size:13px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13px;color:#2A3A57}
+input,select,textarea{font:inherit;width:100%;min-height:46px;padding:10px 12px;border:1px solid #C5CFE0;border-radius:12px;background:#fff;color:var(--ink);transition:.15s}
+textarea{min-height:92px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(18,181,166,.18)}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--teal)}input[type=file]{padding:9px}
+.k{flex-direction:row;align-items:center;gap:10px;font-weight:500;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#FAFBFD}
+#sub{display:grid;gap:8px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 1px 2px rgba(15,27,51,.04)}
+.ident{background:var(--bg);border-radius:12px;padding:9px 12px;margin-bottom:14px;color:var(--mut);font-size:13px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr}.grid>div{min-width:0}
+.bar{position:sticky;bottom:68px;margin:18px -16px -16px;padding:12px 16px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-radius:0 0 20px 20px;display:grid;gap:8px}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border:0;border-radius:13px;cursor:pointer;transition:.15s}
+.go{background:linear-gradient(135deg,var(--blue),#0F8F9B);color:#fff;box-shadow:0 6px 16px rgba(23,71,168,.28)}.go:hover{filter:brightness(1.07)}button:disabled{opacity:.55;cursor:default}
+.ghost,button.s{background:#fff;color:var(--blue);border:1.5px solid #C5D3EE}
+#msg,.msg{font-size:13.5px;color:#B42318;text-align:center}#msg:empty{display:none}
+.tm{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#FAFBFD;margin-bottom:10px}
+canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px dashed #9FB0CE;border-radius:12px;touch-action:none}
+.r{padding:10px;border-radius:12px;text-align:center;color:#fff;font-weight:700}.rh{background:var(--red)}.rm{background:var(--amb)}.rl{background:var(--grn)}
+.cd{display:grid;gap:3px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--grn);border-radius:14px;padding:12px 14px;margin-top:10px}.cd.h{border-left-color:var(--red)}.cd.m{border-left-color:var(--amb)}.cd b{font-size:14px}
+.cd span{font-size:14px}
+.lg{min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+.lh{position:relative;overflow:hidden;color:#fff;padding:calc(34px + env(safe-area-inset-top)) 24px 56px;background:linear-gradient(160deg,var(--navy),var(--blue) 65%,#0E8A95)}
+.lh:before,.lh:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}.lh:before{width:260px;height:260px;right:-80px;top:-70px}.lh:after{width:180px;height:180px;left:-60px;bottom:-90px}
+.lh h1{font-size:34px;letter-spacing:.02em;margin:14px 0 6px}.lh p{color:#D5E0F7;max-width:420px}.lh small{display:block;margin-top:14px;color:#9FB6E3}
+.lf{display:grid;place-items:start center;padding:0 16px 32px;margin-top:-34px;position:relative}
+.lc{width:100%;max-width:400px;display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(15,27,51,.12)}.lc h2{font-size:22px}.sub{color:var(--mut);margin-top:-8px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.grid>.w{grid-column:1/-1}.fcard{padding:24px}.bar{margin:22px -24px -24px;padding:14px 24px}}
+@media(min-width:900px){
+.side{display:flex;flex-direction:column;gap:6px;width:264px;flex:none;position:sticky;top:0;height:100vh;padding:22px 14px;background:linear-gradient(180deg,#0B2559,#09183A);color:#C5D2EE}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 18px;color:#fff}.brand small{display:block;color:#8FA6D6}
+.side nav{display:grid;gap:4px}.side nav a,.side .out{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-weight:600;font-size:14px}.side nav a:hover,.side .out:hover{background:rgba(255,255,255,.08)}
+.side nav a.on{background:rgba(18,181,166,.2);color:#7EE8D6}.side .out{margin-top:auto;color:#F0A8A2}
+.tabs{display:none}.page{padding:28px 32px 40px}.bar{bottom:0}.top{padding-left:32px;padding-right:32px}.top .logo{display:none}.top h1{font-size:20px}.who{max-width:none}
+.lg{grid-template-rows:none;grid-template-columns:1.1fr 1fr}.lh{display:flex;flex-direction:column;justify-content:center;padding:60px}.lh h1{font-size:46px}.lf{place-items:center;margin:0;padding:32px}}
 </style></head><body><div id="app"></div><script>
 const API="https://script.google.com/macros/s/AKfycbyiUoZpxq5Z6b8ZAjxcywsMG8hcI40y60AjK2Qar-PsIJqKjcMQ16eUaPF7b1bDvYxW7w/exec";
 const TRACKER="https://hsepriamanaya.github.io/hazard-tracker-dp/";
@@ -34,13 +73,18 @@ const post=b=>fetch(API,{method:"POST",body:JSON.stringify(b)}).then(r=>r.json()
 const Q=()=>JSON.parse(localStorage.antrian||"[]"),setQ=q=>localStorage.antrian=JSON.stringify(q);
 const save=()=>localStorage.sahabat=JSON.stringify(S);
 const p2=n=>String(n).padStart(2,"0");
+const IC={home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6"};
+const ic=n=>`<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="${IC[n]}"/></svg>`;
+const NAV=[["home","Beranda","menu()"],["alert","Hazard report","bukaForm('hazard')"],["clip","Inspeksi","bukaForm('inspeksi')"],["eye","Observasi","bukaForm('observasi')"],["users","Safety talk/P5M","bukaForm('safetytalk')"],["inbox","Temuan departemen","temuan()"],["phone","Emergency call","kontak()"]];
+function shell(judul,isi,aktif,balik){const P=S.profil||{};$("#app").innerHTML=`<div class=app><aside class=side><div class=brand><span class=logo>S</span><div><b>SAHABAT</b><small>Priamanaya Group</small></div></div><nav>${NAV.map(n=>`<a class="${n[1]==aktif?"on":""}" onclick="${n[2]}">${ic(n[0])}${n[1]}${n[0]=="inbox"?"<i class=tb></i>":""}</a>`).join("")}</nav><a class=out onclick=keluar()>${ic("out")}Keluar</a></aside>
+<div class=main><header class=top>${balik?`<a class=bk onclick=menu()>${ic("back")}</a>`:`<span class=logo>S</span>`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span></header><main class=page>${isi}</main></div>
+<nav class=tabs>${[["home","Beranda","menu()"],["inbox","Temuan","temuan()"],["phone","Darurat","kontak()"],["out","Keluar","keluar()"]].map(n=>`<a onclick="${n[2]}">${ic(n[0])}<span>${n[1]}</span>${n[0]=="inbox"?"<i class=tb></i>":""}</a>`).join("")}</nav></div>`;scrollTo(0,0)}
+const badge=n=>document.querySelectorAll(".tb").forEach(b=>b.textContent=n?n:"");
 const opt=(a,t="Pilih")=>`<option value="">${t}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join("");
 
-function login(){$("#app").innerHTML=`<div class=c><h1>SAHABAT</h1><p>Sistem Akuntabilitas Hazard dan Inspeksi Berkelanjutan Terpadu</p>
-<label>NIK<input id=nik autocomplete=username placeholder="002.24.01287"></label>
-<label>PIN<input id=pin type=password inputmode=numeric maxlength=6 autocomplete=current-password placeholder="4-6 angka"></label>
-<button onclick="auth('sahabatLogin')">Masuk</button><button class=s onclick="auth('sahabatDaftar')">Daftar akun baru</button><p id=msg></p></div>`}
-
+function login(){$("#app").innerHTML=`<div class=lg><section class=lh><span class=logo>S</span><h1>SAHABAT</h1><p>Sistem Akuntabilitas Hazard dan Inspeksi Berkelanjutan Terpadu</p><small>Priamanaya Group</small></section><section class=lf><div class=lc><h2>Masuk</h2><p class=sub>Gunakan NIK dan PIN Anda.</p>
+<label>NIK<input id=nik autocomplete=username placeholder="002.24.01287"></label><label>PIN<input id=pin type=password inputmode=numeric maxlength=6 autocomplete=current-password placeholder="4-6 angka" onkeydown="if(event.key=='Enter')auth('sahabatLogin')"></label>
+<button class=go onclick="auth('sahabatLogin')">Masuk</button><button class=ghost onclick="auth('sahabatDaftar')">Daftar akun baru</button><p id=msg></p></div></section></div>`}
 async function auth(a){msg("Memproses...");try{
  const r=await post({action:a,nik:$("#nik").value,pin:$("#pin").value});
  if(!r.success)return msg(r.message);
@@ -49,21 +93,26 @@ async function auth(a){msg("Memproses...");try{
  const m=await post({action:"sahabatMasters",token:S.token});S.masters=m.data;S.mt=Date.now();save();menu();kirimAntrian();
 }catch(e){msg("Tidak ada koneksi. Coba lagi.")}}
 
-function menu(){const c=S.masters.cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;$("#app").innerHTML=`<div class=c><div class=top><span>${esc(S.profil.nama)}</span><a onclick=keluar()>Keluar</a></div>
-<h2>Menu SAP</h2><button class=m onclick="bukaForm('hazard')">Hazard report</button>
-<button class=m onclick="bukaForm('safetytalk')">Safety talk/P5M</button><button class=m onclick="bukaForm('inspeksi')">Inspeksi</button><button class=m onclick="bukaForm('observasi')">Observasi</button>
-<button class=m onclick="temuan()">Temuan departemen saya <b id=tb></b></button><button class="m sos" onclick=kontak()>Emergency call</button>${g?`<a class=m href="${esc(g)}" target=_blank rel=noopener>Graphic</a>`:`<button class=m disabled>Graphic (belum diatur)</button>`}<a class=m href="${esc(f)}" target=_blank rel=noopener>Follow up</a><p id=q></p>${Q().length?`<a onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}</div>`;
- post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;const b=$("#tb");if(b)b.textContent=r.data.length?"("+r.data.length+")":""}}).catch(()=>{});
+function menu(){const c=S.masters.cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER,P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
+ const T=(k,i,t,s,v)=>`<a class="tile ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`;
+ shell("Beranda",`<section class=hero><small>${sapa}</small><h2>${esc(P.nama)}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
+<h3 class=sec>Buat laporan</h3><div class=tiles>${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Observasi pekerjaan","a3")}${T("safetytalk","users","Safety talk/P5M","Kehadiran dan materi","a4")}</div>
+<h3 class=sec>Pantau dan tindak lanjut</h3><div class=list><a class=row onclick="temuan()"><span class=ti>${ic("inbox")}</span><div><b>Temuan departemen saya</b><small>Temuan terbuka untuk ditindaklanjuti</small></div><i class=tb></i></a>
+${g?`<a class=row href="${esc(g)}" target=_blank rel=noopener>`:`<a class="row off">`}<span class=ti>${ic("chart")}</span><div><b>Graphic</b><small>${g?"Grafik pencapaian":"Belum diatur"}</small></div></a>
+<a class=row href="${esc(f)}" target=_blank rel=noopener><span class=ti>${ic("link")}</span><div><b>Follow up</b><small>Buka Hazard Tracker</small></div></a></div>
+<a class=sos onclick="kontak()">${ic("phone")}<div><b>Emergency call</b><small>Hubungi kontak darurat</small></div></a>
+<p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
+ post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;badge(r.data.length)}}).catch(()=>{});
  Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();save()}}).catch(()=>{})}
-function kontak(){const K=S.masters.kontak||[];$("#app").innerHTML=`<div class=c><a onclick=menu()>‹ Kembali</a><h2>Emergency call</h2>${K.length?K.map(k=>`<a class="m sos" href="tel:${esc(k[1].replace(/[^0-9+]/g,""))}">${esc(k[0])}<br><small>${esc(k[1])} ${esc(k[2])}</small></a>`).join(""):"<p>Belum ada kontak darurat. Admin HSE mengisinya di tab KONTAK DARURAT.</p>"}</div>`}
-async function temuan(d){$("#app").innerHTML=`<div class=c><a onclick=menu()>‹ Kembali</a><h2>Temuan departemen</h2><p id=m0>Memuat...</p></div>`;
+function kontak(){const K=S.masters.kontak||[];shell("Emergency call",K.length?K.map(k=>`<a class=sos href="tel:${esc(k[1].replace(/[^0-9+]/g,""))}">${ic("phone")}<div><b>${esc(k[0])}</b><small>${esc(k[1])} ${esc(k[2])}</small></div></a>`).join(""):"<p class=note>Belum ada kontak darurat. Admin HSE mengisinya di tab KONTAK DARURAT.</p>","Emergency call",1)}
+async function temuan(d){shell("Temuan departemen","<p class=note id=m0>Memuat...</p>","Temuan departemen",1);
  try{const r=await post({action:"sahabatTemuanSaya",token:S.token,dept:d===undefined?(S.dpt||""):d});
   if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"server menolak");
   S.dpt=r.dept;S.ts=r.data;const K=Object.keys(r.ringkas).sort((a,b)=>r.ringkas[b]-r.ringkas[a]),u=(S.masters.cfg||{}).FOLLOWUP_URL||TRACKER;
-  $("#app").innerHTML=`<div class=c><a onclick=menu()>‹ Kembali</a><h2>Temuan departemen</h2><small>Departemen Anda di Data Karyawan: ${esc(r.deptSaya||"-")}</small>
-<label>Departemen PIC<select onchange="temuan(this.value)"><option value="">Pilih departemen</option>${K.map(x=>`<option value="${esc(x)}"${x==r.dept?" selected":""}>${esc(x)} (${r.ringkas[x]})</option>`).join("")}</select></label>
-${r.data.length?r.data.map(t=>`<div class=tm><b>${esc(t.risiko||"-")} · ${esc(t.status)}</b><span>${esc(t.tgl)} · ${esc(t.perusahaan)}</span><span>${esc(t.area)} / ${esc(t.lokasi)}</span><span>${esc(t.bahaya)}</span><small>Pelapor: ${esc(t.pelapor)} · ID ${esc(t.id)}</small></div>`).join(""):"<p>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}
-<a class=m href="${esc(u)}" target=_blank rel=noopener>Buka Hazard Tracker untuk menutup temuan</a></div>`}
+  shell("Temuan departemen",`<small>Departemen Anda di Data Karyawan: ${esc(r.deptSaya||"-")}</small>
+<label style="margin-top:10px">Departemen PIC<select onchange="temuan(this.value)"><option value="">Pilih departemen</option>${K.map(x=>`<option value="${esc(x)}"${x==r.dept?" selected":""}>${esc(x)} (${r.ringkas[x]})</option>`).join("")}</select></label>
+${r.data.length?r.data.map(t=>`<div class="cd ${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":""}"><b>${esc(t.risiko||"-")} · ${esc(t.status)}</b><span>${esc(t.bahaya)}</span><small>${esc(t.tgl)} · ${esc(t.perusahaan)} · ${esc(t.area)} / ${esc(t.lokasi)}</small><small>Pelapor: ${esc(t.pelapor)} · ID ${esc(t.id)}</small></div>`).join(""):"<p class=note>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}
+<a class="row" style="margin-top:14px" href="${esc(u)}" target=_blank rel=noopener><span class=ti>${ic("link")}</span><div><b>Buka Hazard Tracker</b><small>Untuk menutup temuan</small></div></a>`,"Temuan departemen",1);badge(r.data.length)}
  catch(e){$("#m0").textContent="Gagal memuat: "+e.message}}
 function keluar(){localStorage.removeItem("sahabat");Object.keys(S).forEach(k=>delete S[k]);login()}
 
@@ -98,8 +147,8 @@ function fld(x){const t=x.t||"text",i=`id=f_${x.k}${x.o?"":" required"}`,d=new D
  if(t=="sel")c=`<select ${i}>${opt(opts(x))}</select>`;else if(t=="ta")c=`<textarea ${i}></textarea>`;else if(t=="file")c=`<input type=file ${i} accept="image/*" multiple>`;
  else if(t=="emp")c=`<input ${i} list=dl oninput=emp(this)>`;
  else if(t=="date"||t=="time"||t=="text")c=`<input ${i} type=${t} ${t=="date"?`value=${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`:t=="time"?`value=${p2(d.getHours())}:${p2(d.getMinutes())}`:""}>`;
- const r=t=="temuan"?`<div id=tm></div><button type=button class=s onclick=tmb()>+ Tambah temuan</button>`:t=="chk"||t=="risk"?"":t=="ttd"?`<label>${x.l}</label><canvas id=f_ttd class=ttd width=600 height=200></canvas><a onclick=clr()>Hapus tanda tangan</a>`:`<label>${x.l}${c}</label>`;
- return `<div data-k=${x.k}>${r}</div>`}
+ const r=t=="temuan"?`<h3 class=sec style="margin-top:4px">Temuan</h3><div id=tm></div><button type=button class=s onclick=tmb()>+ Tambah temuan</button>`:t=="chk"||t=="risk"?"":t=="ttd"?`<label>${x.l}</label><canvas id=f_ttd class=ttd width=600 height=200></canvas><a class=lnk onclick=clr()>Hapus tanda tangan</a>`:`<label>${x.l}${c}</label>`;
+ return `<div data-k=${x.k} class="${["ta","chk","risk","ttd","file","temuan"].includes(t)?"w":""}">${r}</div>`}
 function upd(){FORMS[cur].f.forEach(x=>{const w=document.querySelector(`[data-k=${x.k}]`);
  if(x.w){const on=x.w();w.hidden=!on;w.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=!on)}
  if(x.t=="chk"){const a=x.s(),s=a.join("|");if(w.dataset.s!=s){w.dataset.s=s;w.innerHTML=a.map(y=>`<label class=k><input type=checkbox value="${esc(y)}">${esc(y)}</label>`).join("")+(a.length?`<input id=f_oth placeholder="Lainnya (opsional)">`:"")}}
@@ -112,7 +161,7 @@ function pad(c){const g=c.getContext("2d");clr();g.lineWidth=3;g.lineCap="round"
  const P=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
  c.onpointerdown=e=>{on=1;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...P(e))};
  c.onpointermove=e=>{if(on){g.lineTo(...P(e));g.stroke();c.dataset.d=1}};c.onpointerup=()=>on=0}
-function bukaForm(n){cur=n;const F=FORMS[n];$("#app").innerHTML=`<form class=c onsubmit="kirimF(event,'${n}')"><a onclick=menu()>‹ Kembali</a><h2>${F.t}</h2><small>${esc(S.profil.nama)} · NIK ${esc(S.profil.nik)} · ${esc(S.profil.jabatan)}</small>${F.f.map(fld).join("")}${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<button class=go>Kirim laporan</button><p id=msg></p></form>`;
+function bukaForm(n){cur=n;const F=FORMS[n],P=S.profil;shell(F.t,`<form class=fcard onsubmit="kirimF(event,'${n}')"><div class=ident>${esc(P.nama)} · NIK ${esc(P.nik)} · ${esc(P.jabatan)}</div><div class=grid>${F.f.map(fld).join("")}</div>${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<div class=bar><button class=go>Kirim laporan</button><p id=msg></p></div></form>`,F.t,1);
  const f=$("form");f.addEventListener("input",upd);f.addEventListener("change",upd);
  F.f.forEach(x=>{if(x.d)$("#f_"+x.k).value=x.d()});pad($("#f_ttd"));if(n=="inspeksi")tmb();upd()}
 async function kirimF(e,n){e.preventDefault();const b=$("button.go"),tt=$("#f_ttd");
