@@ -45,11 +45,13 @@ input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--t
 button{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border:0;border-radius:13px;cursor:pointer;transition:.15s}
 .go{background:linear-gradient(135deg,var(--blue),#0F8F9B);color:#fff;box-shadow:0 6px 16px rgba(23,71,168,.28)}.go:hover{filter:brightness(1.07)}button:disabled{opacity:.55;cursor:default}
 .ghost,button.s{background:#fff;color:var(--blue);border:1.5px solid #C5D3EE}
+.warnb{background:#FFF4E5;color:#B25E09;border:1.5px solid #F7B86B}
+.danb{background:#FEECEA;color:#B42318;border:1.5px solid #F5B5AF}
 #msg,.msg{font-size:13.5px;color:#B42318;text-align:center}#msg:empty{display:none}
 .tm{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#FAFBFD;margin-bottom:10px}
 canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px dashed #9FB0CE;border-radius:12px;touch-action:none}
-.r{padding:10px;border-radius:12px;text-align:center;color:#fff;font-weight:700}.rh{background:var(--red)}.rm{background:var(--amb)}.rl{background:var(--grn)}
-.cd{display:grid;gap:3px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--grn);border-radius:14px;padding:12px 14px;margin-top:10px}.cd.h{border-left-color:var(--red)}.cd.m{border-left-color:var(--amb)}.cd b{font-size:14px}
+.r{padding:10px;border-radius:12px;text-align:center;color:#fff;font-weight:700}.rh{background:var(--red)}.rm{background:var(--amb)}.rl{background:var(--grn)}.rb{background:var(--blue)}
+.cd{display:grid;gap:3px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--grn);border-radius:14px;padding:12px 14px;margin-top:10px}.cd.h{border-left-color:var(--red)}.cd.m{border-left-color:var(--amb)}.cd.b{border-left-color:var(--blue)}.cd b{font-size:14px}
 .cd span{font-size:14px}
 .pb{height:8px;border-radius:99px;background:#E6ECF5;overflow:hidden;margin:6px 0 2px}.pb i{display:block;height:100%;border-radius:99px}.big{font-size:38px;font-weight:800;line-height:1.1;margin:4px 0}
 .lg{min-height:100vh;display:grid;grid-template-rows:auto 1fr}
@@ -59,6 +61,12 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
 .lf{display:grid;place-items:start center;padding:0 16px 32px;margin-top:-34px;position:relative}
 .lc{width:100%;max-width:400px;display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(15,27,51,.12)}.lc h2{font-size:22px}.sub{color:var(--mut);margin-top:-8px}
 .do{display:none}.seg{display:flex;background:#E8EDF6;border-radius:12px;padding:4px;margin-bottom:14px}.seg a{flex:1;text-align:center;padding:9px;border-radius:9px;font-weight:600;font-size:14px;color:var(--mut)}.seg a.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,27,51,.12)}.tabs a.st{color:var(--red)}
+.ev-fbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px;display:grid;gap:10px}
+.ev-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ev-fgrid .w{grid-column:1/-1}
+.ev-fbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut)}
+.ev-pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-right:6px;vertical-align:middle}
+.ev-p-Terjadwal{background:#FFF3DC;color:#B26A00}.ev-p-Berlangsung{background:#E8EFFD;color:var(--blue)}.ev-p-Menunggu{background:#FFEAD5;color:#C2410C}.ev-p-Selesai{background:#E3F8F5;color:#0B8F83}.ev-p-Dibatalkan{background:#FEECEA;color:var(--red)}
 /* STATISTIK DASHBOARD */
 .st-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .st-btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -94,6 +102,7 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
 .st-cbox{position:relative;width:100%;min-height:240px;max-width:100%}
 @media(min-width:700px){
  .tiles{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.grid>.w{grid-column:1/-1}.fcard{padding:24px}.bar{margin:22px -24px -24px;padding:14px 24px}
+ .ev-fgrid{grid-template-columns:2fr 1fr 1fr 1fr}.ev-fgrid .w{grid-column:auto}
  .st-fgrid{grid-template-columns:1fr 1fr}.st-agrid{grid-template-columns:1fr 1fr}
  .st-c4{grid-column:span 6}.st-c6{grid-column:span 6}.st-c8{grid-column:span 12}.st-c12{grid-column:span 12}
 }
@@ -1081,16 +1090,85 @@ async function cekHadir(){const k=sessionStorage.hadir;if(!k)return;sessionStora
   shell("Kehadiran",`<div class="r r${r.success?"l":"h"}">${esc(r.message||"")}</div><a class=row style="margin-top:14px" onclick=menu()><span class=ti>${ic("home")}</span><div><b>Kembali ke beranda</b></div></a>`,"Beranda",1)
  }catch(e){shell("Kehadiran",`<div class="r rh">Tidak ada koneksi. Scan ulang setelah sinyal tersedia.</div>`,"Beranda",1)}}
 const AK="Kegiatan QR";function kegiatan(){HSE()?gabungan():stQr()}
-let TP="gab";const TN=()=>TP=="st"?"Safety talk QR":"Inspeksi gabungan";
+let TP="gab",EV_DATA=[],EV_BUAT=false;const TN=()=>TP=="st"?"Safety talk QR":"Inspeksi gabungan";
 function gabungan(){TP="gab";evtList()}
 function stQr(){TP="st";evtList()}
 function evtBack(){TP=="st"?stQr():gabungan()}
+const EV_BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+function evFmtBln(ym){const p=ym.split("-");return(EV_BLN[parseInt(p[1])-1]||p[1])+" "+p[0]}
+function evResetFilter(){if($("#ev-q"))$("#ev-q").value="";if($("#ev-st"))$("#ev-st").value="";if($("#ev-ar"))$("#ev-ar").value="";if($("#ev-bln"))$("#ev-bln").value="";evtRender()}
+function evtRender(){
+ const box=$("#ev-list");if(!box)return;
+ const q=($("#ev-q")?.value||"").trim().toLowerCase();
+ const st=$("#ev-st")?.value||"";
+ const ar=$("#ev-ar")?.value||"";
+ const bln=$("#ev-bln")?.value||"";
+ const today=ymd(new Date());
+ const W={Berlangsung:"b","Menunggu penutupan":"m",Terjadwal:"m",Selesai:"",Dibatalkan:"h"};
+
+ const filtered=EV_DATA.filter(e=>{
+  if(q){const hay=(e.judul+" "+e.area+" "+e.lokasi+" "+e.oleh+" "+e.id+" "+(e.catatan||"")).toLowerCase();if(!hay.includes(q))return false}
+  if(st){
+   if(st==="_aktif"){if(e.status!=="Terjadwal"&&e.status!=="Berlangsung")return false}
+   else if(e.status!==st)return false;
+  }
+  if(ar&&e.area!==ar)return false;
+  if(bln){
+   if(bln==="_today"){if(e.mulai.slice(0,10)!==today)return false}
+   else if(e.mulai.slice(0,7)!==bln)return false;
+  }
+  return true;
+ });
+
+ const hasF=!!(q||st||ar||bln);
+ const info=$("#ev-count");
+ if(info)info.innerHTML=`Menampilkan <b>${filtered.length}</b> dari ${EV_DATA.length} jadwal${hasF?` · <a class=lnk style="margin:0" onclick="evResetFilter()">Reset filter</a>`:""}`;
+
+ box.innerHTML=filtered.length?filtered.map(e=>{
+  const pCls="ev-p-"+String(e.status).split(" ")[0];
+  const isCancel=e.status==="Dibatalkan";
+  return `<a class="cd ${W[e.status]||""}" ${isCancel?`style="background:#FFF8F8;opacity:.88"`:""} ${e.kelola?`onclick="evtKelola('${esc(e.id)}')"`:""}>
+   <div><span class="ev-pill ${pCls}">${esc(e.status)}</span><b>${esc(e.judul)}</b></div>
+   <span>${esc(e.mulai)} s/d ${esc(e.selesai.slice(11))} · ${esc(e.area)} / ${esc(e.lokasi)}</span>
+   <small>${e.hadir} hadir${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh):""}${e.saya?" · Anda sudah hadir ✓":""}${e.kelola?" · Ketuk untuk kelola":""}</small>
+   ${isCancel&&e.catatan?`<small style="color:var(--red);font-weight:600">${esc(e.catatan)}</small>`:""}
+  </a>`;
+ }).join(""):"<p class=note style=margin-top:12px>Tidak ada jadwal yang sesuai dengan filter.</p>";
+}
 async function evtList(){shell(TN(),"<p class=note id=m0>Memuat...</p>",AK,1);
  try{const r=await post({action:"sahabatEvtDaftar",token:S.token,tipe:TP});if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
-  const W={Berlangsung:"","Menunggu penutupan":"h",Terjadwal:"m",Selesai:""},st=TP=="st";
-  shell(TN(),`<div class=seg><a class="${st?"":"on"}" onclick="gabungan()">Inspeksi gabungan</a><a class="${st?"on":""}" onclick="stQr()">Safety talk</a></div>${r.buat?`<button class=go style="width:100%" onclick=evtBaru()>+ ${st?"Buat sesi safety talk":"Jadwalkan inspeksi gabungan"}</button>`:`<p class=note>Pada hari pelaksanaan, scan QR yang ditampilkan HSE dengan kamera HP Anda untuk mencatat kehadiran.</p>`}
+  EV_DATA=r.data||[];EV_BUAT=!!r.buat;const st=TP=="st";
+  const areas=Array.from(new Set(EV_DATA.map(x=>x.area).filter(Boolean))).sort();
+  const months=Array.from(new Set(EV_DATA.map(x=>x.mulai.slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))).sort().reverse();
+  shell(TN(),`<div class=seg><a class="${st?"":"on"}" onclick="gabungan()">Inspeksi gabungan</a><a class="${st?"on":""}" onclick="stQr()">Safety talk</a></div>
+${EV_BUAT?`<button class=go style="width:100%" onclick=evtBaru()>+ ${st?"Buat sesi safety talk":"Jadwalkan inspeksi gabungan"}</button>`:`<p class=note>Pada hari pelaksanaan, scan QR yang ditampilkan HSE dengan kamera HP Anda untuk mencatat kehadiran.</p>`}
 ${st?`<p class=note style="margin-top:10px">Pemateri membuat sesi, menampilkan QR, lalu peserta scan dengan kamera HP. Kehadiran dan capaian SAP tercatat otomatis saat sesi ditutup.</p>`:""}
-${r.data.length?r.data.map(e=>`<a class="cd ${W[e.status]||""}" ${e.kelola?`onclick="evtKelola('${e.id}')"`:""}><b>${esc(e.judul)}</b><span>${esc(e.mulai)} s/d ${esc(e.selesai.slice(11))} · ${esc(e.area)} / ${esc(e.lokasi)}</span><small>${esc(e.status)} · ${e.hadir} hadir${st?" · Pemateri: "+esc(e.oleh):""}${e.saya?" · Anda sudah hadir ✓":""}${e.kelola?" · Ketuk untuk mengelola":""}</small></a>`).join(""):"<p class=note style=margin-top:12px>Belum ada jadwal.</p>"}`,AK,1)
+<div class=ev-fbox>
+ <div class=ev-fgrid>
+  <input id=ev-q class=w placeholder="Cari judul, area, lokasi, atau pemateri..." oninput="evtRender()">
+  <select id=ev-st onchange="evtRender()">
+   <option value="">Semua status</option>
+   <option value="_aktif">Aktif (Terjadwal & Berlangsung)</option>
+   <option value="Terjadwal">Terjadwal</option>
+   <option value="Berlangsung">Berlangsung</option>
+   <option value="Menunggu penutupan">Menunggu penutupan</option>
+   <option value="Selesai">Selesai</option>
+   <option value="Dibatalkan">Dibatalkan</option>
+  </select>
+  <select id=ev-ar onchange="evtRender()">
+   <option value="">Semua area</option>
+   ${areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("")}
+  </select>
+  <select id=ev-bln onchange="evtRender()">
+   <option value="">Semua periode</option>
+   <option value="_today">Hari ini</option>
+   ${months.map(m=>`<option value="${esc(m)}">${esc(evFmtBln(m))}</option>`).join("")}
+  </select>
+ </div>
+ <div class=ev-fbar><span id=ev-count></span><a class=lnk style="margin:0" onclick="evtList()">Segarkan</a></div>
+</div>
+<div id=ev-list></div>`,AK,1);
+  evtRender();
  }catch(e){$("#m0").textContent="Gagal memuat: "+e.message}}
 function evtBaru(){const st=TP=="st",n=new Date(),t=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes());
  shell(st?"Buat sesi safety talk":"Jadwalkan inspeksi gabungan",`<form class=fcard onsubmit="evtSimpan(event)"><div class=grid><div class=w><label>${st?"Topik safety talk":"Judul"}<input id=ej required placeholder="${st?"Contoh: Bahaya jalan licin saat hujan":"Inspeksi gabungan area PIT"}"></label></div><label>Mulai<input type=datetime-local id=em required value="${t(n)}"></label><label>Selesai<input type=datetime-local id=es required value="${t(new Date(n.getTime()+(st?18e5:36e5)))}"></label><label>Area kerja<select id=ea required>${opt(AR(st?"safetytalk":"inspeksi"))}</select></label><label>Lokasi<input id=el required></label>${st?`<div class=w><label>Ringkasan materi (opsional)<textarea id=ec></textarea></label></div><div class=w><small>Pemateri: ${esc(S.profil.nama)}</small></div>`:""}</div><div class=bar><button class=go>Simpan jadwal</button><p id=msg></p></div></form>`,AK,"evtBack()")}
@@ -1101,15 +1179,28 @@ async function evtKelola(id){shell(TN(),"<div id=evbody><p class=note>Memuat...<
  const ambil=()=>post({action:"sahabatEvtQr",token:S.token,id}),
  isi=r=>{if(r.auth===false)return login();const B=$("#evbody");if(!B)return;if(!r.success){B.textContent=r.message;return}
   const e=r.e,ada=r.hadir.filter(x=>x.status=="Hadir"),sg=r.kode+"|"+r.hadir.map(x=>x.nik+x.status).join()+e.status;if(sg==ko)return;ko=sg;
-  B.innerHTML=`<div class=fcard><b>${esc(e.judul)}</b><br><small>${esc(e.mulai)} s/d ${esc(e.selesai)} · ${esc(e.area)} / ${esc(e.lokasi)}${TP=="st"?" · Pemateri: "+esc(e.oleh||""):""}</small><div class="r ${e.status=="Berlangsung"?"rl":"rm"}" style="margin-top:10px">${esc(e.status)} · ${ada.length} hadir</div>
+  const aktif=e.status!=="Selesai"&&e.status!=="Dibatalkan";
+  const rCls=e.status=="Berlangsung"?"rb":e.status=="Selesai"?"rl":e.status=="Dibatalkan"?"rh":"rm";
+  B.innerHTML=`<div class=fcard><b>${esc(e.judul)}</b><br><small>${esc(e.mulai)} s/d ${esc(e.selesai)} · ${esc(e.area)} / ${esc(e.lokasi)}${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh||""):""}</small><div class="r ${rCls}" style="margin-top:10px">${esc(e.status)} · ${ada.length} hadir</div>
+${e.catatan?`<p class=note style="margin-top:10px;${e.status=="Dibatalkan"?"color:var(--red);font-weight:600":""}">${esc(e.catatan)}</p>`:""}
 ${r.kode?`<div style="text-align:center;margin-top:14px"><canvas id=qr style="max-width:100%"></canvas><p class=note>Kode berganti tiap 30 detik. Minta peserta scan dengan kamera HP.</p></div>`:""}</div>
-<h3 class=sec>Daftar hadir</h3>${ada.length?ada.map(x=>`<div class=cd><b>${esc(x.nama)}</b><small>${esc(x.dept)} · ${esc(x.waktu)}</small>${e.status!="Selesai"?`<a class=lnk onclick="evtCoret('${esc(id)}','${esc(x.nik)}')">Coret dari daftar</a>`:""}</div>`).join(""):"<p class=note>Belum ada yang hadir.</p>"}
+<h3 class=sec>Daftar hadir</h3>${ada.length?ada.map(x=>`<div class=cd><b>${esc(x.nama)}</b><small>${esc(x.dept)} · ${esc(x.waktu)}</small>${aktif?`<a class=lnk onclick="evtCoret('${esc(id)}','${esc(x.nik)}')">Coret dari daftar</a>`:""}</div>`).join(""):"<p class=note>Belum ada yang hadir.</p>"}
 ${e.status=="Berlangsung"||e.status=="Menunggu penutupan"?`<button class=go style="width:100%;margin-top:14px" onclick="evtTutup('${esc(id)}')">Tutup dan isi hasil</button>`:""}
-${e.status=="Terjadwal"?`<button class=ghost style="width:100%;margin-top:14px" onclick="evtBatal('${esc(id)}')">Batalkan jadwal</button>`:""}`;
+${aktif?`<button class=warnb style="width:100%;margin-top:10px" onclick="evtBatal('${esc(id)}')">Batalkan jadwal</button>`:""}
+${e.status!=="Selesai"?`<button class=danb style="width:100%;margin-top:10px" onclick="evtHapus('${esc(id)}')">Hapus jadwal permanen</button>`:""}`;
   if(r.kode)qrDraw($("#qr"),location.origin+location.pathname+"?hadir="+encodeURIComponent(r.kode))};
  try{isi(await ambil());window.evT=setInterval(async()=>{if(!$("#evbody")){clearInterval(window.evT);return}try{isi(await ambil())}catch(e){}},8000)}catch(e){$("#evbody").textContent="Gagal memuat: "+e.message}}
 async function evtCoret(id,nik){if(!confirm("Coret peserta ini dari daftar hadir?"))return;await post({action:"sahabatEvtCoret",token:S.token,id,nik});evtKelola(id)}
-async function evtBatal(id){if(!confirm("Batalkan jadwal ini?"))return;await post({action:"sahabatEvtBatal",token:S.token,id});evtList()}
+async function evtBatal(id){
+ const alasan=prompt("Masukkan alasan pembatalan jadwal (opsional):","");
+ if(alasan===null)return;
+ if(!confirm("Jadwal akan ditandai Dibatalkan dan peserta tidak bisa lagi scan kehadiran. Lanjutkan?"))return;
+ try{const r=await post({action:"sahabatEvtBatal",token:S.token,id,alasan});if(r.auth===false)return login();if(!r.success)return alert(r.message||"Gagal membatalkan jadwal.");evtList()}catch(e){alert("Gagal: "+e.message)}
+}
+async function evtHapus(id){
+ if(!confirm("Hapus jadwal ini secara permanen beserta daftar scan kehadirannya?"))return;
+ try{const r=await post({action:"sahabatEvtHapus",token:S.token,id});if(r.auth===false)return login();if(!r.success)return alert(r.message||"Gagal menghapus jadwal.");evtList()}catch(e){alert("Gagal: "+e.message)}
+}
 function evtTutup(id){const st=TP=="st";shell(st?"Tutup sesi safety talk":"Tutup inspeksi gabungan",`<form class=fcard onsubmit="evtKirim(event,'${id}')"><div class=grid>${st?"":`<div class=w><h3 class=sec style="margin-top:0">Temuan inspeksi (kosongkan bila tidak ada)</h3><div id=tm></div><button type=button class=s onclick=tmb()>+ Tambah temuan</button></div>`}<div class=w><label>Dokumentasi pelaksanaan (maks. 3 foto)<input type=file id=gf accept="image/*" multiple required></label></div>${st?"":`<div class=w><label>Bukti checklist inspeksi<input type=file id=gc accept="image/*" multiple></label></div>`}</div><div class=bar><button class=go>Tutup dan catat kehadiran</button><p id=msg></p></div></form>`,AK,"evtKelola('"+id+"')")}
 async function evtKirim(e,id){e.preventDefault();if(!confirm("Daftar hadir akan dikunci dan capaian peserta ditambahkan. Lanjutkan?"))return;const b=$("button.go");b.disabled=true;msg("Memproses foto...");
  try{const fl=k=>Promise.all([...($("#"+k)?$("#"+k).files:[])].slice(0,3).map(kecil));
