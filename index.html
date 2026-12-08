@@ -63,8 +63,8 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
 @media(min-width:900px){
 .side{overflow-y:auto;display:flex;flex-direction:column;gap:6px;width:264px;flex:none;position:sticky;top:0;height:100vh;padding:22px 14px;background:linear-gradient(180deg,#0B2559,#09183A);color:#C5D2EE}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 10px;color:#fff}.brand small{display:block;color:#8FA6D6}
-.side nav{display:grid;gap:4px}.side nav a,.side .out{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;font-weight:600;font-size:14px}.side nav a:hover,.side .out:hover{background:rgba(255,255,255,.08)}
-.side nav a.on{background:rgba(18,181,166,.2);color:#7EE8D6}.side .out{color:#F0A8A2}.side .sosl{margin-top:auto;display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:14px;background:rgba(229,72,77,.2);color:#FFB4AE}.side .sosl.on{background:rgba(229,72,77,.35)}.gh{display:block;padding:10px 12px 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7F95C2}.mo{display:none}.do{display:block}
+.side nav{display:grid;gap:4px}.side nav a,.side .out{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-weight:600;font-size:14px}.side nav a:hover,.side .out:hover{background:rgba(255,255,255,.08)}
+.side nav a.on{background:rgba(18,181,166,.2);color:#7EE8D6}.side .out{color:#F0A8A2}.side .sosl{margin-top:auto;display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:14px;background:rgba(229,72,77,.2);color:#FFB4AE}.side .sosl.on{background:rgba(229,72,77,.35)}.gh{display:block;padding:12px 12px 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7F95C2}.mo{display:none}.do{display:block}
 .tabs,.outm{display:none}.page{padding:28px 32px 40px}.bar{bottom:0}.top{padding-left:32px;padding-right:32px}.top .logo{display:none}.top h1{font-size:20px}.who{max-width:none}
 .lg{grid-template-rows:none;grid-template-columns:1.1fr 1fr}.lh{display:flex;flex-direction:column;justify-content:center;padding:60px}.lh h1{font-size:46px}.lf{place-items:center;margin:0;padding:32px}}
 </style></head><body><div id="app"></div><script>
@@ -83,15 +83,12 @@ const ic=n=>`<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor str
 function shell(judul,isi,aktif,balik){
  const P=S.profil||{},c=(S.masters||{}).cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;
  const G=[
-  ["",[["home","Beranda","menu()"]]],
-  ["Laporan",[["alert","Hazard report","bukaForm('hazard')"],["clip","Inspeksi","bukaForm('inspeksi')"],["eye","Observasi","bukaForm('observasi')"],["users","Safety talk/P5M","bukaForm('safetytalk')"]]],
-  ["Kegiatan",[["qr","Kegiatan QR","kegiatan()"]]],
-  ["Pantau",[["inbox","Temuan departemen","temuan()"],...(HSE()?[]:[["chart","Capaian SAP","capaian()"]])]],
+  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["inbox","Temuan departemen","temuan()"],...(HSE()?[]:[["chart","Capaian SAP","capaian()"]])]],
   ["Tautan",[...(g?[["bar","Graphic","",g]]:[]),["link","Follow up","",f]]]
  ];
  const it=n=>`<a class="${n[1]==aktif?"on":""}" ${n[3]?`href="${esc(n[3])}" target=_blank rel=noopener`:`onclick="${n[2]}"`}>${ic(n[0])}${n[1]}${n[0]=="inbox"?"<i class=tb></i>":""}</a>`;
  const tabItems=[["home","Beranda","Beranda","menu()"],["qr","Kegiatan QR","Kegiatan","kegiatan()"],["inbox","Temuan departemen","Temuan","temuan()"],["phone","Emergency call","Darurat","kontak()","st"]];
- $("#app").innerHTML=`<div class=app><aside class=side><div class=brand><span class=logo>S</span><div><b>SAHABAT</b><small>Priamanaya Group</small></div></div><nav>${G.map(x=>(x[0]?`<small class=gh>${x[0]}</small>`:"")+x[1].map(it).join("")).join("")}</nav><a class="sosl${aktif=="Emergency call"?" on":""}" onclick=kontak()>${ic("phone")}Emergency call</a><a class=out onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}Keluar</a></aside>
+ $("#app").innerHTML=`<div class=app><aside class=side><div class=brand><span class=logo>S</span><div><b>SAHABAT</b><small>Priamanaya Group</small></div></div><nav>${G.map(x=>`<small class=gh>${x[0]}</small>`+x[1].map(it).join("")).join("")}</nav><a class="sosl${aktif=="Emergency call"?" on":""}" onclick=kontak()>${ic("phone")}Emergency call</a><a class=out onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}Keluar</a></aside>
 <div class=main><header class=top>${balik?`<a class=bk onclick="${balik===1?'menu()':balik}">${ic("back")}</a>`:`<span class=logo>S</span>`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span><a class=outm title="Keluar" onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}</a></header><main class=page>${isi}</main></div>
 <nav class=tabs>${tabItems.map(n=>`<a class="${n[4]||""} ${n[1]==aktif?"on":""}" onclick="${n[3]}">${ic(n[0])}<span>${n[2]}</span>${n[0]=="inbox"?"<i class=tb></i>":""}</a>`).join("")}</nav></div>`;scrollTo(0,0)}
 const badge=n=>document.querySelectorAll(".tb").forEach(b=>b.textContent=n?n:"");
@@ -109,14 +106,14 @@ async function auth(a){msg("Memproses...");try{
 }catch(e){msg("Tidak ada koneksi. Coba lagi.")}}
 
 function ringkas(){const e=$("#rs");if(!e)return;const L=S.ts;if(!L){e.innerHTML="<small>Memuat...</small>";return}const n=x=>L.filter(t=>x.test(t.risiko||"")).length;
- e.innerHTML=`<div class=grid style="grid-template-columns:repeat(4,1fr);text-align:center"><div><div class=big>${S.tot??L.length}</div><small>Terbuka</small></div><div><div class=big style="color:var(--red)">${n(/high/i)}</div><small>HIGH</small></div><div><div class=big style="color:var(--amb)">${n(/med/i)}</div><small>MEDIUM</small></div><div><div class=big style="color:var(--grn)">${n(/low/i)}</div><small>LOW</small></div></div><small style="display:block;margin-top:10px">Departemen: ${esc(S.dpt||"-")} · ketuk untuk membuka daftar</small>`}
+ e.innerHTML=`<div class=grid style="grid-template-columns:repeat(4,1fr);text-align:center"><div><div class=big>${S.tot??L.length}</div><small>Terbuka</small></div><div><div class=big style="color:var(--red)">${n(/high/i)}</div><small>HIGH</small></div><div><div class=big style="color:var(--amb)">${n(/med/i)}</div><small>MEDIUM</small></div><div><div class=big style="color:var(--grn)">${n(/low/i)}</div><small>LOW</small></div></div><small style="display:block;margin-top:10px">Departemen: ${esc(S.dpt||"-")} · buka menu <b>Temuan departemen</b> di samping untuk menindaklanjuti</small>`}
 function menu(){const c=S.masters.cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER,P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
  const T=(k,i,t,s,v)=>`<a class="tile ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`,
  R=(i,t,s,x)=>`<a class=row ${x}><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${s}</small></div></a>`;
  shell("Beranda",`<section class=hero><small>${sapa}</small><h2>${esc(P.nama)}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
 <h3 class=sec>Buat laporan</h3><div class=tiles>${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Observasi pekerjaan","a3")}${T("safetytalk","users","Safety talk/P5M","Kehadiran dan materi","a4")}</div>
 <div class=mo><h3 class=sec>Pantau & Tautan</h3><div class=list>${HSE()?"":R("chart","Capaian SAP saya","Target dan realisasi bulan ini",'onclick="capaian()"')}${g?R("bar","Graphic","Grafik pencapaian",`href="${esc(g)}" target=_blank rel=noopener`):""}${R("link","Follow up Hazard Tracker","Buka portal seluruh temuan",`href="${esc(f)}" target=_blank rel=noopener`)}</div></div>
-<div class=do><h3 class=sec>Ringkasan temuan departemen</h3><a class=fcard id=rs onclick="temuan()" style="display:block;cursor:pointer"><small>Memuat...</small></a></div>
+<div class=do><h3 class=sec>Status temuan departemen</h3><div class=fcard id=rs><small>Memuat...</small></div></div>
 <p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(S.ts){badge(S.tot??S.ts.length);ringkas()}
  Date.now()-(S.tt||0)>3e5&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
