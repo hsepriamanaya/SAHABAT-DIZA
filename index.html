@@ -7,7 +7,7 @@
 :root{--navy:#0B2559;--blue:#1747A8;--teal:#12B5A6;--tl:#E3F8F5;--bg:#F2F5FA;--ink:#0F1B33;--mut:#5B6B85;--line:#DAE1ED;--red:#D92D20;--amb:#F79009;--grn:#12B76A}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;font:15px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-a{color:inherit;text-decoration:none;cursor:pointer}p{margin:0}h1,h2,h3{margin:0}small{color:var(--mut);font-size:12.5px}[hidden]{display:none!important}
+a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{color:var(--mut);font-size:12.5px}[hidden]{display:none!important}
 .ic{width:20px;height:20px;flex:none}
 .logo{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:800}
 .app{min-height:100vh;display:flex}.side{display:none}.main{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -18,7 +18,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}p{margin:0}h1,h2,h3{margin:0
 .page{width:100%;max-width:960px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:4px;position:relative}
-.tabs a.on{color:var(--blue);font-weight:700}
+.tabs a.on{color:var(--blue);font-weight:700}.tabs a.st{color:var(--red)}
 .tb{font-style:normal;background:var(--red);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:0 7px;line-height:18px;margin-left:auto}.tb:empty{display:none}.tabs .tb{position:absolute;top:0;left:56%;margin:0}
 .hero{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:20px;background:linear-gradient(135deg,var(--navy),var(--blue) 70%,#0E8A95)}
 .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
@@ -33,11 +33,9 @@ a{color:inherit;text-decoration:none;cursor:pointer}p{margin:0}h1,h2,h3{margin:0
 .sos-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:18px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(15,27,51,.04)}
 .sos-card b{display:block;font-size:16px;color:var(--ink)}.sos-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .sos-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:12px;font-weight:700;font-size:13.5px;padding:0 12px}
-.sos-wa{background:#E7F8EE;color:#0E7A3E;border:1.5px solid #9EE2BA}
-.sos-call{background:#FEECEA;color:#B42318;border:1.5px solid #F5B5AF}
+.sos-wa{background:#E7F8EE;color:#0E7A3E;border:1.5px solid #9EE2BA}.sos-call{background:#FEECEA;color:#B42318;border:1.5px solid #F5B5AF}
 .cap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
-.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cap-item{background:var(--bg);border-radius:12px;padding:10px 12px}
+.cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cap-item{background:var(--bg);border-radius:12px;padding:10px 12px}
 .cap-item-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700}
 .scan-wrap{position:relative;width:100%;max-width:440px;aspect-ratio:1/1;margin:0 auto;border-radius:20px;overflow:hidden;background:#09183A}
 .scan-wrap video{width:100%;height:100%;object-fit:cover;display:block}
@@ -47,7 +45,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}p{margin:0}h1,h2,h3{margin:0
 .note{margin-top:14px;color:var(--mut);font-size:13px}.lnk{display:inline-block;margin-top:8px;color:var(--blue);font-weight:600;font-size:13px}
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13px;color:#2A3A57}
 input,select,textarea{font:inherit;width:100%;min-height:46px;padding:10px 12px;border:1px solid #C5CFE0;border-radius:12px;background:#fff;color:var(--ink);transition:.15s}
-textarea{min-height:92px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(18,181,166,.18)}
+textarea{min-height:84px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(18,181,166,.18)}
 input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--teal)}input[type=file]{padding:9px}
 .k{flex-direction:row;align-items:center;gap:10px;font-weight:500;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#FAFBFD}
 [data-k=sub]{display:grid;gap:8px}[data-k=sub]:empty{display:none}
@@ -58,14 +56,13 @@ input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--t
 button{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border:0;border-radius:13px;cursor:pointer;transition:.15s}
 .go{background:linear-gradient(135deg,var(--blue),#0F8F9B);color:#fff;box-shadow:0 6px 16px rgba(23,71,168,.28)}.go:hover{filter:brightness(1.07)}button:disabled{opacity:.55;cursor:default}
 .ghost,button.s{background:#fff;color:var(--blue);border:1.5px solid #C5D3EE}
-.warnb{background:#FFF4E5;color:#B25E09;border:1.5px solid #F7B86B}
-.danb{background:#FEECEA;color:#B42318;border:1.5px solid #F5B5AF}
+.warnb{background:#FFF4E5;color:#B25E09;border:1.5px solid #F7B86B}.danb{background:#FEECEA;color:#B42318;border:1.5px solid #F5B5AF}.grnb{background:#E7F8EE;color:#0E7A3E;border:1.5px solid #9EE2BA}
 #msg,.msg{font-size:13.5px;color:#B42318;text-align:center}#msg:empty{display:none}
 .tm{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#FAFBFD;margin-bottom:10px}
+.tm-hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--navy)}
 canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px dashed #9FB0CE;border-radius:12px;touch-action:none}
 .r{padding:10px;border-radius:12px;text-align:center;color:#fff;font-weight:700}.rh{background:var(--red)}.rm{background:var(--amb)}.rl{background:var(--grn)}.rb{background:var(--blue)}
-.cd{display:grid;gap:3px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--grn);border-radius:14px;padding:12px 14px;margin-top:10px}.cd.h{border-left-color:var(--red)}.cd.m{border-left-color:var(--amb)}.cd.b{border-left-color:var(--blue)}.cd b{font-size:14px}
-.cd span{font-size:14px}
+.cd{display:grid;gap:3px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--grn);border-radius:14px;padding:12px 14px;margin-top:10px}.cd.h{border-left-color:var(--red)}.cd.m{border-left-color:var(--amb)}.cd.b{border-left-color:var(--blue)}.cd b{font-size:14px}.cd span{font-size:14px}
 .pb{height:8px;border-radius:99px;background:#DCE4F0;overflow:hidden;margin:6px 0 2px}.pb i{display:block;height:100%;border-radius:99px}.big{font-size:38px;font-weight:800;line-height:1.1;margin:4px 0}
 .lg{min-height:100vh;display:grid;grid-template-rows:auto 1fr}
 .lh{position:relative;overflow:hidden;color:#fff;padding:calc(34px + env(safe-area-inset-top)) 24px 56px;background:linear-gradient(160deg,var(--navy),var(--blue) 65%,#0E8A95)}
@@ -73,63 +70,56 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
 .lh h1{font-size:34px;letter-spacing:.02em;margin:14px 0 6px}.lh p{color:#D5E0F7;max-width:420px}.lh small{display:block;margin-top:14px;color:#9FB6E3}
 .lf{display:grid;place-items:start center;padding:0 16px 32px;margin-top:-34px;position:relative}
 .lc{width:100%;max-width:400px;display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(15,27,51,.12)}.lc h2{font-size:22px}.sub{color:var(--mut);margin-top:-8px}
-.do{display:none}.seg{display:flex;background:#E8EDF6;border-radius:12px;padding:4px;margin-bottom:14px}.seg a{flex:1;text-align:center;padding:9px;border-radius:9px;font-weight:600;font-size:14px;color:var(--mut)}.seg a.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,27,51,.12)}.tabs a.st{color:var(--red)}
+.do{display:none}.seg{display:flex;background:#E8EDF6;border-radius:12px;padding:4px;margin-bottom:14px}.seg a{flex:1;text-align:center;padding:9px;border-radius:9px;font-weight:600;font-size:14px;color:var(--mut)}.seg a.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,27,51,.12)}
 .ev-fbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px;display:grid;gap:10px}
-.ev-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ev-fgrid .w{grid-column:1/-1}
+.ev-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ev-fgrid .w{grid-column:1/-1}
 .ev-fbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut)}
 .ev-pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-right:6px;vertical-align:middle}
 .ev-p-Terjadwal{background:#FFF3DC;color:#B26A00}.ev-p-Berlangsung{background:#E8EFFD;color:var(--blue)}.ev-p-Menunggu{background:#FFEAD5;color:#C2410C}.ev-p-Selesai{background:#E3F8F5;color:#0B8F83}.ev-p-Dibatalkan{background:#FEECEA;color:var(--red)}
-/* STATISTIK DASHBOARD */
-.st-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.st-btns{display:flex;gap:8px;flex-wrap:wrap}
-.st-btn{min-height:38px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
-.st-btn.grn{background:var(--grn);color:#fff}
-.st-fgrid{display:grid;grid-template-columns:1fr;gap:10px}
-.st-ms{position:relative;width:100%}
+.st-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}.st-btns{display:flex;gap:8px;flex-wrap:wrap}
+.st-btn{min-height:38px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}.st-btn.grn{background:var(--grn);color:#fff}
+.st-fgrid{display:grid;grid-template-columns:1fr;gap:10px}.st-ms{position:relative;width:100%}
 .st-sbox{min-height:44px;padding:9px 12px;border:1px solid #C5CFE0;border-radius:12px;background:#fff;font-size:13.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .st-sbox span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
 .st-dd{display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #C5CFE0;border-radius:12px;max-height:240px;overflow-y:auto;z-index:20;box-shadow:0 10px 25px rgba(15,27,51,.14)}
-.st-dd label{flex-direction:row;align-items:center;gap:8px;padding:8px 12px;font-weight:400;font-size:13px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink)}
-.st-dd label:hover{background:var(--bg)}
+.st-dd label{flex-direction:row;align-items:center;gap:8px;padding:8px 12px;font-weight:400;font-size:13px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink)}.st-dd label:hover{background:var(--bg)}
 .st-dd input[type=checkbox]{width:16px;height:16px;min-height:16px;margin:0;flex:none}
-.st-note{background:#EEF6FF;border-left:5px solid #00A8CC;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin-top:14px;color:#1E3A5F}
-.st-note.warn{background:#FFF8E1;border-left-color:var(--amb);color:#5C3C00}
-.st-prio{background:#FFF5F5;border-left:5px solid var(--red);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}
-.st-prio ul{margin:6px 0 0;padding-left:20px;line-height:1.6}
-.st-prio.ok{background:#F3FBF5;border-left-color:var(--grn)}
-.st-agrid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
-.st-acard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(15,27,51,.04)}
-.st-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin:10px 0}
-.st-tile{background:var(--bg);border-radius:10px;padding:8px 6px;text-align:center}
-.st-tile b{display:block;font-size:16px;color:var(--navy)}.st-tile span{font-size:11px;color:var(--mut)}
+.st-note{background:#EEF6FF;border-left:5px solid #00A8CC;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin-top:14px;color:#1E3A5F}.st-note.warn{background:#FFF8E1;border-left-color:var(--amb);color:#5C3C00}
+.st-prio{background:#FFF5F5;border-left:5px solid var(--red);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}.st-prio ul{margin:6px 0 0;padding-left:20px;line-height:1.6}.st-prio.ok{background:#F3FBF5;border-left-color:var(--grn)}
+.st-agrid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}.st-acard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(15,27,51,.04)}
+.st-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin:10px 0}.st-tile{background:var(--bg);border-radius:10px;padding:8px 6px;text-align:center}.st-tile b{display:block;font-size:16px;color:var(--navy)}.st-tile span{font-size:11px;color:var(--mut)}
 .st-aitem{border-left:4px solid #CBD5E1;padding:8px 10px;margin-top:8px;font-size:13px;line-height:1.45;background:#FAFBFD;border-radius:0 10px 10px 0}
-.st-aitem.lv-high{border-left-color:var(--red);background:#FFF5F5}
-.st-aitem.lv-med{border-left-color:var(--amb);background:#FFFDF2}
-.st-aitem.lv-ok{border-left-color:var(--grn);background:#F3FBF5}
-.st-aitem.lv-info{border-left-color:#00A8CC;background:#F0FAFD}
-.st-saran{display:block;margin-top:3px;color:var(--mut);font-weight:400}
-.st-dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
-.st-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(15,27,51,.04);grid-column:span 12}
-.st-ctitle{font-size:14.5px;font-weight:700;color:var(--navy);margin:0 0 10px}
-.st-cbox{position:relative;width:100%;min-height:240px;max-width:100%}
+.st-aitem.lv-high{border-left-color:var(--red);background:#FFF5F5}.st-aitem.lv-med{border-left-color:var(--amb);background:#FFFDF2}.st-aitem.lv-ok{border-left-color:var(--grn);background:#F3FBF5}.st-aitem.lv-info{border-left-color:#00A8CC;background:#F0FAFD}
+.st-saran{display:block;margin-top:3px;color:var(--mut);font-weight:400}.st-dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.st-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(15,27,51,.04);grid-column:span 12}.st-ctitle{font-size:14.5px;font-weight:700;color:var(--navy);margin:0 0 10px}.st-cbox{position:relative;width:100%;min-height:240px;max-width:100%}
 @media(min-width:700px){
  .tiles,.cap-grid{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.grid>.w{grid-column:1/-1}.fcard{padding:24px}.bar{margin:22px -24px -24px;padding:14px 24px}
- .ev-fgrid{grid-template-columns:2fr 1fr 1fr 1fr}.ev-fgrid .w{grid-column:auto}
- .st-fgrid{grid-template-columns:1fr 1fr}.st-agrid{grid-template-columns:1fr 1fr}
- .st-c4{grid-column:span 6}.st-c6{grid-column:span 6}.st-c8{grid-column:span 12}.st-c12{grid-column:span 12}
+ .ev-fgrid{grid-template-columns:2fr 1fr 1fr 1fr}.ev-fgrid .w{grid-column:auto}.st-fgrid,.st-agrid{grid-template-columns:1fr 1fr}
+ .st-c4,.st-c6{grid-column:span 6}.st-c8,.st-c12{grid-column:span 12}
 }
 @media(min-width:1060px){.st-c4{grid-column:span 4}.st-c8{grid-column:span 8}.st-fgrid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:900px){
-.side{overflow-y:auto;display:flex;flex-direction:column;gap:6px;width:264px;flex:none;position:sticky;top:0;height:100vh;padding:22px 14px;background:linear-gradient(180deg,#0B2559,#09183A);color:#C5D2EE}
-.brand{display:flex;align-items:center;gap:12px;padding:0 8px 10px;color:#fff}.brand small{display:block;color:#8FA6D6}
-.side nav{display:grid;gap:4px}.side nav a,.side .out{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-weight:600;font-size:14px}.side nav a:hover,.side .out:hover{background:rgba(255,255,255,.08)}
-.side nav a.on{background:rgba(18,181,166,.2);color:#7EE8D6}.side .out{color:#F0A8A2}.side .sosl{margin-top:auto;display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:14px;background:rgba(229,72,77,.2);color:#FFB4AE}.side .sosl.on{background:rgba(229,72,77,.35)}.gh{display:block;padding:12px 12px 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7F95C2}.mo{display:none}.do{display:block}
-.tabs,.outm{display:none}.page{padding:28px 32px 40px}.bar{bottom:0}.top{padding-left:32px;padding-right:32px}.top .logo{display:none}.top h1{font-size:20px}.who{max-width:none}
-.lg{grid-template-rows:none;grid-template-columns:1.1fr 1fr}.lh{display:flex;flex-direction:column;justify-content:center;padding:60px}.lh h1{font-size:46px}.lf{place-items:center;margin:0;padding:32px}}
+ .side{overflow-y:auto;display:flex;flex-direction:column;gap:6px;width:264px;flex:none;position:sticky;top:0;height:100vh;padding:22px 14px;background:linear-gradient(180deg,#0B2559,#09183A);color:#C5D2EE}
+ .brand{display:flex;align-items:center;gap:12px;padding:0 8px 10px;color:#fff}.brand small{display:block;color:#8FA6D6}
+ .side nav{display:grid;gap:4px}.side nav a,.side .out{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-weight:600;font-size:14px}.side nav a:hover,.side .out:hover{background:rgba(255,255,255,.08)}
+ .side nav a.on{background:rgba(18,181,166,.2);color:#7EE8D6}.side .out{color:#F0A8A2}.side .sosl{margin-top:auto;display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:14px;background:rgba(229,72,77,.2);color:#FFB4AE}.side .sosl.on{background:rgba(229,72,77,.35)}.gh{display:block;padding:12px 12px 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7F95C2}
+ .mo,.tabs,.outm{display:none}.do{display:block}.page{padding:28px 32px 40px}.bar{bottom:0}.top{padding-left:32px;padding-right:32px}.top .logo{display:none}.top h1{font-size:20px}.who{max-width:none}
+ .lg{grid-template-rows:none;grid-template-columns:1.1fr 1fr}.lh{display:flex;flex-direction:column;justify-content:center;padding:60px}.lh h1{font-size:46px}.lf{place-items:center;margin:0;padding:32px}
+}
 </style></head><body><div id="app"></div><script>
 const API="https://script.google.com/macros/s/AKfycbyiUoZpxq5Z6b8ZAjxcywsMG8hcI40y60AjK2Qar-PsIJqKjcMQ16eUaPF7b1bDvYxW7w/exec";
+const SAPAPI="https://script.google.com/macros/s/AKfycbyBvgx4a1rtfuCfx0-h5WEP1Pb82DvVMFcPhBOAQY9dJiJ197daXpgkfWJUBS02b5Q_/exec";
 const TRACKER="https://hsepriamanaya.github.io/hazard-tracker-dp/";
+const CDN={
+ qr:"https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js",
+ jsqr:"https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js",
+ chart:"https://cdn.jsdelivr.net/npm/chart.js",
+ dl:"https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0",
+ pptx:"https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js",
+ xlsx:"https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"
+};
+const PT_LOGO_B64="iVBORw0KGgoAAAANSUhEUgAAANIAAAA8CAMAAAAkCRSCAAAAkFBMVEX///////7+/////v/+/v/+/v79/v79/f79/f39/fz6/f78/Pz5+frz9fXr9fXs7Ozh6ezj4+Pf4OLV1da01tTHycuEyb97yr17yb13ybvBwcGxucOqsbuZsM2BwMGWr8uioqONmal7e3tRcJddXV1SUlI8Vn0rYK0rYKonWqhDQ0M+Pj45OTkzMzMvLy8pKSnYTKx4AAAMDklEQVR42t1aaXujOBJWu1tu1oAx4nCMcQAFnjgg8P//d1ulG9vpmdlP66kkDha6XtWhqpIIodvtlm6A4IM62kIJ+RcSfUlUm0PG2GEPBB8HR2y/jwMA9YKQ9uXpdHqTVL5fLX1d38syzyLygnyKy9Px+HY6wd/x/fr1qenrCmWnU3l4RT7lmkcAqfzwIQHSt9Nb9oJ8OhhIx1PefX06wVNlp/z1+HQAdpyQITD7HLl0VVwCSEcJir0cpjA/HZFRACzffyCbNCQQvCPCKvcvJntbwpBHSvBIdkUmASoL6XR8PdHbBNpAwNzDUGmT4xLI5KmMfTbRwJAFGoSBeRnat/4Yq9ryO/VefV/T6y6ktiiUv6tlpncjwtak5p7vyEGLnoKEON++Z9M/Yx5dPf2pR/oP+3toRiUmBYkSpgy5gXSS3HPuHiVJXVdA57qITCdFW+iXrK6KosiKqq4ib+kraBN7s8kqZl5lVRb6b6BmYsditaMUR6Mka9XXVX8khhEyX/TIoTxJ87Ajv5FP0owDJGsgnBMRknqZZyHEPE881Zj4jcunAJ7EBASvRetWrYXagse6ICDFKMYCvwWEDWKyNSmpJ6yZqIKQtLd5geEWoFsN300RFppa2Czm8zJP7YpPcQ6g3gASmIu4uX59AZdOmt58mweQxDiMI/yJGw+VCHUWUivfIc3c8IGwcRrGaamJlHZKAz7D64hSaNSKSfSa3SABUHOYllbVhLGGvu+hDD6HCgsB0jwMw+jVkhOYYdx5TD1MMOF9nr/nWzkFcrh0Hx+lRz6k861LGVI9zgXWBiAaEiwNU5TwxUFq5zZl7cytyHcTnyaYIqVxP3LRx5Yrc8uY6Q1L4jiO+FJH8D/UVZZaDt/aNYNRh7FIMy4qEqz0K84bCWm7xef3cg/97ONodzg3l5j88iC1+rm7tWtIjqrh5hDwEbQjHgY9c6gvsu7WRxTFqGWj5hIlERegEMloauoFWCq3iUILpbexcJCSCZ/PS7uaxSFvGgVpE2Q5uBKlUu99dmkeINEQYsQwaG/dPSSQKljNAlSKMydNPAzDiE+ZljzSwcx7UI6AjUMS9A5SP8RhRPmtsDIFQwEkHNBCyuSyRIJb3cxEG0Qhm3jg1CsqYN6XJt+AgP3MT2j/yngD/GII6JFLgVrsR0ggTCTl062vIzvgeeb4yOezmqjkEq1Q3jgsbOwgAcOkNbm1ToJCyaXAcWkBKWZh7AQZJbuG/9EwWIvxa5sjIIBEyYaCf3RESDgOg/LLHaT6T5Dgs+pvI1gjixEAjD3q99x5gkeSfmmRSQ5SQCpT0y33E0gCjE/fi9mYGxJy1W4Uhrtg6xskgPRrA7EGGO036TIAIijEN/u/CQm64mBeC8ktLTmUg0kHqytEHxIHidRgpQSsrgepEwIqgoF2y/0EEtjUQYDJjsyaJQO2gxHmzqBkjYG0BUSlco4A0kEjeuBS8I0uwb4ilgFkDpyawLAtBvsL229xHrWRVZBC0guBu0BkBS/SNaveLvczSOeEJcUgtGbCZw2LiA3buZe7yi+yv1hIm1j6RuitlhHNNY8euaR30DuLF5B0HLt0ZfpAd2HtdHW5W1pIhTTklkuo5dqI1Z4yPUBSFq9eOLUWdVZGkPBJ70y54UWTEybxoCNU7g6oYNJsXFZb7cKLOEniuBrAhtEVpGwciihJ0yRJskSzpF4qcGvht3AbslriqqKSiwZSvdSqJps4+d48FBScVjaMzEgZbBKyHeWzqhlfGjVzhKRsgzQPe2UzHs0DCC06PdOs9wEf0oTv5Gu9uQdhPyXa99H7jYFkbPygICnbLpNSIe5hdkB+O99xKUCToDmJm0RvVk9pAjnIacup53npIOWNebEWvAq8EUm9VlDrEKGvNRgatVBmA9dzJ3xgEgnVW1Qg558oLuFG2xvOtoPRFAQx+lyqR7Uc55HrBSpGY69grBDLMiVfklHlm6VSF2pdcgETCJ0i52qnmXGeg8SSXucosQtuHmmaeW56yFJq2toxUs/Pjr2RvG92AnFq3tMkCZQqNT4ky6VL40A5Lq1U//802I3OF0fWT317e/eKL35Y69LmXkxJH99SW0Lun+gqkP1TzYcvT2r7E5GPyYejzrCleX9vvPKP10pQHjA40vThRO3SeOVXHxJ9SD24UvqNVHpsoXet4TtwdJU5CFe16Z0gYNv7VMO6zxiD2E+ZvpOQtOG+XD4+TU7v+pdceiYE//yY5FFZo7/TwM/NqH8NQroaSNagXwDqp0rqfXmQwOhW4HxkWWHTB7LvDD2SKnNRWcW8NlkVm22IVRk0NlXxe8WSFJqHNiyoC9u0qGVLHDXR+wQMz1hR2bFIGEL/kkyYles0F0DqcgfpfPlSpWtIsDHMci8VYoRY28b+WCbEJMNvrFWoXY+GMrrmgul9EZwzuU/roBcD2Qk8a2jLzabElp7ox2wUAv133M0r9KZk0STrT9wuUwtfkXq9jAcpW1cJaYfOkeQRGO7OZJPXkGTwjyRMFEkhllb7r9BbuoJEtS/rIMF2K/ROzIlx7FTBdFNOG0CauYEEYwl0fCwk4Oqgt3px44F2GuZJd6FC/u3PTkqYhLTNtG2An02m2XcHqVtq8OLSlLViMK7O1GeqaFJFGhLICwQadAVpYKmsmlivtpXd1WOvvQEf0lTI7JMHKQXHOFUNJqb8Jy7OsqQalI/3m2RSwK6SS3vt7gGkKJLZrztIAfqN+rlXfQaec85H5iAFQcxh4daQ+ntHfamVmRqeQkqjAUYJPUiTHUuGINLvNaHBrITkFxgICwndIyl56Krm30CqwihE0hPFJdQhFF1BAn9QTDBKtOKStGJRZHN6BlL/FFKGkfkK0mhSH92sIKWC65JCaEhbeV6BU+92P0ihEDXniOwamXi9fn2udOmRS631ileQaMhH0B3wu3xd6jlQ35o8RLV0SQo/2XMuMZqBRNI1lwIbJklIkwlaChO8b8GDkOoEuvSDRoXSJYBEImUhrmvzsLSZpGo0gc43kNDZDzFj4kOalxtSZyAxZQHH0YYqa0gQ9SIffS7dQUocJKEhgTqBdftCLv0GMQwL5X1DuL0NG/QdPldcqtUcwGbrlA/Gbs8g0WSA0LyYhwSiCQtplBntNjMGOMXsCBrlLqJPIYFoAv+ecKkTlkv0HhLwaXf+AAcIdAnd0wN6suedfMU6eHFd70smXqpNxgfNAx6bhGsuKS3AYKqbHsyD0aV0blnGYLuqLN8MpFBCCii/1YHPpUCOFXiQpEfkdEn2/4NE7PLRIKTfvzGb3HSHAK8/7A/5+0e3FjyVwWWxZzF0YA3mITWQ2rMYUhLSFIwtn761eEzm4MCW9xF9CinEROBTizerYDDB1JnKWcyWSzInfshLmW0NyY+sA85AhCGT/Pc5cWcebKYumwTH1E7BF65T1yAtoxRHSru5t4kCYGMra2p/RnJJrrrSDKVdK8HDhMtUc8elXqaRstbk0kFdZVHWTXblYL5xLo+ftyiEqFhfeO9BHUtjaiX2Id1kPteLl2jUKZ2/3YbMuDLLDCogDyfScVl0Yg6U7aar9tp7YNK0oD4aZ8DTJZmNQCdinlUeDDOyeqibOs9BJ8sUuQOgDZ6Z+edL+sjMHKmfyp0nKdVQkODeKa45pjt5Z3zVgLZDb4as+75yqcteUUdN5qBW4tP36Z0RBwuA2QpKYz6OXajzaqYDntkMb6HKeLVGJE/7dj81InMKeFQn7asT+Dh8ejAPRP0IwVYD3zq8qwgU2ISETsrYpEKUWR8/jlW1KE2sW+/aO09fdWpLKOYj5dyRS/8x2646fpZnm6e/DmqDh7hvPST93453/9TIiwFtmGhNQ34qT+pMdkcbffHBh1TuVhcf6PMgcJWNeJYSuEtO3HfnSoKHHMQq0UEfxyJ3PR6Ox1LdT8llpLG+ygFMerXrKXj6Iu+mIKRdo6J2eYdIHz6jOL7ehTx5VoGTvyjf++oglSfYlF7tDpG8b6Mtm77H4W6nHPFG3svdXsstpPJdJYUUo/DeA/gOh9e7YRiB3OkLDsd38MdV5u5T3Xso8z35QV5PlRy9+xnWsszz/Za8IG33Hnk3kA/7/Y78+4i+6OX3jSO6on/lZf7XpP8C/SbfyPThRIUAAAAASUVORK5CYII=";
+
 const $=s=>document.querySelector(s),S=JSON.parse(localStorage.sahabat||"{}");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const msg=t=>{const e=$("#msg");if(e)e.textContent=t};
@@ -137,6 +127,18 @@ const post=b=>fetch(API,{method:"POST",body:JSON.stringify(b)}).then(r=>r.json()
 const Q=()=>JSON.parse(localStorage.antrian||"[]"),setQ=q=>localStorage.antrian=JSON.stringify(q);
 const save=()=>{try{localStorage.sahabat=JSON.stringify(S)}catch(e){}};
 const p2=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+const curMonthRange=()=>{const n=new Date();return{a:ymd(new Date(n.getFullYear(),n.getMonth(),1)),b:ymd(new Date(n.getFullYear(),n.getMonth()+1,0))}};
+const opt=(a,t="Pilih")=>`<option value="">${t}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join("");
+const nd=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,""),cd=(a,b)=>{a=nd(a);b=nd(b);return!!a&&!!b&&(a.indexOf(b)==0||b.indexOf(a)==0)};
+const HSE=()=>cd("HSE",(S.profil||{}).dept);
+
+const LOADS={};
+function loadScript(url){
+ if(!LOADS[url])LOADS[url]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=url;s.onload=ok;s.onerror=()=>{delete LOADS[url];no(new Error("Gagal memuat pustaka. Periksa koneksi."))};document.head.appendChild(s)});
+ return LOADS[url];
+}
+
 const IC={home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6",scan:"M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M7 12h10",wa:"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"};
 const ic=n=>`<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="${IC[n]}"/></svg>`;
 
@@ -155,16 +157,18 @@ function shell(judul,isi,aktif,balik){
   ["Tautan",[["link","Follow up","",f]]]
  ];
  const it=n=>`<a class="${n[1]==aktif?"on":""}" ${n[3]?`href="${esc(n[3])}" target=_blank rel=noopener`:`onclick="${n[2]}"`}>${ic(n[0])}${n[1]}${n[0]=="inbox"?"<i class=tb></i>":""}</a>`;
- const tabItems=[["home","Beranda","Beranda","menu()"],["scan","Scan QR","Scan QR","bukaScan()"],["inbox","Temuan departemen","Temuan","temuan()"],["phone","Emergency call","Darurat","kontak()","st"]];
+ const tabs=[["home","Beranda","Beranda","menu()"],["scan","Scan QR","Scan QR","bukaScan()"],["inbox","Temuan departemen","Temuan","temuan()"],["phone","Emergency call","Darurat","kontak()","st"]];
  $("#app").innerHTML=`<div class=app><aside class=side><div class=brand><span class=logo>S</span><div><b>SAHABAT</b><small>Priamanaya Group</small></div></div><nav>${G.map(x=>`<small class=gh>${x[0]}</small>`+x[1].map(it).join("")).join("")}</nav><a class="sosl${aktif=="Emergency call"?" on":""}" onclick=kontak()>${ic("phone")}Emergency call</a><a class=out onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}Keluar</a></aside>
 <div class=main><header class=top>${balik?`<a class=bk onclick="${balik===1?'menu()':balik}">${ic("back")}</a>`:`<span class=logo>S</span>`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span><a class=outm title="Keluar" onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}</a></header><main class=page>${isi}</main></div>
-<nav class=tabs>${tabItems.map(n=>`<a class="${n[4]||""} ${n[1]==aktif?"on":""}" onclick="${n[3]}">${ic(n[0])}<span>${n[2]}</span>${n[0]=="inbox"?"<i class=tb></i>":""}</a>`).join("")}</nav></div>`;scrollTo(0,0)}
+<nav class=tabs>${tabs.map(n=>`<a class="${n[4]||""} ${n[1]==aktif?"on":""}" onclick="${n[3]}">${ic(n[0])}<span>${n[2]}</span>${n[0]=="inbox"?"<i class=tb></i>":""}</a>`).join("")}</nav></div>`;scrollTo(0,0);
+}
 const badge=n=>document.querySelectorAll(".tb").forEach(b=>b.textContent=n?n:"");
-const opt=(a,t="Pilih")=>`<option value="">${t}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join("");
 
+// ==================== AUTENTIKASI & CAPAIAN SAP ====================
 function login(){stopScan();$("#app").innerHTML=`<div class=lg><section class=lh><span class=logo>S</span><h1>SAHABAT</h1><p>Sistem Akuntabilitas Hazard dan Inspeksi Berkelanjutan Terpadu</p><small>Priamanaya Group</small></section><section class=lf><div class=lc><h2>Masuk</h2><p class=sub>Gunakan NIK dan PIN Anda.</p>
 <label>NIK<input id=nik autocomplete=username placeholder="002.24.01287"></label><label>PIN<input id=pin type=password inputmode=numeric maxlength=6 autocomplete=current-password placeholder="4-6 angka" onkeydown="if(event.key=='Enter')auth('sahabatLogin')"></label>
 <button class=go onclick="auth('sahabatLogin')">Masuk</button><button class=ghost onclick="auth('sahabatDaftar')">Daftar akun baru</button><p id=msg></p></div></section></div>`}
+
 async function auth(a){msg("Memproses...");try{
  const r=await post({action:a,nik:$("#nik").value,pin:$("#pin").value});
  if(!r.success)return msg(r.message);
@@ -172,10 +176,6 @@ async function auth(a){msg("Memproses...");try{
  S.token=r.token;S.profil=r.profil;
  const m=await post({action:"sahabatMasters",token:S.token});S.masters=m.data;S.mt=Date.now();save();menu();kirimAntrian();cekHadir();
 }catch(e){msg("Tidak ada koneksi. Coba lagi.")}}
-
-const SAPAPI="https://script.google.com/macros/s/AKfycbyBvgx4a1rtfuCfx0-h5WEP1Pb82DvVMFcPhBOAQY9dJiJ197daXpgkfWJUBS02b5Q_/exec";
-const ymd=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
-const curMonthRange=()=>{const n=new Date();return{a:ymd(new Date(n.getFullYear(),n.getMonth(),1)),b:ymd(new Date(n.getFullYear(),n.getMonth()+1,0))}};
 
 async function fetchSapData(a,b){
  const url=((S.masters||{}).cfg||{}).SAP_URL||SAPAPI;
@@ -190,38 +190,50 @@ async function fetchSapData(a,b){
  return d;
 }
 
+function sapBarsHtml(d,compact){
+ const items=[["Inspeksi",d["Inspeksi KPLH"]],["Observasi",d["Observasi"]],["Safety talk"+(compact?"":"/P5M"),d["Safety Talk"]],["Hazard"+(compact?"":" report"),d["Hazard Report"]]];
+ return items.map(([l,x])=>{
+  const p=parseInt(x.Pct)||0,c=p>=100?"grn":p>=50?"amb":"red";
+  return compact
+   ?`<div class=cap-item><div class=cap-item-top><span>${l}</span><span style="color:var(--${c})">${p}%</span></div><div class=pb><i style="width:${Math.min(p,100)}%;background:var(--${c})"></i></div><small>${esc(x.Act)} / ${esc(x.Goal)} laporan</small></div>`
+   :`<div class=cd style="border-left-color:var(--${c})"><b>${l}</b><small>${esc(x.Act)} dari ${esc(x.Goal)} laporan</small><div class=pb><i style="width:${Math.min(p,100)}%;background:var(--${c})"></i></div><b>${p}%</b></div>`;
+ }).join("");
+}
+
 function renderCapHome(d,a,b,t,segarkan){
  const el=$("#cap-home");if(!el)return;
- if(d.status=="not_found"){
-  el.innerHTML=`<small>Anda belum terdaftar sebagai pengawas di Portal SAP, sehingga target bulan ini belum tersedia.</small>`;
-  return;
- }
- const item=(l,x)=>{const p=parseInt(x.Pct)||0,c=p>=100?"grn":p>=50?"amb":"red";return `<div class=cap-item><div class=cap-item-top><span>${l}</span><span style="color:var(--${c})">${p}%</span></div><div class=pb><i style="width:${Math.min(p,100)}%;background:var(--${c})"></i></div><small>${esc(x.Act)} / ${esc(x.Goal)} laporan</small></div>`};
- el.innerHTML=`<div class=cap-head>
-  <div><small>Periode ${esc(a)} s/d ${esc(b)}</small><div style="font-size:28px;font-weight:800;color:var(--navy);line-height:1.15;margin-top:2px">${esc(d.TotalSAP)}</div></div>
-  <a class=lnk style="margin:0;white-space:nowrap" onclick="capaian()">Cek tanggal lain →</a>
- </div>
- <div class=cap-grid>${item("Inspeksi",d["Inspeksi KPLH"])}${item("Observasi",d["Observasi"])}${item("Safety talk",d["Safety Talk"])}${item("Hazard",d["Hazard Report"])}</div>
+ if(d.status=="not_found"){el.innerHTML=`<small>Anda belum terdaftar sebagai pengawas di Portal SAP, sehingga target bulan ini belum tersedia.</small>`;return}
+ el.innerHTML=`<div class=cap-head><div><small>Periode ${esc(a)} s/d ${esc(b)}</small><div style="font-size:28px;font-weight:800;color:var(--navy);line-height:1.15;margin-top:2px">${esc(d.TotalSAP)}</div></div><a class=lnk style="margin:0;white-space:nowrap" onclick="capaian()">Cek tanggal lain →</a></div>
+ <div class=cap-grid>${sapBarsHtml(d,true)}</div>
  <small style="display:block;margin-top:10px">${segarkan?"Memperbarui data terbaru...":"Diperbarui "+Math.max(0,Math.round((Date.now()-t)/6e4))+" menit lalu"} · <a class=lnk style="margin:0" onclick="loadCapHome(1)">Segarkan</a></small>`;
 }
 
 async function loadCapHome(paksa){
  if(HSE()||!$("#cap-home"))return;
  const {a,b}=curMonthRange(),k=a+"|"+b,C=S.capCur,adaCache=C&&C.k==k&&C.d;
- if(adaCache){
-  renderCapHome(C.d,a,b,C.t,!paksa&&Date.now()-C.t>=3e5);
-  if(!paksa&&Date.now()-C.t<3e5)return;
- }
- try{
-  const d=await fetchSapData(a,b);
-  S.capCur={k,t:Date.now(),d};save();
-  if($("#cap-home"))renderCapHome(d,a,b,S.capCur.t,false);
- }catch(e){
-  const el=$("#cap-home");
-  if(!adaCache&&el)el.innerHTML=`<small>Gagal memuat capaian bulan ini: ${esc(e.message)} · <a class=lnk style="margin:0" onclick="loadCapHome(1)">Coba lagi</a></small>`;
- }
+ if(adaCache){renderCapHome(C.d,a,b,C.t,!paksa&&Date.now()-C.t>=3e5);if(!paksa&&Date.now()-C.t<3e5)return}
+ try{const d=await fetchSapData(a,b);S.capCur={k,t:Date.now(),d};save();if($("#cap-home"))renderCapHome(d,a,b,S.capCur.t,false)}
+ catch(e){const el=$("#cap-home");if(!adaCache&&el)el.innerHTML=`<small>Gagal memuat capaian bulan ini: ${esc(e.message)} · <a class=lnk style="margin:0" onclick="loadCapHome(1)">Coba lagi</a></small>`}
 }
 
+function renderCap(d,a,b,t,segarkan){
+ const per=`<div class=fcard style="margin-bottom:14px"><b style="display:block;font-size:14.5px;margin-bottom:10px;color:var(--navy)">Cek Capaian Berdasarkan Tanggal</b><div class=grid><label>Dari tanggal<input type=date id=sa value="${a}"></label><label>Sampai tanggal<input type=date id=sb value="${b}"></label></div><button class=go style="margin-top:12px;width:100%" onclick="capaian($('#sa').value,$('#sb').value,1)">Tampilkan capaian</button></div>`;
+ if(d.status=="not_found")return shell("Capaian SAP saya",`${per}<p class=note>Anda belum terdaftar sebagai pengawas di Portal SAP pada rentang tanggal tersebut.</p>`,"Capaian SAP saya",1);
+ shell("Capaian SAP saya",`${per}<section class=hero><small>Total capaian SAP · ${esc(a)} s/d ${esc(b)}</small><div class=big>${esc(d.TotalSAP)}</div><p>${esc(d.Nama)} · ${esc(d.Jabatan)}</p></section>${sapBarsHtml(d,false)}<small id=capst style="display:block;margin-top:10px">${segarkan?"Memperbarui data terbaru...":"Diperbarui "+Math.max(0,Math.round((Date.now()-t)/6e4))+" menit lalu"} · <a class=lnk onclick="capaian('${a}','${b}',1)">Segarkan</a></small>`,"Capaian SAP saya",1);
+}
+
+async function capaian(a,b,paksa){
+ if(HSE())return shell("Capaian SAP saya","<p class=note>Departemen HSE tidak memiliki target SAP.</p>","Capaian SAP saya",1);
+ const def=curMonthRange();a=a||def.a;b=b||def.b;
+ if(a>b)return alert("Tanggal 'Dari' tidak boleh lebih besar dari tanggal 'Sampai'.");
+ const k=a+"|"+b,C=S.cap,adaCache=C&&C.k==k&&C.d;
+ if(adaCache){renderCap(C.d,a,b,C.t,!paksa&&Date.now()-C.t>=3e5);if(!paksa&&Date.now()-C.t<3e5)return}
+ else shell("Capaian SAP saya","<p class=note id=m0>Memuat data dari Portal SAP...</p>","Capaian SAP saya",1);
+ try{const d=await fetchSapData(a,b);S.cap={k,t:Date.now(),d};save();if($("#sa")||$("#m0"))renderCap(d,a,b,S.cap.t,false)}
+ catch(e){if(!adaCache&&$("#m0"))$("#m0").textContent="Gagal memuat: "+e.message;else if($("#capst"))$("#capst").textContent="Gagal menyegarkan (menampilkan data tersimpan)."}
+}
+
+// ==================== BERANDA, KONTAK DARURAT & TEMUAN ====================
 function ringkas(){const e=$("#rs");if(!e)return;const L=S.ts;if(!L){e.innerHTML="<small>Memuat...</small>";return}const n=x=>L.filter(t=>x.test(t.risiko||"")).length;
  e.innerHTML=`<div class=grid style="grid-template-columns:repeat(4,1fr);text-align:center"><div><div class=big>${S.tot??L.length}</div><small>Terbuka</small></div><div><div class=big style="color:var(--red)">${n(/high/i)}</div><small>HIGH</small></div><div><div class=big style="color:var(--amb)">${n(/med/i)}</div><small>MEDIUM</small></div><div><div class=big style="color:var(--grn)">${n(/low/i)}</div><small>LOW</small></div></div><small style="display:block;margin-top:10px">Departemen: ${esc(S.dpt||"-")} · buka menu <b>Temuan departemen</b> di samping untuk menindaklanjuti</small>`}
 
@@ -240,36 +252,15 @@ ${HSE()?"":`<h3 class=sec>Capaian SAP bulan ini</h3><div class=fcard id=cap-home
  Date.now()-(S.tt||0)>3e5&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
  Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();save()}}).catch(()=>{})}
 
-function waNum(s){
- let d=String(s||"").replace(/[^0-9]/g,"");
- if(d.length<8)return"";
- if(d.startsWith("0"))d="62"+d.slice(1);
- else if(d.startsWith("8"))d="62"+d;
- return d;
-}
-async function refreshKontak(){
- try{
-  const m=await post({action:"sahabatMasters",token:S.token});
-  if(m.success){S.masters=m.data;S.mt=Date.now();save();kontak()}
- }catch(e){alert("Gagal menyegarkan kontak: "+e.message)}
-}
+function waNum(s){let d=String(s||"").replace(/[^0-9]/g,"");if(d.length<8)return"";return d.startsWith("0")?"62"+d.slice(1):d.startsWith("8")?"62"+d:d}
+async function refreshKontak(){try{const m=await post({action:"sahabatMasters",token:S.token});if(m.success){S.masters=m.data;S.mt=Date.now();save();kontak()}}catch(e){alert("Gagal menyegarkan kontak: "+e.message)}}
 function kontak(){
  const K=S.masters.kontak||[];
  const cards=K.map(k=>{
-  const tel=String(k[1]||"").replace(/[^0-9+]/g,"");
-  const wa=waNum(k[1]);
-  const pesan=encodeURIComponent(`Halo ${k[0]||"Tim Darurat"}, saya ${S.profil?.nama||""} ingin melaporkan kondisi darurat.`);
-  return `<div class=sos-card>
-   <b>${esc(k[0]||"-")}</b>
-   <small>${esc(k[1]||"")}${k[2]?" · "+esc(k[2]):""}</small>
-   <div class=sos-acts style="${wa?"":"grid-template-columns:1fr"}">
-    ${wa?`<a class="sos-btn sos-wa" href="https://wa.me/${wa}?text=${pesan}" target=_blank rel=noopener>${ic("wa")}Chat WhatsApp</a>`:""}
-    <a class="sos-btn sos-call" href="tel:${esc(tel)}">${ic("phone")}Telepon</a>
-   </div>
-  </div>`;
+  const tel=String(k[1]||"").replace(/[^0-9+]/g,""),wa=waNum(k[1]),pesan=encodeURIComponent(`Halo ${k[0]||"Tim Darurat"}, saya ${S.profil?.nama||""} ingin melaporkan kondisi darurat.`);
+  return `<div class=sos-card><b>${esc(k[0]||"-")}</b><small>${esc(k[1]||"")}${k[2]?" · "+esc(k[2]):""}</small><div class=sos-acts style="${wa?"":"grid-template-columns:1fr"}">${wa?`<a class="sos-btn sos-wa" href="https://wa.me/${wa}?text=${pesan}" target=_blank rel=noopener>${ic("wa")}Chat WhatsApp</a>`:""}<a class="sos-btn sos-call" href="tel:${esc(tel)}">${ic("phone")}Telepon</a></div></div>`;
  }).join("");
- shell("Emergency call",`${K.length?cards:`<p class=note>Belum ada kontak darurat. Admin HSE mengisinya di tab KONTAK DARURAT pada Google Sheets.</p>`}
- <p class=note><a class=lnk style="margin:0" onclick="refreshKontak()">Segarkan daftar kontak</a></p>`,"Emergency call",1);
+ shell("Emergency call",`${K.length?cards:`<p class=note>Belum ada kontak darurat. Admin HSE mengisinya di tab KONTAK DARURAT pada Google Sheets.</p>`}<p class=note><a class=lnk style="margin:0" onclick="refreshKontak()">Segarkan daftar kontak</a></p>`,"Emergency call",1);
 }
 
 async function temuan(d){shell("Temuan departemen","<p class=note id=m0>Memuat...</p>","Temuan departemen",1);
@@ -282,1170 +273,6 @@ async function temuan(d){shell("Temuan departemen","<p class=note id=m0>Memuat..
 ${r.data.length?r.data.map((t,i)=>`<a class="cd ${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":""}" onclick="detail(${i})"><b>${esc(t.risiko||"-")} · ${esc(t.status)}</b><span>${esc(t.bahaya)}</span><small>${esc(t.tgl)} · ${esc(t.perusahaan)} · ${esc(t.area)} / ${esc(t.lokasi)}</small><small>Pelapor: ${esc(t.pelapor)} · ID ${esc(t.id)} · Ketuk untuk membuka dan menutup temuan</small></a>`).join(""):"<p class=note>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}`,"Temuan departemen",1);badge(S.tot)}
  catch(e){$("#m0").textContent="Gagal memuat: "+e.message}}
 
-function renderCap(d,a,b,t,segarkan){
- const per=`<div class=fcard style="margin-bottom:14px"><b style="display:block;font-size:14.5px;margin-bottom:10px;color:var(--navy)">Cek Capaian Berdasarkan Tanggal</b><div class=grid><label>Dari tanggal<input type=date id=sa value="${a}"></label><label>Sampai tanggal<input type=date id=sb value="${b}"></label></div><button class=go style="margin-top:12px;width:100%" onclick="capaian($('#sa').value,$('#sb').value,1)">Tampilkan capaian</button></div>`;
- if(d.status=="not_found")return shell("Capaian SAP saya",`${per}<p class=note>Anda belum terdaftar sebagai pengawas di Portal SAP pada rentang tanggal tersebut.</p>`,"Capaian SAP saya",1);
- const bar=(l,x)=>{const p=parseInt(x.Pct)||0,c=p>=100?"grn":p>=50?"amb":"red";return `<div class=cd style="border-left-color:var(--${c})"><b>${l}</b><small>${esc(x.Act)} dari ${esc(x.Goal)} laporan</small><div class=pb><i style="width:${Math.min(p,100)}%;background:var(--${c})"></i></div><b>${p}%</b></div>`};
- shell("Capaian SAP saya",`${per}<section class=hero><small>Total capaian SAP · ${esc(a)} s/d ${esc(b)}</small><div class=big>${esc(d.TotalSAP)}</div><p>${esc(d.Nama)} · ${esc(d.Jabatan)}</p></section>
-${bar("Inspeksi",d["Inspeksi KPLH"])}${bar("Observasi",d["Observasi"])}${bar("Safety talk/P5M",d["Safety Talk"])}${bar("Hazard report",d["Hazard Report"])}<small id=capst style="display:block;margin-top:10px">${segarkan?"Memperbarui data terbaru...":"Diperbarui "+Math.max(0,Math.round((Date.now()-t)/6e4))+" menit lalu"} · <a class=lnk onclick="capaian('${a}','${b}',1)">Segarkan</a></small>`,"Capaian SAP saya",1)
-}
-async function capaian(a,b,paksa){if(HSE())return shell("Capaian SAP saya","<p class=note>Departemen HSE tidak memiliki target SAP.</p>","Capaian SAP saya",1);
- const def=curMonthRange();a=a||def.a;b=b||def.b;
- if(a>b)return alert("Tanggal 'Dari' tidak boleh lebih besar dari tanggal 'Sampai'.");
- const k=a+"|"+b,C=S.cap,adaCache=C&&C.k==k&&C.d;
- if(adaCache){renderCap(C.d,a,b,C.t,!paksa&&Date.now()-C.t>=3e5);if(!paksa&&Date.now()-C.t<3e5)return}
- else shell("Capaian SAP saya","<p class=note id=m0>Memuat data dari Portal SAP...</p>","Capaian SAP saya",1);
- try{const d=await fetchSapData(a,b);
-  S.cap={k,t:Date.now(),d};save();
-  if($("#sa")||$("#m0"))renderCap(d,a,b,S.cap.t,false);
- }catch(e){if(!adaCache&&$("#m0"))$("#m0").textContent="Gagal memuat: "+e.message;else if($("#capst"))$("#capst").textContent="Gagal menyegarkan (menampilkan data tersimpan)."}}
-
-const QRL=(function(){const M={},R=n=>M[n];function d(n,f){const m={exports:{}};f(m);M[n]=m.exports}
-d('QRMode',function(module){module.exports = {
-MODE_NUMBER :       1 << 0,
-MODE_ALPHA_NUM :    1 << 1,
-MODE_8BIT_BYTE :    1 << 2,
-MODE_KANJI :        1 << 3
-};});
-d('QRErrorCorrectLevel',function(module){module.exports = {
-L : 1,
-M : 0,
-Q : 3,
-H : 2
-};});
-d('QRMaskPattern',function(module){module.exports = {
-PATTERN000 : 0,
-PATTERN001 : 1,
-PATTERN010 : 2,
-PATTERN011 : 3,
-PATTERN100 : 4,
-PATTERN101 : 5,
-PATTERN110 : 6,
-PATTERN111 : 7
-};});
-d('QRMath',function(module){var QRMath = {
-glog : function(n) {
-if (n < 1) {
-throw new Error("glog(" + n + ")");
-}
-return QRMath.LOG_TABLE[n];
-},
-gexp : function(n) {
-while (n < 0) {
-n += 255;
-}
-while (n >= 256) {
-n -= 255;
-}
-return QRMath.EXP_TABLE[n];
-},
-EXP_TABLE : new Array(256),
-LOG_TABLE : new Array(256)
-};
-for (var i = 0; i < 8; i++) {
-QRMath.EXP_TABLE[i] = 1 << i;
-}
-for (var i = 8; i < 256; i++) {
-QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
-^ QRMath.EXP_TABLE[i - 5]
-^ QRMath.EXP_TABLE[i - 6]
-^ QRMath.EXP_TABLE[i - 8];
-}
-for (var i = 0; i < 255; i++) {
-QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
-}
-module.exports = QRMath;});
-d('QRPolynomial',function(module){var QRMath = R('QRMath');
-function QRPolynomial(num, shift) {
-if (num.length === undefined) {
-throw new Error(num.length + "/" + shift);
-}
-var offset = 0;
-while (offset < num.length && num[offset] === 0) {
-offset++;
-}
-this.num = new Array(num.length - offset + shift);
-for (var i = 0; i < num.length - offset; i++) {
-this.num[i] = num[i + offset];
-}
-}
-QRPolynomial.prototype = {
-get : function(index) {
-return this.num[index];
-},
-getLength : function() {
-return this.num.length;
-},
-multiply : function(e) {
-var num = new Array(this.getLength() + e.getLength() - 1);
-for (var i = 0; i < this.getLength(); i++) {
-for (var j = 0; j < e.getLength(); j++) {
-num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
-}
-}
-return new QRPolynomial(num, 0);
-},
-mod : function(e) {
-if (this.getLength() - e.getLength() < 0) {
-return this;
-}
-var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
-var num = new Array(this.getLength() );
-for (var i = 0; i < this.getLength(); i++) {
-num[i] = this.get(i);
-}
-for (var x = 0; x < e.getLength(); x++) {
-num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
-}
-return new QRPolynomial(num, 0).mod(e);
-}
-};
-module.exports = QRPolynomial;});
-d('QRUtil',function(module){var QRMode = R('QRMode');
-var QRPolynomial = R('QRPolynomial');
-var QRMath = R('QRMath');
-var QRMaskPattern = R('QRMaskPattern');
-var QRUtil = {
-PATTERN_POSITION_TABLE : [
-[],
-[6, 18],
-[6, 22],
-[6, 26],
-[6, 30],
-[6, 34],
-[6, 22, 38],
-[6, 24, 42],
-[6, 26, 46],
-[6, 28, 50],
-[6, 30, 54],
-[6, 32, 58],
-[6, 34, 62],
-[6, 26, 46, 66],
-[6, 26, 48, 70],
-[6, 26, 50, 74],
-[6, 30, 54, 78],
-[6, 30, 56, 82],
-[6, 30, 58, 86],
-[6, 34, 62, 90],
-[6, 28, 50, 72, 94],
-[6, 26, 50, 74, 98],
-[6, 30, 54, 78, 102],
-[6, 28, 54, 80, 106],
-[6, 32, 58, 84, 110],
-[6, 30, 58, 86, 114],
-[6, 34, 62, 90, 118],
-[6, 26, 50, 74, 98, 122],
-[6, 30, 54, 78, 102, 126],
-[6, 26, 52, 78, 104, 130],
-[6, 30, 56, 82, 108, 134],
-[6, 34, 60, 86, 112, 138],
-[6, 30, 58, 86, 114, 142],
-[6, 34, 62, 90, 118, 146],
-[6, 30, 54, 78, 102, 126, 150],
-[6, 24, 50, 76, 102, 128, 154],
-[6, 28, 54, 80, 106, 132, 158],
-[6, 32, 58, 84, 110, 136, 162],
-[6, 26, 54, 82, 110, 138, 166],
-[6, 30, 58, 86, 114, 142, 170]
-],
-G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
-G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
-G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
-getBCHTypeInfo : function(data) {
-var d = data << 10;
-while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
-d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );
-}
-return ( (data << 10) | d) ^ QRUtil.G15_MASK;
-},
-getBCHTypeNumber : function(data) {
-var d = data << 12;
-while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
-d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );
-}
-return (data << 12) | d;
-},
-getBCHDigit : function(data) {
-var digit = 0;
-while (data !== 0) {
-digit++;
-data >>>= 1;
-}
-return digit;
-},
-getPatternPosition : function(typeNumber) {
-return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
-},
-getMask : function(maskPattern, i, j) {
-switch (maskPattern) {
-case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
-case QRMaskPattern.PATTERN001 : return i % 2 === 0;
-case QRMaskPattern.PATTERN010 : return j % 3 === 0;
-case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
-case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
-case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
-case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
-case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
-default :
-throw new Error("bad maskPattern:" + maskPattern);
-}
-},
-getErrorCorrectPolynomial : function(errorCorrectLength) {
-var a = new QRPolynomial([1], 0);
-for (var i = 0; i < errorCorrectLength; i++) {
-a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
-}
-return a;
-},
-getLengthInBits : function(mode, type) {
-if (1 <= type && type < 10) {
-switch(mode) {
-case QRMode.MODE_NUMBER     : return 10;
-case QRMode.MODE_ALPHA_NUM  : return 9;
-case QRMode.MODE_8BIT_BYTE  : return 8;
-case QRMode.MODE_KANJI      : return 8;
-default :
-throw new Error("mode:" + mode);
-}
-} else if (type < 27) {
-switch(mode) {
-case QRMode.MODE_NUMBER     : return 12;
-case QRMode.MODE_ALPHA_NUM  : return 11;
-case QRMode.MODE_8BIT_BYTE  : return 16;
-case QRMode.MODE_KANJI      : return 10;
-default :
-throw new Error("mode:" + mode);
-}
-} else if (type < 41) {
-switch(mode) {
-case QRMode.MODE_NUMBER     : return 14;
-case QRMode.MODE_ALPHA_NUM  : return 13;
-case QRMode.MODE_8BIT_BYTE  : return 16;
-case QRMode.MODE_KANJI      : return 12;
-default :
-throw new Error("mode:" + mode);
-}
-} else {
-throw new Error("type:" + type);
-}
-},
-getLostPoint : function(qrCode) {
-var moduleCount = qrCode.getModuleCount();
-var lostPoint = 0;
-var row = 0;
-var col = 0;
-for (row = 0; row < moduleCount; row++) {
-for (col = 0; col < moduleCount; col++) {
-var sameCount = 0;
-var dark = qrCode.isDark(row, col);
-for (var r = -1; r <= 1; r++) {
-if (row + r < 0 || moduleCount <= row + r) {
-continue;
-}
-for (var c = -1; c <= 1; c++) {
-if (col + c < 0 || moduleCount <= col + c) {
-continue;
-}
-if (r === 0 && c === 0) {
-continue;
-}
-if (dark === qrCode.isDark(row + r, col + c) ) {
-sameCount++;
-}
-}
-}
-if (sameCount > 5) {
-lostPoint += (3 + sameCount - 5);
-}
-}
-}
-for (row = 0; row < moduleCount - 1; row++) {
-for (col = 0; col < moduleCount - 1; col++) {
-var count = 0;
-if (qrCode.isDark(row,     col    ) ) count++;
-if (qrCode.isDark(row + 1, col    ) ) count++;
-if (qrCode.isDark(row,     col + 1) ) count++;
-if (qrCode.isDark(row + 1, col + 1) ) count++;
-if (count === 0 || count === 4) {
-lostPoint += 3;
-}
-}
-}
-for (row = 0; row < moduleCount; row++) {
-for (col = 0; col < moduleCount - 6; col++) {
-if (qrCode.isDark(row, col) &&
-!qrCode.isDark(row, col + 1) &&
-qrCode.isDark(row, col + 2) &&
-qrCode.isDark(row, col + 3) &&
-qrCode.isDark(row, col + 4) &&
-!qrCode.isDark(row, col + 5) &&
-qrCode.isDark(row, col + 6) ) {
-lostPoint += 40;
-}
-}
-}
-for (col = 0; col < moduleCount; col++) {
-for (row = 0; row < moduleCount - 6; row++) {
-if (qrCode.isDark(row, col) &&
-!qrCode.isDark(row + 1, col) &&
-qrCode.isDark(row + 2, col) &&
-qrCode.isDark(row + 3, col) &&
-qrCode.isDark(row + 4, col) &&
-!qrCode.isDark(row + 5, col) &&
-qrCode.isDark(row + 6, col) ) {
-lostPoint += 40;
-}
-}
-}
-var darkCount = 0;
-for (col = 0; col < moduleCount; col++) {
-for (row = 0; row < moduleCount; row++) {
-if (qrCode.isDark(row, col) ) {
-darkCount++;
-}
-}
-}
-var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
-lostPoint += ratio * 10;
-return lostPoint;
-}
-};
-module.exports = QRUtil;});
-d('QRRSBlock',function(module){var QRErrorCorrectLevel = R('QRErrorCorrectLevel');
-function QRRSBlock(totalCount, dataCount) {
-this.totalCount = totalCount;
-this.dataCount  = dataCount;
-}
-QRRSBlock.RS_BLOCK_TABLE = [
-[1, 26, 19],
-[1, 26, 16],
-[1, 26, 13],
-[1, 26, 9],
-[1, 44, 34],
-[1, 44, 28],
-[1, 44, 22],
-[1, 44, 16],
-[1, 70, 55],
-[1, 70, 44],
-[2, 35, 17],
-[2, 35, 13],
-[1, 100, 80],
-[2, 50, 32],
-[2, 50, 24],
-[4, 25, 9],
-[1, 134, 108],
-[2, 67, 43],
-[2, 33, 15, 2, 34, 16],
-[2, 33, 11, 2, 34, 12],
-[2, 86, 68],
-[4, 43, 27],
-[4, 43, 19],
-[4, 43, 15],
-[2, 98, 78],
-[4, 49, 31],
-[2, 32, 14, 4, 33, 15],
-[4, 39, 13, 1, 40, 14],
-[2, 121, 97],
-[2, 60, 38, 2, 61, 39],
-[4, 40, 18, 2, 41, 19],
-[4, 40, 14, 2, 41, 15],
-[2, 146, 116],
-[3, 58, 36, 2, 59, 37],
-[4, 36, 16, 4, 37, 17],
-[4, 36, 12, 4, 37, 13],
-[2, 86, 68, 2, 87, 69],
-[4, 69, 43, 1, 70, 44],
-[6, 43, 19, 2, 44, 20],
-[6, 43, 15, 2, 44, 16],
-[4, 101, 81],
-[1, 80, 50, 4, 81, 51],
-[4, 50, 22, 4, 51, 23],
-[3, 36, 12, 8, 37, 13],
-[2, 116, 92, 2, 117, 93],
-[6, 58, 36, 2, 59, 37],
-[4, 46, 20, 6, 47, 21],
-[7, 42, 14, 4, 43, 15],
-[4, 133, 107],
-[8, 59, 37, 1, 60, 38],
-[8, 44, 20, 4, 45, 21],
-[12, 33, 11, 4, 34, 12],
-[3, 145, 115, 1, 146, 116],
-[4, 64, 40, 5, 65, 41],
-[11, 36, 16, 5, 37, 17],
-[11, 36, 12, 5, 37, 13],
-[5, 109, 87, 1, 110, 88],
-[5, 65, 41, 5, 66, 42],
-[5, 54, 24, 7, 55, 25],
-[11, 36, 12],
-[5, 122, 98, 1, 123, 99],
-[7, 73, 45, 3, 74, 46],
-[15, 43, 19, 2, 44, 20],
-[3, 45, 15, 13, 46, 16],
-[1, 135, 107, 5, 136, 108],
-[10, 74, 46, 1, 75, 47],
-[1, 50, 22, 15, 51, 23],
-[2, 42, 14, 17, 43, 15],
-[5, 150, 120, 1, 151, 121],
-[9, 69, 43, 4, 70, 44],
-[17, 50, 22, 1, 51, 23],
-[2, 42, 14, 19, 43, 15],
-[3, 141, 113, 4, 142, 114],
-[3, 70, 44, 11, 71, 45],
-[17, 47, 21, 4, 48, 22],
-[9, 39, 13, 16, 40, 14],
-[3, 135, 107, 5, 136, 108],
-[3, 67, 41, 13, 68, 42],
-[15, 54, 24, 5, 55, 25],
-[15, 43, 15, 10, 44, 16],
-[4, 144, 116, 4, 145, 117],
-[17, 68, 42],
-[17, 50, 22, 6, 51, 23],
-[19, 46, 16, 6, 47, 17],
-[2, 139, 111, 7, 140, 112],
-[17, 74, 46],
-[7, 54, 24, 16, 55, 25],
-[34, 37, 13],
-[4, 151, 121, 5, 152, 122],
-[4, 75, 47, 14, 76, 48],
-[11, 54, 24, 14, 55, 25],
-[16, 45, 15, 14, 46, 16],
-[6, 147, 117, 4, 148, 118],
-[6, 73, 45, 14, 74, 46],
-[11, 54, 24, 16, 55, 25],
-[30, 46, 16, 2, 47, 17],
-[8, 132, 106, 4, 133, 107],
-[8, 75, 47, 13, 76, 48],
-[7, 54, 24, 22, 55, 25],
-[22, 45, 15, 13, 46, 16],
-[10, 142, 114, 2, 143, 115],
-[19, 74, 46, 4, 75, 47],
-[28, 50, 22, 6, 51, 23],
-[33, 46, 16, 4, 47, 17],
-[8, 152, 122, 4, 153, 123],
-[22, 73, 45, 3, 74, 46],
-[8, 53, 23, 26, 54, 24],
-[12, 45, 15, 28, 46, 16],
-[3, 147, 117, 10, 148, 118],
-[3, 73, 45, 23, 74, 46],
-[4, 54, 24, 31, 55, 25],
-[11, 45, 15, 31, 46, 16],
-[7, 146, 116, 7, 147, 117],
-[21, 73, 45, 7, 74, 46],
-[1, 53, 23, 37, 54, 24],
-[19, 45, 15, 26, 46, 16],
-[5, 145, 115, 10, 146, 116],
-[19, 75, 47, 10, 76, 48],
-[15, 54, 24, 25, 55, 25],
-[23, 45, 15, 25, 46, 16],
-[13, 145, 115, 3, 146, 116],
-[2, 74, 46, 29, 75, 47],
-[42, 54, 24, 1, 55, 25],
-[23, 45, 15, 28, 46, 16],
-[17, 145, 115],
-[10, 74, 46, 23, 75, 47],
-[10, 54, 24, 35, 55, 25],
-[19, 45, 15, 35, 46, 16],
-[17, 145, 115, 1, 146, 116],
-[14, 74, 46, 21, 75, 47],
-[29, 54, 24, 19, 55, 25],
-[11, 45, 15, 46, 46, 16],
-[13, 145, 115, 6, 146, 116],
-[14, 74, 46, 23, 75, 47],
-[44, 54, 24, 7, 55, 25],
-[59, 46, 16, 1, 47, 17],
-[12, 151, 121, 7, 152, 122],
-[12, 75, 47, 26, 76, 48],
-[39, 54, 24, 14, 55, 25],
-[22, 45, 15, 41, 46, 16],
-[6, 151, 121, 14, 152, 122],
-[6, 75, 47, 34, 76, 48],
-[46, 54, 24, 10, 55, 25],
-[2, 45, 15, 64, 46, 16],
-[17, 152, 122, 4, 153, 123],
-[29, 74, 46, 14, 75, 47],
-[49, 54, 24, 10, 55, 25],
-[24, 45, 15, 46, 46, 16],
-[4, 152, 122, 18, 153, 123],
-[13, 74, 46, 32, 75, 47],
-[48, 54, 24, 14, 55, 25],
-[42, 45, 15, 32, 46, 16],
-[20, 147, 117, 4, 148, 118],
-[40, 75, 47, 7, 76, 48],
-[43, 54, 24, 22, 55, 25],
-[10, 45, 15, 67, 46, 16],
-[19, 148, 118, 6, 149, 119],
-[18, 75, 47, 31, 76, 48],
-[34, 54, 24, 34, 55, 25],
-[20, 45, 15, 61, 46, 16]
-];
-QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
-var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
-if (rsBlock === undefined) {
-throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
-}
-var length = rsBlock.length / 3;
-var list = [];
-for (var i = 0; i < length; i++) {
-var count = rsBlock[i * 3 + 0];
-var totalCount = rsBlock[i * 3 + 1];
-var dataCount  = rsBlock[i * 3 + 2];
-for (var j = 0; j < count; j++) {
-list.push(new QRRSBlock(totalCount, dataCount) );
-}
-}
-return list;
-};
-QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
-switch(errorCorrectLevel) {
-case QRErrorCorrectLevel.L :
-return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
-case QRErrorCorrectLevel.M :
-return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
-case QRErrorCorrectLevel.Q :
-return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
-case QRErrorCorrectLevel.H :
-return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
-default :
-return undefined;
-}
-};
-module.exports = QRRSBlock;});
-d('QRBitBuffer',function(module){function QRBitBuffer() {
-this.buffer = [];
-this.length = 0;
-}
-QRBitBuffer.prototype = {
-get : function(index) {
-var bufIndex = Math.floor(index / 8);
-return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
-},
-put : function(num, length) {
-for (var i = 0; i < length; i++) {
-this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
-}
-},
-getLengthInBits : function() {
-return this.length;
-},
-putBit : function(bit) {
-var bufIndex = Math.floor(this.length / 8);
-if (this.buffer.length <= bufIndex) {
-this.buffer.push(0);
-}
-if (bit) {
-this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
-}
-this.length++;
-}
-};
-module.exports = QRBitBuffer;});
-d('QR8bitByte',function(module){var QRMode = R('QRMode');
-function QR8bitByte(data) {
-this.mode = QRMode.MODE_8BIT_BYTE;
-this.data = data;
-}
-QR8bitByte.prototype = {
-getLength : function() {
-return this.data.length;
-},
-write : function(buffer) {
-for (var i = 0; i < this.data.length; i++) {
-buffer.put(this.data.charCodeAt(i), 8);
-}
-}
-};
-module.exports = QR8bitByte;});
-d('index',function(module){var QR8bitByte = R('QR8bitByte');
-var QRUtil = R('QRUtil');
-var QRPolynomial = R('QRPolynomial');
-var QRRSBlock = R('QRRSBlock');
-var QRBitBuffer = R('QRBitBuffer');
-function QRCode(typeNumber, errorCorrectLevel) {
-this.typeNumber = typeNumber;
-this.errorCorrectLevel = errorCorrectLevel;
-this.modules = null;
-this.moduleCount = 0;
-this.dataCache = null;
-this.dataList = [];
-}
-QRCode.prototype = {
-addData : function(data) {
-var newData = new QR8bitByte(data);
-this.dataList.push(newData);
-this.dataCache = null;
-},
-isDark : function(row, col) {
-if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
-throw new Error(row + "," + col);
-}
-return this.modules[row][col];
-},
-getModuleCount : function() {
-return this.moduleCount;
-},
-make : function() {
-if (this.typeNumber < 1 ){
-var typeNumber = 1;
-for (typeNumber = 1; typeNumber < 40; typeNumber++) {
-var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
-var buffer = new QRBitBuffer();
-var totalDataCount = 0;
-for (var i = 0; i < rsBlocks.length; i++) {
-totalDataCount += rsBlocks[i].dataCount;
-}
-for (var x = 0; x < this.dataList.length; x++) {
-var data = this.dataList[x];
-buffer.put(data.mode, 4);
-buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
-data.write(buffer);
-}
-if (buffer.getLengthInBits() <= totalDataCount * 8)
-break;
-}
-this.typeNumber = typeNumber;
-}
-this.makeImpl(false, this.getBestMaskPattern() );
-},
-makeImpl : function(test, maskPattern) {
-this.moduleCount = this.typeNumber * 4 + 17;
-this.modules = new Array(this.moduleCount);
-for (var row = 0; row < this.moduleCount; row++) {
-this.modules[row] = new Array(this.moduleCount);
-for (var col = 0; col < this.moduleCount; col++) {
-this.modules[row][col] = null;
-}
-}
-this.setupPositionProbePattern(0, 0);
-this.setupPositionProbePattern(this.moduleCount - 7, 0);
-this.setupPositionProbePattern(0, this.moduleCount - 7);
-this.setupPositionAdjustPattern();
-this.setupTimingPattern();
-this.setupTypeInfo(test, maskPattern);
-if (this.typeNumber >= 7) {
-this.setupTypeNumber(test);
-}
-if (this.dataCache === null) {
-this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
-}
-this.mapData(this.dataCache, maskPattern);
-},
-setupPositionProbePattern : function(row, col)  {
-for (var r = -1; r <= 7; r++) {
-if (row + r <= -1 || this.moduleCount <= row + r) continue;
-for (var c = -1; c <= 7; c++) {
-if (col + c <= -1 || this.moduleCount <= col + c) continue;
-if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) ||
-(0 <= c && c <= 6 && (r === 0 || r === 6) ) ||
-(2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
-this.modules[row + r][col + c] = true;
-} else {
-this.modules[row + r][col + c] = false;
-}
-}
-}
-},
-getBestMaskPattern : function() {
-var minLostPoint = 0;
-var pattern = 0;
-for (var i = 0; i < 8; i++) {
-this.makeImpl(true, i);
-var lostPoint = QRUtil.getLostPoint(this);
-if (i === 0 || minLostPoint >  lostPoint) {
-minLostPoint = lostPoint;
-pattern = i;
-}
-}
-return pattern;
-},
-createMovieClip : function(target_mc, instance_name, depth) {
-var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
-var cs = 1;
-this.make();
-for (var row = 0; row < this.modules.length; row++) {
-var y = row * cs;
-for (var col = 0; col < this.modules[row].length; col++) {
-var x = col * cs;
-var dark = this.modules[row][col];
-if (dark) {
-qr_mc.beginFill(0, 100);
-qr_mc.moveTo(x, y);
-qr_mc.lineTo(x + cs, y);
-qr_mc.lineTo(x + cs, y + cs);
-qr_mc.lineTo(x, y + cs);
-qr_mc.endFill();
-}
-}
-}
-return qr_mc;
-},
-setupTimingPattern : function() {
-for (var r = 8; r < this.moduleCount - 8; r++) {
-if (this.modules[r][6] !== null) {
-continue;
-}
-this.modules[r][6] = (r % 2 === 0);
-}
-for (var c = 8; c < this.moduleCount - 8; c++) {
-if (this.modules[6][c] !== null) {
-continue;
-}
-this.modules[6][c] = (c % 2 === 0);
-}
-},
-setupPositionAdjustPattern : function() {
-var pos = QRUtil.getPatternPosition(this.typeNumber);
-for (var i = 0; i < pos.length; i++) {
-for (var j = 0; j < pos.length; j++) {
-var row = pos[i];
-var col = pos[j];
-if (this.modules[row][col] !== null) {
-continue;
-}
-for (var r = -2; r <= 2; r++) {
-for (var c = -2; c <= 2; c++) {
-if (Math.abs(r) === 2 ||
-Math.abs(c) === 2 ||
-(r === 0 && c === 0) ) {
-this.modules[row + r][col + c] = true;
-} else {
-this.modules[row + r][col + c] = false;
-}
-}
-}
-}
-}
-},
-setupTypeNumber : function(test) {
-var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
-var mod;
-for (var i = 0; i < 18; i++) {
-mod = (!test && ( (bits >> i) & 1) === 1);
-this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
-}
-for (var x = 0; x < 18; x++) {
-mod = (!test && ( (bits >> x) & 1) === 1);
-this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
-}
-},
-setupTypeInfo : function(test, maskPattern) {
-var data = (this.errorCorrectLevel << 3) | maskPattern;
-var bits = QRUtil.getBCHTypeInfo(data);
-var mod;
-for (var v = 0; v < 15; v++) {
-mod = (!test && ( (bits >> v) & 1) === 1);
-if (v < 6) {
-this.modules[v][8] = mod;
-} else if (v < 8) {
-this.modules[v + 1][8] = mod;
-} else {
-this.modules[this.moduleCount - 15 + v][8] = mod;
-}
-}
-for (var h = 0; h < 15; h++) {
-mod = (!test && ( (bits >> h) & 1) === 1);
-if (h < 8) {
-this.modules[8][this.moduleCount - h - 1] = mod;
-} else if (h < 9) {
-this.modules[8][15 - h - 1 + 1] = mod;
-} else {
-this.modules[8][15 - h - 1] = mod;
-}
-}
-this.modules[this.moduleCount - 8][8] = (!test);
-},
-mapData : function(data, maskPattern) {
-var inc = -1;
-var row = this.moduleCount - 1;
-var bitIndex = 7;
-var byteIndex = 0;
-for (var col = this.moduleCount - 1; col > 0; col -= 2) {
-if (col === 6) col--;
-while (true) {
-for (var c = 0; c < 2; c++) {
-if (this.modules[row][col - c] === null) {
-var dark = false;
-if (byteIndex < data.length) {
-dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
-}
-var mask = QRUtil.getMask(maskPattern, row, col - c);
-if (mask) {
-dark = !dark;
-}
-this.modules[row][col - c] = dark;
-bitIndex--;
-if (bitIndex === -1) {
-byteIndex++;
-bitIndex = 7;
-}
-}
-}
-row += inc;
-if (row < 0 || this.moduleCount <= row) {
-row -= inc;
-inc = -inc;
-break;
-}
-}
-}
-}
-};
-QRCode.PAD0 = 0xEC;
-QRCode.PAD1 = 0x11;
-QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
-var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
-var buffer = new QRBitBuffer();
-for (var i = 0; i < dataList.length; i++) {
-var data = dataList[i];
-buffer.put(data.mode, 4);
-buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
-data.write(buffer);
-}
-var totalDataCount = 0;
-for (var x = 0; x < rsBlocks.length; x++) {
-totalDataCount += rsBlocks[x].dataCount;
-}
-if (buffer.getLengthInBits() > totalDataCount * 8) {
-throw new Error("code length overflow. (" +
-buffer.getLengthInBits() +
-">" +
-totalDataCount * 8 +
-")");
-}
-if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
-buffer.put(0, 4);
-}
-while (buffer.getLengthInBits() % 8 !== 0) {
-buffer.putBit(false);
-}
-while (true) {
-if (buffer.getLengthInBits() >= totalDataCount * 8) {
-break;
-}
-buffer.put(QRCode.PAD0, 8);
-if (buffer.getLengthInBits() >= totalDataCount * 8) {
-break;
-}
-buffer.put(QRCode.PAD1, 8);
-}
-return QRCode.createBytes(buffer, rsBlocks);
-};
-QRCode.createBytes = function(buffer, rsBlocks) {
-var offset = 0;
-var maxDcCount = 0;
-var maxEcCount = 0;
-var dcdata = new Array(rsBlocks.length);
-var ecdata = new Array(rsBlocks.length);
-for (var r = 0; r < rsBlocks.length; r++) {
-var dcCount = rsBlocks[r].dataCount;
-var ecCount = rsBlocks[r].totalCount - dcCount;
-maxDcCount = Math.max(maxDcCount, dcCount);
-maxEcCount = Math.max(maxEcCount, ecCount);
-dcdata[r] = new Array(dcCount);
-for (var i = 0; i < dcdata[r].length; i++) {
-dcdata[r][i] = 0xff & buffer.buffer[i + offset];
-}
-offset += dcCount;
-var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
-var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
-var modPoly = rawPoly.mod(rsPoly);
-ecdata[r] = new Array(rsPoly.getLength() - 1);
-for (var x = 0; x < ecdata[r].length; x++) {
-var modIndex = x + modPoly.getLength() - ecdata[r].length;
-ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
-}
-}
-var totalCodeCount = 0;
-for (var y = 0; y < rsBlocks.length; y++) {
-totalCodeCount += rsBlocks[y].totalCount;
-}
-var data = new Array(totalCodeCount);
-var index = 0;
-for (var z = 0; z < maxDcCount; z++) {
-for (var s = 0; s < rsBlocks.length; s++) {
-if (z < dcdata[s].length) {
-data[index++] = dcdata[s][z];
-}
-}
-}
-for (var xx = 0; xx < maxEcCount; xx++) {
-for (var t = 0; t < rsBlocks.length; t++) {
-if (xx < ecdata[t].length) {
-data[index++] = ecdata[t][xx];
-}
-}
-}
-return data;
-};
-module.exports = QRCode;});
-return{QR:M.index,E:M.QRErrorCorrectLevel}})();
-const HSE=()=>cd("HSE",(S.profil||{}).dept);
-function qrDraw(c,t){let q;for(let v=3;v<=14&&!q;v++){try{const x=new QRL.QR(v,QRL.E.M);x.addData(t);x.make();q=x}catch(e){}}
- const n=q.getModuleCount(),s=Math.max(3,Math.floor(300/(n+8)));c.width=c.height=(n+8)*s;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#000";
- for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+4)*s,(r+4)*s,s,s)}
-
-// ==================== SCANNER QR DALAM APLIKASI ====================
-const JSQR_URL="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
-function parseQrHadir(raw){
- let kode=String(raw||"").trim();
- if(!kode)return"";
- try{
-  const u=new URL(kode);
-  const h=u.searchParams.get("hadir");
-  if(h)return h.trim();
- }catch(e){
-  const m=kode.match(/[?&]hadir=([^&]+)/);
-  if(m)return decodeURIComponent(m[1]).trim();
- }
- return kode;
-}
-function onQrFound(raw){
- const kode=parseQrHadir(raw);
- if(!kode)return;
- stopScan();
- if(navigator.vibrate)try{navigator.vibrate(100)}catch(e){}
- sessionStorage.hadir=kode;
- cekHadir();
-}
-function bukaScan(balik){
- shell("Scan QR Kehadiran",`<div class=fcard style="text-align:center">
-  <div class=scan-wrap>
-   <video id=sc-v playsinline muted></video>
-   <div class=scan-frame><i></i></div>
-  </div>
-  <p id=sc-msg class=note style="margin-top:12px">Mengaktifkan kamera...</p>
-  <div style="display:grid;gap:8px;margin-top:14px;max-width:440px;margin-left:auto;margin-right:auto">
-   <button type=button id=sc-torch class=ghost hidden onclick="toggleTorch()">Nyalakan Senter</button>
-   <button type=button class=s onclick="$('#sc-file').click()">Scan dari Foto / Galeri</button>
-   <input type=file id=sc-file accept="image/*" capture="environment" hidden onchange="scanFile(this)">
-  </div>
- </div>
- <p class=note style="text-align:center">Arahkan kotak pemindai ke QR Code Inspeksi Gabungan atau Safety Talk yang ditampilkan penyelenggara.</p>`,"Scan QR",balik||1);
- startScan();
-}
-async function toggleTorch(){
- if(!SCAN_TRACK)return;
- try{
-  SCAN_TORCH=!SCAN_TORCH;
-  await SCAN_TRACK.applyConstraints({advanced:[{torch:SCAN_TORCH}]});
-  const b=$("#sc-torch");if(b)b.textContent=SCAN_TORCH?"Matikan Senter":"Nyalakan Senter";
- }catch(e){SCAN_TORCH=false}
-}
-async function startScan(){
- const v=$("#sc-v"),st=$("#sc-msg");if(!v||!st)return;
- try{
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("Perangkat tidak mendukung akses kamera langsung");
-  SCAN_STREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
-  if(!$("#sc-v")){stopScan();return}
-  v.srcObject=SCAN_STREAM;
-  await v.play();
-  SCAN_TRACK=SCAN_STREAM.getVideoTracks()[0]||null;
-  if(SCAN_TRACK&&SCAN_TRACK.getCapabilities&&SCAN_TRACK.getCapabilities().torch){
-   const tb=$("#sc-torch");if(tb)tb.hidden=false;
-  }
-  let detector=null;
-  if("BarcodeDetector"in window){
-   try{
-    const fmts=await BarcodeDetector.getSupportedFormats();
-    if(fmts.includes("qr_code"))detector=new BarcodeDetector({formats:["qr_code"]});
-   }catch(e){}
-  }
-  if(!detector)await stScript(JSQR_URL);
-  if(!$("#sc-v")){stopScan();return}
-  st.textContent="Arahkan kamera ke kode QR...";
-  const can=document.createElement("canvas"),ctx=can.getContext("2d",{willReadFrequently:true});
-  let lastT=0;
-  const tick=async ts=>{
-   if(!SCAN_STREAM||!$("#sc-v"))return;
-   if(ts-lastT>=120&&v.readyState>=2){
-    lastT=ts;
-    try{
-     if(detector){
-      const res=await detector.detect(v);
-      if(res&&res.length&&res[0].rawValue)return onQrFound(res[0].rawValue);
-     }else if(window.jsQR){
-      const w=Math.min(640,v.videoWidth||640),h=Math.round((v.videoHeight||480)*(w/(v.videoWidth||640)));
-      if(w>0&&h>0){
-       can.width=w;can.height=h;ctx.drawImage(v,0,0,w,h);
-       const img=ctx.getImageData(0,0,w,h);
-       const code=jsQR(img.data,w,h,{inversionAttempts:"dontInvert"});
-       if(code&&code.data)return onQrFound(code.data);
-      }
-     }
-    }catch(e){}
-   }
-   SCAN_RAF=requestAnimationFrame(tick);
-  };
-  SCAN_RAF=requestAnimationFrame(tick);
- }catch(e){
-  if(st)st.textContent="Kamera langsung tidak tersedia ("+(e.message||"izin ditolak")+"). Gunakan tombol 'Scan dari Foto / Galeri' di bawah.";
- }
-}
-async function scanFile(inp){
- const f=inp.files&&inp.files[0];if(!f)return;
- const st=$("#sc-msg");if(st)st.textContent="Membaca QR dari gambar...";
- try{
-  const url=URL.createObjectURL(f);
-  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("Gambar tidak valid"));i.src=url});
-  URL.revokeObjectURL(url);
-  if("BarcodeDetector"in window){
-   try{
-    const d=new BarcodeDetector({formats:["qr_code"]});
-    const res=await d.detect(img);
-    if(res&&res.length&&res[0].rawValue)return onQrFound(res[0].rawValue);
-   }catch(e){}
-  }
-  await stScript(JSQR_URL);
-  const s=Math.min(1,1000/Math.max(img.width,img.height)),w=Math.round(img.width*s),h=Math.round(img.height*s);
-  const can=document.createElement("canvas");can.width=w;can.height=h;
-  const ctx=can.getContext("2d");ctx.drawImage(img,0,0,w,h);
-  const id=ctx.getImageData(0,0,w,h);
-  const code=window.jsQR&&jsQR(id.data,w,h,{inversionAttempts:"attemptBoth"});
-  if(code&&code.data)return onQrFound(code.data);
-  if(st)st.textContent="QR Code tidak terbaca pada foto. Pastikan gambar jelas, terang, dan tidak terpotong.";
- }catch(e){
-  if(st)st.textContent="Gagal membaca gambar: "+e.message;
- }finally{inp.value=""}
-}
-// ==================== AKHIR SCANNER QR ====================
-
-async function cekHadir(){const k=sessionStorage.hadir;if(!k)return;sessionStorage.removeItem("hadir");
- shell("Kehadiran","<p class=note>Mencatat kehadiran Anda...</p>","Beranda",1);
- let lat="",lon="";try{const g=await new Promise((o,x)=>navigator.geolocation.getCurrentPosition(o,x,{timeout:4000,maximumAge:60000}));lat=g.coords.latitude;lon=g.coords.longitude}catch(e){}
- try{const r=await post({action:"sahabatEvtHadir",token:S.token,kode:k,lat,lon});if(r.auth===false){sessionStorage.hadir=k;return login()}
-  shell("Kehadiran",`<div class="r r${r.success?"l":"h"}">${esc(r.message||"")}</div><a class=row style="margin-top:14px" onclick=menu()><span class=ti>${ic("home")}</span><div><b>Kembali ke beranda</b></div></a>`,"Beranda",1)
- }catch(e){shell("Kehadiran",`<div class="r rh">Tidak ada koneksi. Scan ulang setelah sinyal tersedia.</div>`,"Beranda",1)}}
-
-const AK="Kegiatan QR";
-function kegiatan(){
- const T=(i,t,s,fn,v)=>`<a class="tile ${v}" onclick="${fn}"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`;
- shell("Kegiatan QR",`<h3 class=sec style="margin-top:0">Pilih jenis kegiatan</h3>
-<div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
- ${T("clip","Inspeksi gabungan",HSE()?"Jadwalkan inspeksi, tampilkan QR & kelola temuan":"Lihat jadwal & status inspeksi","gabungan()","a2")}
- ${T("users","Safety talk QR","Buat sesi safety talk, tampilkan QR & rekap SAP","stQr()","a4")}
- ${T("scan","Scan QR Kehadiran","Pindai QR peserta langsung dari kamera aplikasi","bukaScan('kegiatan()')","a3")}
-</div>
-<p class=note>Pilih jenis kegiatan terlebih dahulu agar halaman langsung terbuka tanpa menunggu muat data. Peserta dapat memindai QR melalui tombol <b>Scan QR Kehadiran</b>.</p>`,AK,1);
-}
-let TP="gab",EV_DATA=[],EV_BUAT=false;const TN=()=>TP=="st"?"Safety talk QR":"Inspeksi gabungan";
-function gabungan(){TP="gab";evtList()}
-function stQr(){TP="st";evtList()}
-function evtBack(){TP=="st"?stQr():gabungan()}
-const EV_BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-function evFmtBln(ym){const p=ym.split("-");return(EV_BLN[parseInt(p[1])-1]||p[1])+" "+p[0]}
-function evResetFilter(){if($("#ev-q"))$("#ev-q").value="";if($("#ev-st"))$("#ev-st").value="";if($("#ev-ar"))$("#ev-ar").value="";if($("#ev-bln"))$("#ev-bln").value="";evtRender()}
-function evtRender(){
- const box=$("#ev-list");if(!box)return;
- const q=($("#ev-q")?.value||"").trim().toLowerCase();
- const st=$("#ev-st")?.value||"";
- const ar=$("#ev-ar")?.value||"";
- const bln=$("#ev-bln")?.value||"";
- const today=ymd(new Date());
- const W={Berlangsung:"b","Menunggu penutupan":"m",Terjadwal:"m",Selesai:"",Dibatalkan:"h"};
-
- const filtered=EV_DATA.filter(e=>{
-  if(q){const hay=(e.judul+" "+e.area+" "+e.lokasi+" "+e.oleh+" "+e.id+" "+(e.catatan||"")).toLowerCase();if(!hay.includes(q))return false}
-  if(st){
-   if(st==="_aktif"){if(e.status!=="Terjadwal"&&e.status!=="Berlangsung")return false}
-   else if(e.status!==st)return false;
-  }
-  if(ar&&e.area!==ar)return false;
-  if(bln){
-   if(bln==="_today"){if(e.mulai.slice(0,10)!==today)return false}
-   else if(e.mulai.slice(0,7)!==bln)return false;
-  }
-  return true;
- });
-
- const hasF=!!(q||st||ar||bln);
- const info=$("#ev-count");
- if(info)info.innerHTML=`Menampilkan <b>${filtered.length}</b> dari ${EV_DATA.length} jadwal${hasF?` · <a class=lnk style="margin:0" onclick="evResetFilter()">Reset filter</a>`:""}`;
-
- box.innerHTML=filtered.length?filtered.map(e=>{
-  const pCls="ev-p-"+String(e.status).split(" ")[0];
-  const isCancel=e.status==="Dibatalkan";
-  return `<a class="cd ${W[e.status]||""}" ${isCancel?`style="background:#FFF8F8;opacity:.88"`:""} ${e.kelola?`onclick="evtKelola('${esc(e.id)}')"`:""}>
-   <div><span class="ev-pill ${pCls}">${esc(e.status)}</span><b>${esc(e.judul)}</b></div>
-   <span>${esc(e.mulai)} s/d ${esc(e.selesai.slice(11))} · ${esc(e.area)} / ${esc(e.lokasi)}</span>
-   <small>${e.hadir} hadir${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh):""}${e.saya?" · Anda sudah hadir ✓":""}${e.kelola?" · Ketuk untuk kelola":""}</small>
-   ${isCancel&&e.catatan?`<small style="color:var(--red);font-weight:600">${esc(e.catatan)}</small>`:""}
-  </a>`;
- }).join(""):"<p class=note style=margin-top:12px>Tidak ada jadwal yang sesuai dengan filter.</p>";
-}
-async function evtList(){shell(TN(),"<p class=note id=m0>Memuat...</p>",AK,"kegiatan()");
- try{const r=await post({action:"sahabatEvtDaftar",token:S.token,tipe:TP});if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
-  EV_DATA=r.data||[];EV_BUAT=!!r.buat;const st=TP=="st";
-  const areas=Array.from(new Set(EV_DATA.map(x=>x.area).filter(Boolean))).sort();
-  const months=Array.from(new Set(EV_DATA.map(x=>x.mulai.slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))).sort().reverse();
-  shell(TN(),`<div class=seg><a class="${st?"":"on"}" onclick="gabungan()">Inspeksi gabungan</a><a class="${st?"on":""}" onclick="stQr()">Safety talk</a></div>
-<div style="display:grid;gap:8px;grid-template-columns:${EV_BUAT?"1fr 1fr":"1fr"}">
- ${EV_BUAT?`<button class=go onclick=evtBaru()>+ ${st?"Buat sesi":"Jadwalkan"}</button>`:""}
- <button class="${EV_BUAT?"ghost":"go"}" onclick="bukaScan('evtBack()')">Scan QR Kehadiran</button>
-</div>
-${st?`<p class=note style="margin-top:10px">Pemateri membuat sesi, menampilkan QR, lalu peserta scan menggunakan aplikasi. Kehadiran dan capaian SAP tercatat otomatis saat sesi ditutup.</p>`:""}
-<div class=ev-fbox>
- <div class=ev-fgrid>
-  <input id=ev-q class=w placeholder="Cari judul, area, lokasi, atau pemateri..." oninput="evtRender()">
-  <select id=ev-st onchange="evtRender()">
-   <option value="">Semua status</option>
-   <option value="_aktif">Aktif (Terjadwal & Berlangsung)</option>
-   <option value="Terjadwal">Terjadwal</option>
-   <option value="Berlangsung">Berlangsung</option>
-   <option value="Menunggu penutupan">Menunggu penutupan</option>
-   <option value="Selesai">Selesai</option>
-   <option value="Dibatalkan">Dibatalkan</option>
-  </select>
-  <select id=ev-ar onchange="evtRender()">
-   <option value="">Semua area</option>
-   ${areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("")}
-  </select>
-  <select id=ev-bln onchange="evtRender()">
-   <option value="">Semua periode</option>
-   <option value="_today">Hari ini</option>
-   ${months.map(m=>`<option value="${esc(m)}">${esc(evFmtBln(m))}</option>`).join("")}
-  </select>
- </div>
- <div class=ev-fbar><span id=ev-count></span><a class=lnk style="margin:0" onclick="evtList()">Segarkan</a></div>
-</div>
-<div id=ev-list></div>`,AK,"kegiatan()");
-  evtRender();
- }catch(e){$("#m0").textContent="Gagal memuat: "+e.message}}
-function evtBaru(){const st=TP=="st",n=new Date(),t=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes());
- shell(st?"Buat sesi safety talk":"Jadwalkan inspeksi gabungan",`<form class=fcard onsubmit="evtSimpan(event)"><div class=grid><div class=w><label>${st?"Topik safety talk":"Judul"}<input id=ej required placeholder="${st?"Contoh: Bahaya jalan licin saat hujan":"Inspeksi gabungan area PIT"}"></label></div><label>Mulai<input type=datetime-local id=em required value="${t(n)}"></label><label>Selesai<input type=datetime-local id=es required value="${t(new Date(n.getTime()+(st?18e5:36e5)))}"></label><label>Area kerja<select id=ea required>${opt(AR(st?"safetytalk":"inspeksi"))}</select></label><label>Lokasi<input id=el required></label>${st?`<div class=w><label>Ringkasan materi (opsional)<textarea id=ec></textarea></label></div><div class=w><small>Pemateri: ${esc(S.profil.nama)}</small></div>`:""}</div><div class=bar><button class=go>Simpan jadwal</button><p id=msg></p></div></form>`,AK,"evtBack()")}
-async function evtSimpan(e){e.preventDefault();const b=$("button.go");b.disabled=true;msg("Menyimpan...");
- try{const r=await post({action:"sahabatEvtBuat",token:S.token,tipe:TP,f:{judul:$("#ej").value,mulai:$("#em").value.replace("T"," "),selesai:$("#es").value.replace("T"," "),area:$("#ea").value,lokasi:$("#el").value,catatan:$("#ec")?$("#ec").value:""}});
-  if(r.auth===false)return login();if(!r.success){msg(r.message);b.disabled=false;return}evtList()}catch(x){msg("Tidak ada koneksi.");b.disabled=false}}
-async function evtKelola(id){shell(TN(),"<div id=evbody><p class=note>Memuat...</p></div>",AK,"evtBack()");let ko="";
- const ambil=()=>post({action:"sahabatEvtQr",token:S.token,id}),
- isi=r=>{if(r.auth===false)return login();const B=$("#evbody");if(!B)return;if(!r.success){B.textContent=r.message;return}
-  const e=r.e,ada=r.hadir.filter(x=>x.status=="Hadir"),sg=r.kode+"|"+r.hadir.map(x=>x.nik+x.status).join()+e.status;if(sg==ko)return;ko=sg;
-  const aktif=e.status!=="Selesai"&&e.status!=="Dibatalkan";
-  const rCls=e.status=="Berlangsung"?"rb":e.status=="Selesai"?"rl":e.status=="Dibatalkan"?"rh":"rm";
-  B.innerHTML=`<div class=fcard><b>${esc(e.judul)}</b><br><small>${esc(e.mulai)} s/d ${esc(e.selesai)} · ${esc(e.area)} / ${esc(e.lokasi)}${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh||""):""}</small><div class="r ${rCls}" style="margin-top:10px">${esc(e.status)} · ${ada.length} hadir</div>
-${e.catatan?`<p class=note style="margin-top:10px;${e.status=="Dibatalkan"?"color:var(--red);font-weight:600":""}">${esc(e.catatan)}</p>`:""}
-${r.kode?`<div style="text-align:center;margin-top:14px"><canvas id=qr style="max-width:100%"></canvas><p class=note>Kode berganti tiap 30 detik. Minta peserta scan melalui aplikasi SAHABAT atau kamera HP.</p></div>`:""}</div>
-<h3 class=sec>Daftar hadir</h3>${ada.length?ada.map(x=>`<div class=cd><b>${esc(x.nama)}</b><small>${esc(x.dept)} · ${esc(x.waktu)}</small>${aktif?`<a class=lnk onclick="evtCoret('${esc(id)}','${esc(x.nik)}')">Coret dari daftar</a>`:""}</div>`).join(""):"<p class=note>Belum ada yang hadir.</p>"}
-${e.status=="Berlangsung"||e.status=="Menunggu penutupan"?`<button class=go style="width:100%;margin-top:14px" onclick="evtTutup('${esc(id)}')">Tutup dan isi hasil</button>`:""}
-${aktif?`<button class=warnb style="width:100%;margin-top:10px" onclick="evtBatal('${esc(id)}')">Batalkan jadwal</button>`:""}
-${e.status!=="Selesai"?`<button class=danb style="width:100%;margin-top:10px" onclick="evtHapus('${esc(id)}')">Hapus jadwal permanen</button>`:""}`;
-  if(r.kode)qrDraw($("#qr"),location.origin+location.pathname+"?hadir="+encodeURIComponent(r.kode))};
- try{isi(await ambil());window.evT=setInterval(async()=>{if(!$("#evbody")){clearInterval(window.evT);return}try{isi(await ambil())}catch(e){}},8000)}catch(e){$("#evbody").textContent="Gagal memuat: "+e.message}}
-async function evtCoret(id,nik){if(!confirm("Coret peserta ini dari daftar hadir?"))return;await post({action:"sahabatEvtCoret",token:S.token,id,nik});evtKelola(id)}
-async function evtBatal(id){
- const alasan=prompt("Masukkan alasan pembatalan jadwal (opsional):","");
- if(alasan===null)return;
- if(!confirm("Jadwal akan ditandai Dibatalkan dan peserta tidak bisa lagi scan kehadiran. Lanjutkan?"))return;
- try{const r=await post({action:"sahabatEvtBatal",token:S.token,id,alasan});if(r.auth===false)return login();if(!r.success)return alert(r.message||"Gagal membatalkan jadwal.");evtList()}catch(e){alert("Gagal: "+e.message)}
-}
-async function evtHapus(id){
- if(!confirm("Hapus jadwal ini secara permanen beserta daftar scan kehadirannya?"))return;
- try{const r=await post({action:"sahabatEvtHapus",token:S.token,id});if(r.auth===false)return login();if(!r.success)return alert(r.message||"Gagal menghapus jadwal.");evtList()}catch(e){alert("Gagal: "+e.message)}
-}
-function evtTutup(id){const st=TP=="st";shell(st?"Tutup sesi safety talk":"Tutup inspeksi gabungan",`<form class=fcard onsubmit="evtKirim(event,'${id}')"><div class=grid>${st?"":`<div class=w><h3 class=sec style="margin-top:0">Temuan inspeksi (kosongkan bila tidak ada)</h3><div id=tm></div><button type=button class=s onclick=tmb()>+ Tambah temuan</button></div>`}<div class=w><label>Dokumentasi pelaksanaan (maks. 3 foto)<input type=file id=gf accept="image/*" multiple required></label></div>${st?"":`<div class=w><label>Bukti checklist inspeksi<input type=file id=gc accept="image/*" multiple></label></div>`}</div><div class=bar><button class=go>Tutup dan catat kehadiran</button><p id=msg></p></div></form>`,AK,"evtKelola('"+id+"')")}
-async function evtKirim(e,id){e.preventDefault();if(!confirm("Daftar hadir akan dikunci dan capaian peserta ditambahkan. Lanjutkan?"))return;const b=$("button.go");b.disabled=true;msg("Memproses foto...");
- try{const fl=k=>Promise.all([...($("#"+k)?$("#"+k).files:[])].slice(0,3).map(kecil));
-  const r=await post({action:"sahabatEvtTutup",token:S.token,id,fotos:await fl("gf"),fotos2:await fl("gc"),temuan:[...document.querySelectorAll(".tm")].map(m=>({d:m.querySelector(".d").value,t:m.querySelector(".t").value,p:m.querySelector(".p").value,dp:m.querySelector(".dp").value,s:m.querySelector(".s2").value}))});
-  if(r.auth===false)return login();if(!r.success){msg(r.message||"Gagal menutup.");b.disabled=false;return}
-  msg("");$("#app").querySelector(".page").insertAdjacentHTML("afterbegin",`<div class="r rl" style="margin-bottom:12px">${esc(r.message)}</div>`);setTimeout(evtList,1800)}catch(x){msg("Gagal: "+x.message);b.disabled=false}}
 function saring(){const q=$("#cari").value.toLowerCase();document.querySelectorAll(".cd").forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q))}
 function detail(i){const t=(S.ts||[])[i];if(!t)return temuan();const w=/approval/i.test(t.status),P=S.profil,R=(a,b)=>b?`<div><small>${a}</small><div>${esc(b)}</div></div>`:"";
  shell("Detail temuan",`<div class=fcard><div class="r r${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":"l"}">${esc(t.risiko||"-")} · ${esc(t.status)}</div><div class=grid style="margin-top:14px">
@@ -1455,22 +282,358 @@ ${(t.fotos&&t.fotos.length?t.fotos:t.foto?[t.foto]:[]).length?`<div class=w><sma
 ${w?`<p class=note>Temuan ini menunggu approval pelapor, sehingga belum bisa diubah.</p>`:`<form class=fcard style="margin-top:14px" onsubmit="tutup(event,${i})"><h3 class=sec style="margin-top:0">Update status temuan</h3><div class=grid>
 <label>Status<select id=cs required><option value="">Pilih</option><option>Progress</option><option>Closed</option></select></label><label>Di closing oleh<input value="${esc(P.nama)}" readonly></label>
 <div class=w><label>Foto closing (wajib bila Closed)<input type=file id=cf accept="image/*"></label></div></div><div class=bar><button class=go>Simpan</button><p id=msg></p></div></form>`}`,"Temuan departemen","temuan()")}
+
 async function tutup(e,i){e.preventDefault();const t=S.ts[i],b=$("button.go"),s=$("#cs").value,f=$("#cf").files[0];
- if(s=="Closed"&&!f)return msg("Foto closing wajib untuk status Closed.");
- b.disabled=true;msg("Menyimpan...");
+ if(s=="Closed"&&!f)return msg("Foto closing wajib untuk status Closed.");b.disabled=true;msg("Menyimpan...");
  try{const r=await post({action:"sahabatClosing",token:S.token,id:t.id,status:s,foto:f?await kecil(f):""});
   if(r.auth===false)return login();if(!r.success){msg(r.message||"Gagal menyimpan.");b.disabled=false;return}
   msg("");$("#app").querySelector(".page").insertAdjacentHTML("afterbegin",`<div class="r rl" style="margin-bottom:12px">${esc(r.message)}</div>`);setTimeout(()=>temuan(),1600)
  }catch(x){msg("Tidak ada koneksi. Coba lagi.");b.disabled=false}}
+
 function keluar(){stopScan();localStorage.removeItem("sahabat");Object.keys(S).forEach(k=>delete S[k]);login()}
 
-const D10=["Angkutan & Stasiun","Technical Service","Produksi","HSE","Plant Maintenance & Logistic","HRGA","Land Acquisition, External Relation & CSR","Finance, Accounting & Budgeting","Civil","Government Relations & Reporting"];
-const D11=["Angkutan & Stasiun","Technical Service","Produksi","HSE","Plant & Maintenance","HRGA","Land Acquisition, External Relation & CSR","Finance, Accounting & Budgeting","Supply Chain Management","Civil","Government Relations & Reporting"];
-const DP=["Angkutan & Stasiun","Technical Service","Produksi","HSE","Plant & Maintenance","HRGA & Security","Land Acquisition, External Relation & CSR","Finance, Accounting & Budgeting","Supply Chain Management","Civil","Government Relations & Reporting"];
+// ==================== SCANNER & GENERATOR QR ====================
+async function qrDraw(c,t){
+ await loadScript(CDN.qr);
+ const q=qrcode(0,"M");q.addData(t);q.make();
+ const n=q.getModuleCount(),s=Math.max(4,Math.floor(280/(n+8)));
+ c.width=c.height=(n+8)*s;const g=c.getContext("2d");
+ g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#000";
+ for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+4)*s,(r+4)*s,s,s);
+}
+function parseQrHadir(raw){
+ const kode=String(raw||"").trim();if(!kode)return"";
+ try{const h=new URL(kode).searchParams.get("hadir");if(h)return h.trim()}
+ catch(e){const m=kode.match(/[?&]hadir=([^&]+)/);if(m)return decodeURIComponent(m[1]).trim()}
+ return kode;
+}
+async function decodeQrSource(src,w,h,inv){
+ if("BarcodeDetector"in window){
+  try{const res=await new BarcodeDetector({formats:["qr_code"]}).detect(src);if(res&&res.length&&res[0].rawValue)return res[0].rawValue}catch(e){}
+ }
+ await loadScript(CDN.jsqr);
+ if(!window.jsQR||!w||!h)return"";
+ const can=document.createElement("canvas");can.width=w;can.height=h;
+ const ctx=can.getContext("2d",{willReadFrequently:true});ctx.drawImage(src,0,0,w,h);
+ const id=ctx.getImageData(0,0,w,h);
+ return(jsQR(id.data,w,h,{inversionAttempts:inv||"dontInvert"})||{}).data||"";
+}
+function onQrFound(raw){
+ const kode=parseQrHadir(raw);if(!kode)return;stopScan();
+ if(navigator.vibrate)try{navigator.vibrate(100)}catch(e){}
+ sessionStorage.hadir=kode;cekHadir();
+}
+function bukaScan(balik){
+ shell("Scan QR Kehadiran",`<div class=fcard style="text-align:center"><div class=scan-wrap><video id=sc-v playsinline muted></video><div class=scan-frame><i></i></div></div><p id=sc-msg class=note style="margin-top:12px">Mengaktifkan kamera...</p><div style="display:grid;gap:8px;margin-top:14px;max-width:440px;margin-left:auto;margin-right:auto"><button type=button id=sc-torch class=ghost hidden onclick="toggleTorch()">Nyalakan Senter</button><button type=button class=s onclick="$('#sc-file').click()">Scan dari Foto / Galeri</button><input type=file id=sc-file accept="image/*" capture="environment" hidden onchange="scanFile(this)"></div></div><p class=note style="text-align:center">Arahkan kotak pemindai ke QR Code Inspeksi Gabungan atau Safety Talk yang ditampilkan penyelenggara.</p>`,"Scan QR",balik||1);
+ startScan();
+}
+async function toggleTorch(){
+ if(!SCAN_TRACK)return;
+ try{SCAN_TORCH=!SCAN_TORCH;await SCAN_TRACK.applyConstraints({advanced:[{torch:SCAN_TORCH}]});const b=$("#sc-torch");if(b)b.textContent=SCAN_TORCH?"Matikan Senter":"Nyalakan Senter"}
+ catch(e){SCAN_TORCH=false}
+}
+async function startScan(){
+ const v=$("#sc-v"),st=$("#sc-msg");if(!v||!st)return;
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error("Perangkat tidak mendukung akses kamera langsung");
+  SCAN_STREAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
+  if(!$("#sc-v"))return stopScan();
+  v.srcObject=SCAN_STREAM;await v.play();
+  SCAN_TRACK=SCAN_STREAM.getVideoTracks()[0]||null;
+  if(SCAN_TRACK?.getCapabilities?.().torch){const tb=$("#sc-torch");if(tb)tb.hidden=false}
+  st.textContent="Arahkan kamera ke kode QR...";
+  let lastT=0;
+  const tick=async ts=>{
+   if(!SCAN_STREAM||!$("#sc-v"))return;
+   if(ts-lastT>=140&&v.readyState>=2){
+    lastT=ts;
+    const w=Math.min(640,v.videoWidth||640),h=Math.round((v.videoHeight||480)*(w/(v.videoWidth||640)));
+    const raw=await decodeQrSource(v,w,h,"dontInvert");
+    if(raw)return onQrFound(raw);
+   }
+   SCAN_RAF=requestAnimationFrame(tick);
+  };
+  SCAN_RAF=requestAnimationFrame(tick);
+ }catch(e){if(st)st.textContent="Kamera langsung tidak tersedia ("+(e.message||"izin ditolak")+"). Gunakan tombol 'Scan dari Foto / Galeri' di bawah."}
+}
+async function scanFile(inp){
+ const f=inp.files?.[0];if(!f)return;const st=$("#sc-msg");if(st)st.textContent="Membaca QR dari gambar...";
+ try{
+  const url=URL.createObjectURL(f);
+  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("Gambar tidak valid"));i.src=url});
+  URL.revokeObjectURL(url);
+  const s=Math.min(1,1000/Math.max(img.width,img.height)),raw=await decodeQrSource(img,Math.round(img.width*s),Math.round(img.height*s),"attemptBoth");
+  if(raw)return onQrFound(raw);
+  if(st)st.textContent="QR Code tidak terbaca pada foto. Pastikan gambar jelas, terang, dan tidak terpotong.";
+ }catch(e){if(st)st.textContent="Gagal membaca gambar: "+e.message}finally{inp.value=""}
+}
+
+async function cekHadir(){const k=sessionStorage.hadir;if(!k)return;sessionStorage.removeItem("hadir");
+ shell("Kehadiran","<p class=note>Mencatat kehadiran Anda...</p>","Beranda",1);
+ let lat="",lon="";try{const g=await new Promise((o,x)=>navigator.geolocation.getCurrentPosition(o,x,{timeout:4000,maximumAge:60000}));lat=g.coords.latitude;lon=g.coords.longitude}catch(e){}
+ try{const r=await post({action:"sahabatEvtHadir",token:S.token,kode:k,lat,lon});if(r.auth===false){sessionStorage.hadir=k;return login()}
+  shell("Kehadiran",`<div class="r r${r.success?"l":"h"}">${esc(r.message||"")}</div><a class=row style="margin-top:14px" onclick=menu()><span class=ti>${ic("home")}</span><div><b>Kembali ke beranda</b></div></a>`,"Beranda",1)
+ }catch(e){shell("Kehadiran",`<div class="r rh">Tidak ada koneksi. Scan ulang setelah sinyal tersedia.</div>`,"Beranda",1)}}
+
+// ==================== KEGIATAN QR & GENERATOR PICA OTOMATIS (.XLSX) ====================
+const AK="Kegiatan QR",EV_BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],EV_HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+let TP="gab",EV_DATA=[],EV_BUAT=false,EV_CUR=null;
+const TN=()=>TP=="st"?"Safety talk QR":"Inspeksi gabungan";
+const gabungan=()=>{TP="gab";evtList()},stQr=()=>{TP="st";evtList()},evtBack=()=>TP=="st"?stQr():gabungan();
+
+function kegiatan(){
+ const T=(i,t,s,fn,v)=>`<a class="tile ${v}" onclick="${fn}"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`;
+ shell(AK,`<h3 class=sec style="margin-top:0">Pilih jenis kegiatan</h3><div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${T("clip","Inspeksi gabungan",HSE()?"Jadwalkan inspeksi, tampilkan QR & unduh PICA otomatis":"Lihat jadwal & status inspeksi","gabungan()","a2")}${T("users","Safety talk QR","Buat sesi safety talk, tampilkan QR & rekap SAP","stQr()","a4")}${T("scan","Scan QR Kehadiran","Pindai QR peserta langsung dari kamera aplikasi","bukaScan('kegiatan()')","a3")}</div><p class=note>Pilih jenis kegiatan terlebih dahulu. Pada <b>Inspeksi gabungan</b>, file Excel <b>PICA lengkap dengan daftar hadir QR</b> otomatis terunduh saat sesi ditutup.</p>`,AK,1);
+}
+
+function fmtTglIndo(iso){
+ if(!iso)return"-";const d=new Date(iso.slice(0,10)+"T00:00:00");
+ return isNaN(d)?iso:`${d.getDate()} ${EV_BLN[d.getMonth()]} ${d.getFullYear()}`;
+}
+function evResetFilter(){["ev-q","ev-st","ev-ar","ev-bln"].forEach(id=>{if($("#"+id))$("#"+id).value=""});evtRender()}
+function evtRender(){
+ const box=$("#ev-list");if(!box)return;
+ const q=($("#ev-q")?.value||"").trim().toLowerCase(),st=$("#ev-st")?.value||"",ar=$("#ev-ar")?.value||"",bln=$("#ev-bln")?.value||"",today=ymd(new Date());
+ const W={Berlangsung:"b","Menunggu penutupan":"m",Terjadwal:"m",Selesai:"",Dibatalkan:"h"};
+ const filtered=EV_DATA.filter(e=>{
+  if(q&&!(e.judul+" "+e.area+" "+e.lokasi+" "+e.oleh+" "+e.id+" "+(e.catatan||"")).toLowerCase().includes(q))return false;
+  if(st&&(st==="_aktif"?e.status!=="Terjadwal"&&e.status!=="Berlangsung":e.status!==st))return false;
+  if(ar&&e.area!==ar)return false;
+  if(bln&&(bln==="_today"?e.mulai.slice(0,10)!==today:e.mulai.slice(0,7)!==bln))return false;
+  return true;
+ });
+ const hasF=!!(q||st||ar||bln),info=$("#ev-count");
+ if(info)info.innerHTML=`Menampilkan <b>${filtered.length}</b> dari ${EV_DATA.length} jadwal${hasF?` · <a class=lnk style="margin:0" onclick="evResetFilter()">Reset filter</a>`:""}`;
+ box.innerHTML=filtered.length?filtered.map(e=>{
+  const pCls="ev-p-"+String(e.status).split(" ")[0],isCancel=e.status==="Dibatalkan";
+  return `<a class="cd ${W[e.status]||""}" ${isCancel?`style="background:#FFF8F8;opacity:.88"`:""} ${e.kelola?`onclick="evtKelola('${esc(e.id)}')"`:""}><div><span class="ev-pill ${pCls}">${esc(e.status)}</span><b>${esc(e.judul)}</b></div><span>${esc(e.mulai)} s/d ${esc(e.selesai.slice(11))} · ${esc(e.area)} / ${esc(e.lokasi)}</span><small>${e.hadir} hadir${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh):""}${e.saya?" · Anda sudah hadir ✓":""}${e.kelola?" · Ketuk untuk kelola":""}</small>${isCancel&&e.catatan?`<small style="color:var(--red);font-weight:600">${esc(e.catatan)}</small>`:""}</a>`;
+ }).join(""):"<p class=note style=margin-top:12px>Tidak ada jadwal yang sesuai dengan filter.</p>";
+}
+
+async function evtList(){shell(TN(),"<p class=note id=m0>Memuat...</p>",AK,"kegiatan()");
+ try{const r=await post({action:"sahabatEvtDaftar",token:S.token,tipe:TP});if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
+  EV_DATA=r.data||[];EV_BUAT=!!r.buat;const st=TP=="st";
+  const areas=[...new Set(EV_DATA.map(x=>x.area).filter(Boolean))].sort();
+  const months=[...new Set(EV_DATA.map(x=>x.mulai.slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
+  shell(TN(),`<div class=seg><a class="${st?"":"on"}" onclick="gabungan()">Inspeksi gabungan</a><a class="${st?"on":""}" onclick="stQr()">Safety talk</a></div>
+<div style="display:grid;gap:8px;grid-template-columns:${EV_BUAT?"1fr 1fr":"1fr"}">${EV_BUAT?`<button class=go onclick=evtBaru()>+ ${st?"Buat sesi":"Jadwalkan"}</button>`:""}<button class="${EV_BUAT?"ghost":"go"}" onclick="bukaScan('evtBack()')">Scan QR Kehadiran</button></div>
+${st?`<p class=note style="margin-top:10px">Pemateri membuat sesi, menampilkan QR, lalu peserta scan menggunakan aplikasi. Kehadiran dan capaian SAP tercatat otomatis saat sesi ditutup.</p>`:""}
+<div class=ev-fbox><div class=ev-fgrid><input id=ev-q class=w placeholder="Cari judul, area, lokasi, atau pemateri..." oninput="evtRender()"><select id=ev-st onchange="evtRender()"><option value="">Semua status</option><option value="_aktif">Aktif (Terjadwal & Berlangsung)</option><option value="Terjadwal">Terjadwal</option><option value="Berlangsung">Berlangsung</option><option value="Menunggu penutupan">Menunggu penutupan</option><option value="Selesai">Selesai</option><option value="Dibatalkan">Dibatalkan</option></select><select id=ev-ar onchange="evtRender()"><option value="">Semua area</option>${areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("")}</select><select id=ev-bln onchange="evtRender()"><option value="">Semua periode</option><option value="_today">Hari ini</option>${months.map(m=>`<option value="${esc(m)}">${esc(EV_BLN[parseInt(m.split("-")[1])-1]+" "+m.split("-")[0])}</option>`).join("")}</select></div><div class=ev-fbar><span id=ev-count></span><a class=lnk style="margin:0" onclick="evtList()">Segarkan</a></div></div>
+<div id=ev-list></div>`,AK,"kegiatan()");evtRender();
+ }catch(e){$("#m0").textContent="Gagal memuat: "+e.message}}
+
+function evtBaru(){const st=TP=="st",n=new Date(),t=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes());
+ shell(st?"Buat sesi safety talk":"Jadwalkan inspeksi gabungan",`<form class=fcard onsubmit="evtSimpan(event)"><div class=grid><div class=w><label>${st?"Topik safety talk":"Judul"}<input id=ej required placeholder="${st?"Contoh: Bahaya jalan licin saat hujan":"Inspeksi gabungan area PIT"}"></label></div><label>Mulai<input type=datetime-local id=em required value="${t(n)}"></label><label>Selesai<input type=datetime-local id=es required value="${t(new Date(n.getTime()+(st?18e5:36e5)))}"></label><label>Area kerja<select id=ea required>${opt(AR(st?"safetytalk":"inspeksi"))}</select></label><label>Lokasi<input id=el required></label>${st?`<div class=w><label>Ringkasan materi (opsional)<textarea id=ec></textarea></label></div><div class=w><small>Pemateri: ${esc(S.profil.nama)}</small></div>`:""}</div><div class=bar><button class=go>Simpan jadwal</button><p id=msg></p></div></form>`,AK,"evtBack()")}
+
+async function evtSimpan(e){e.preventDefault();const b=$("button.go");b.disabled=true;msg("Menyimpan...");
+ try{const r=await post({action:"sahabatEvtBuat",token:S.token,tipe:TP,f:{judul:$("#ej").value,mulai:$("#em").value.replace("T"," "),selesai:$("#es").value.replace("T"," "),area:$("#ea").value,lokasi:$("#el").value,catatan:$("#ec")?$("#ec").value:""}});
+  if(r.auth===false)return login();if(!r.success){msg(r.message);b.disabled=false;return}evtList()}catch(x){msg("Tidak ada koneksi.");b.disabled=false}}
+
+async function evtKelola(id){shell(TN(),"<div id=evbody><p class=note>Memuat...</p></div>",AK,"evtBack()");let ko="";
+ const ambil=()=>post({action:"sahabatEvtQr",token:S.token,id}),
+ isi=r=>{if(r.auth===false)return login();const B=$("#evbody");if(!B)return;if(!r.success){B.textContent=r.message;return}
+  EV_CUR=r;const e=r.e,ada=r.hadir.filter(x=>x.status=="Hadir"),sg=r.kode+"|"+r.hadir.map(x=>x.nik+x.status).join()+e.status;if(sg==ko)return;ko=sg;
+  const aktif=e.status!=="Selesai"&&e.status!=="Dibatalkan",rCls=e.status=="Berlangsung"?"rb":e.status=="Selesai"?"rl":e.status=="Dibatalkan"?"rh":"rm";
+  B.innerHTML=`<div class=fcard><b>${esc(e.judul)}</b><br><small>${esc(e.mulai)} s/d ${esc(e.selesai)} · ${esc(e.area)} / ${esc(e.lokasi)}${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh||""):""}</small><div class="r ${rCls}" style="margin-top:10px">${esc(e.status)} · ${ada.length} hadir</div>
+${e.catatan?`<p class=note style="margin-top:10px;${e.status=="Dibatalkan"?"color:var(--red);font-weight:600":""}">${esc(e.catatan)}</p>`:""}
+${r.kode?`<div style="text-align:center;margin-top:14px"><canvas id=qr style="max-width:100%"></canvas><p class=note>Kode berganti tiap 30 detik. Minta peserta scan melalui aplikasi SAHABAT atau kamera HP.</p></div>`:""}</div>
+<h3 class=sec>Daftar hadir (${ada.length})</h3>${ada.length?ada.map(x=>`<div class=cd><b>${esc(x.nama)}</b><small>${esc(x.dept)} · ${esc(x.waktu)}</small>${aktif?`<a class=lnk onclick="evtCoret('${esc(id)}','${esc(x.nik)}')">Coret dari daftar</a>`:""}</div>`).join(""):"<p class=note>Belum ada yang hadir.</p>"}
+${e.status=="Berlangsung"||e.status=="Menunggu penutupan"?`<button class=go style="width:100%;margin-top:14px" onclick="evtTutup('${esc(id)}')">${TP=="gab"?"Tutup & Buat PICA Otomatis (.xlsx)":"Tutup dan isi hasil"}</button>`:""}
+${TP=="gab"&&e.status!=="Dibatalkan"?`<button class=grnb style="width:100%;margin-top:10px" onclick="evtUnduhPica('${esc(id)}')">Download Format PICA & Daftar Hadir (.xlsx)</button>`:""}
+${aktif?`<button class=warnb style="width:100%;margin-top:10px" onclick="evtBatal('${esc(id)}')">Batalkan jadwal</button>`:""}
+${e.status!=="Selesai"?`<button class=danb style="width:100%;margin-top:10px" onclick="evtHapus('${esc(id)}')">Hapus jadwal permanen</button>`:""}`;
+  if(r.kode)qrDraw($("#qr"),location.origin+location.pathname+"?hadir="+encodeURIComponent(r.kode))};
+ try{isi(await ambil());window.evT=setInterval(async()=>{if(!$("#evbody")){clearInterval(window.evT);return}try{isi(await ambil())}catch(e){}},8000)}catch(e){$("#evbody").textContent="Gagal memuat: "+e.message}}
+
+async function evtCoret(id,nik){if(!confirm("Coret peserta ini dari daftar hadir?"))return;await post({action:"sahabatEvtCoret",token:S.token,id,nik});evtKelola(id)}
+async function evtBatal(id){const alasan=prompt("Masukkan alasan pembatalan jadwal (opsional):","");if(alasan===null||!confirm("Jadwal akan ditandai Dibatalkan dan peserta tidak bisa lagi scan kehadiran. Lanjutkan?"))return;try{const r=await post({action:"sahabatEvtBatal",token:S.token,id,alasan});if(r.auth===false)return login();if(!r.success)return alert(r.message||"Gagal membatalkan jadwal.");evtList()}catch(e){alert("Gagal: "+e.message)}}
+async function evtHapus(id){if(!confirm("Hapus jadwal ini secara permanen beserta daftar scan kehadirannya?"))return;try{const r=await post({action:"sahabatEvtHapus",token:S.token,id});if(r.auth===false)return login();if(!r.success)return alert(r.message||"Fitur hapus permanen belum aktif di server. Gunakan 'Batalkan jadwal'.");evtList()}catch(e){alert("Gagal: "+e.message)}}
+
+function evtTutup(id){
+ const st=TP=="st",e=(EV_CUR&&EV_CUR.e)||{};
+ const jamMulai=parseInt((e.mulai||"").slice(11,13))||9,defShift=jamMulai>=18||jamMulai<6?"2 (Malam)":"1 (Siang)";
+ shell(st?"Tutup sesi safety talk":"Tutup inspeksi & Buat PICA",`<form class=fcard onsubmit="evtKirim(event,'${id}')"><div class=grid>
+${st?"":`<div class=w><h3 class=sec style="margin-top:0">Informasi Header PICA</h3></div>
+<label>Shift<select id=p_shift><option ${defShift=="1 (Siang)"?"selected":""}>1 (Siang)</option><option ${defShift=="2 (Malam)"?"selected":""}>2 (Malam)</option></select></label>
+<label>Site<input id=p_site value="Lahat"></label>
+<div class=w><label>Penanggung jawab lokasi yang diinspeksi (opsional)<input id=p_pj placeholder="Contoh: Ass. Mgr Angkutan & Stasiun"></label></div>
+<div class=w><h3 class=sec style="margin-top:4px">Daftar Temuan PICA (kosongkan bila nihil)</h3><div id=tm></div><button type=button class=s onclick="tmb(true)">+ Tambah temuan PICA</button></div>`}
+<div class=w><label>Dokumentasi pelaksanaan (maks. 3 foto)<input type=file id=gf accept="image/*" multiple required></label></div>
+${st?"":`<div class=w><label>Bukti checklist inspeksi<input type=file id=gc accept="image/*" multiple></label></div>`}
+</div><div class=bar><button class=go>${st?"Tutup dan catat kehadiran":"Tutup & Unduh PICA (.xlsx)"}</button><p id=msg></p></div></form>`,AK,"evtKelola('"+id+"')");
+ if(!st)tmb(true);
+}
+
+async function evtKirim(e,id){
+ e.preventDefault();
+ if(!confirm("Daftar hadir akan dikunci dan capaian peserta ditambahkan. Lanjutkan?"))return;
+ const b=$("button.go");b.disabled=true;msg("Memproses foto & data...");
+ try{
+  const fl=k=>Promise.all([...($("#"+k)?.files||[])].slice(0,3).map(kecil));
+  const tmEls=[...document.querySelectorAll(".tm")];
+  const temuan=[];
+  for(const m of tmEls){
+   const fInp=m.querySelector(".ft");
+   const fotoB64=(fInp&&fInp.files&&fInp.files[0])?await kecil(fInp.files[0]):"";
+   temuan.push({
+    l:m.querySelector(".l")?.value||"",
+    d:m.querySelector(".d").value,
+    t:m.querySelector(".t").value,
+    p:m.querySelector(".p").value,
+    dp:m.querySelector(".dp").value,
+    tr:m.querySelector(".tr")?.value||"",
+    s:m.querySelector(".s2").value,
+    foto:fotoB64
+   });
+  }
+  const r=await post({action:"sahabatEvtTutup",token:S.token,id,fotos:await fl("gf"),fotos2:await fl("gc"),temuan:temuan.map(({foto,...rest})=>rest)});
+  if(r.auth===false)return login();
+  if(!r.success){msg(r.message||"Gagal menutup.");b.disabled=false;return}
+
+  let picaNote="";
+  if(TP=="gab"){
+   msg("Membuat file Excel PICA...");
+   const evInfo=(EV_CUR&&EV_CUR.e)||{id,judul:"Inspeksi Gabungan",mulai:ymd(new Date())+" 09:00",selesai:ymd(new Date())+" 11:00",area:"",lokasi:"",oleh:S.profil?.nama||""};
+   const hadir=(EV_CUR&&EV_CUR.hadir)||[];
+   const picaData={e:evInfo,shift:$("#p_shift")?.value||"1 (Siang)",site:$("#p_site")?.value||"Lahat",pj:$("#p_pj")?.value||"",temuan,hadir};
+   S.picaLast={id,data:{...picaData,temuan:temuan.map(x=>({...x,foto:""}))}};save();
+   try{await buatPicaXlsx(picaData);picaNote=" File PICA (.xlsx) berhasil diunduh."}
+   catch(err){picaNote=" (Gagal unduh PICA otomatis: "+err.message+")"}
+  }
+  msg("");
+  $("#app").querySelector(".page").insertAdjacentHTML("afterbegin",`<div class="r rl" style="margin-bottom:12px">${esc(r.message+picaNote)}</div>`);
+  setTimeout(evtList,2200);
+ }catch(x){msg("Gagal: "+x.message);b.disabled=false}
+}
+
+async function evtUnduhPica(id){
+ try{
+  const cur=(EV_CUR&&EV_CUR.e&&EV_CUR.e.id===id)?EV_CUR:await post({action:"sahabatEvtQr",token:S.token,id});
+  if(!cur||!cur.success)return alert("Data kegiatan tidak ditemukan.");
+  const saved=(S.picaLast&&S.picaLast.id===id)?S.picaLast.data:null;
+  await buatPicaXlsx({e:cur.e,shift:saved?.shift||"1 (Siang)",site:saved?.site||"Lahat",pj:saved?.pj||"",temuan:saved?.temuan||[],hadir:cur.hadir||[]});
+ }catch(e){alert("Gagal membuat file PICA: "+e.message)}
+}
+
+async function buatPicaXlsx(cfg){
+ await loadScript(CDN.xlsx);
+ const e=cfg.e||{},hadir=(cfg.hadir||[]).filter(x=>x.status==="Hadir");
+ const empMap=new Map((S.masters?.emp||[]).map(x=>[String(x[0]).trim().toLowerCase(),String(x[1]).trim()]));
+ const wb=new ExcelJS.Workbook();
+ const ws=wb.addWorksheet("PICA Inspeksi",{views:[{showGridLines:true}]});
+ ws.columns=[{width:2.5},{width:7.5},{width:31.5},{width:37},{width:38.5},{width:49.5},{width:18},{width:14},{width:15.5}];
+
+ const thin={style:"thin",color:{argb:"FF000000"}},bdr={top:thin,left:thin,bottom:thin,right:thin};
+ const fillGray={type:"pattern",pattern:"solid",fgColor:{argb:"FFD9D9D9"}};
+ const fReg={name:"Calibri",size:11},fBold={name:"Calibri",size:11,bold:true};
+
+ // Kop Surat (Baris 1-3)
+ ws.mergeCells("A1:C3");ws.mergeCells("D1:D3");ws.mergeCells("E1:I1");ws.mergeCells("E2:I2");ws.mergeCells("E3:I3");
+ [1,2,3].forEach(r=>{ws.getRow(r).height=22;for(let c=1;c<=9;c++){ws.getCell(r,c).border=bdr}});
+ ws.getCell("E1").value="PT. DIZAMATRA POWERINDO";ws.getCell("E1").font={name:"Calibri",size:12,bold:true};ws.getCell("E1").alignment={horizontal:"center",vertical:"middle"};
+ ws.getCell("E2").value="Formulir";ws.getCell("E2").font=fBold;ws.getCell("E2").alignment={horizontal:"center",vertical:"middle"};
+ ws.getCell("E3").value="Inspeksi";ws.getCell("E3").font=fBold;ws.getCell("E3").alignment={horizontal:"center",vertical:"middle"};
+ const logoId=wb.addImage({base64:PT_LOGO_B64,extension:"png"});
+ ws.addImage(logoId,{tl:{col:0.15,row:0.15},ext:{width:185,height:54}});
+
+ // Metadata Kegiatan (Baris 5-6)
+ const tglIso=(e.mulai||ymd(new Date())).slice(0,10),dt=new Date(tglIso+"T00:00:00");
+ const namaHari=isNaN(dt)?"-":EV_HARI[dt.getDay()];
+ const jamM=(e.mulai||"").slice(11,16).replace(":",".")||"09.00",jamS=(e.selesai||"").slice(11,16).replace(":",".")||"Selesai";
+ ws.mergeCells("G5:I5");ws.mergeCells("G6:I6");
+ const meta=[[5,"Hari",": "+namaHari,"Waktu",`: ${jamM} s.d ${jamS}`,"Area",": "+(e.area||"-")],[6,"Tanggal",": "+fmtTglIndo(tglIso),"Shift",": "+(cfg.shift||"1 (Siang)"),"Site",": "+(cfg.site||"Lahat")]];
+ meta.forEach(([r,l1,v1,l2,v2,l3,v3])=>{
+  ws.getRow(r).height=20;
+  [[2,l1,true],[3,v1,false],[4,l2,true],[5,v2,false],[6,l3,true],[7,v3,false]].forEach(([c,val,cen])=>{
+   const cell=ws.getCell(r,c);cell.value=val;cell.font=fReg;cell.alignment={horizontal:cen?"center":"left",vertical:"middle"};
+  });
+  for(let c=2;c<=9;c++)ws.getCell(r,c).border=bdr;
+ });
+
+ // Header Tabel Temuan PICA (Baris 8-9)
+ ["B","C","D","E","F","G"].forEach(col=>ws.mergeCells(`${col}8:${col}9`));
+ ws.mergeCells("H8:I8");
+ ws.getRow(8).height=20;ws.getRow(9).height=20;
+ const hdr8=[[2,"NO"],[3,"Lokasi"],[4,"Foto Temuan"],[5,"Temuan"],[6,"Tindakan Perbaikan"],[7,"PIC"],[8,"Tanggal Penyelesaian"]];
+ hdr8.forEach(([c,txt])=>{const cell=ws.getCell(8,c);cell.value=txt;cell.font=fBold;cell.fill=fillGray;cell.alignment={horizontal:"center",vertical:"middle",wrapText:true}});
+ [[8,"Rencana"],[9,"Aktual"]].forEach(([c,txt])=>{const cell=ws.getCell(9,c);cell.value=txt;cell.font=fBold;cell.fill=fillGray;cell.alignment={horizontal:"center",vertical:"middle"}});
+ for(let r=8;r<=9;r++)for(let c=2;c<=9;c++)ws.getCell(r,c).border=bdr;
+
+ // Isi Temuan PICA
+ const list=cfg.temuan&&cfg.temuan.length?cfg.temuan:[{l:e.lokasi||e.area||"-",d:"Nihil / Tidak ditemukan temuan penyimpangan",t:"-",p:"-",dp:"",tr:"",s:"",foto:""}];
+ let curR=10;
+ list.forEach((item,idx)=>{
+  const picTxt=[item.p,item.dp].filter(Boolean).join(" - ")||"-";
+  const tglRenc=item.tr?fmtTglIndo(item.tr):"-";
+  const tglAkt=item.s==="Closed"?fmtTglIndo(ymd(new Date())):"";
+  const vals=[[2,idx+1,"center"],[3,item.l||e.lokasi||"-","left"],[4,"","center"],[5,item.d||"-","left"],[6,item.t||"-","left"],[7,picTxt,"center"],[8,tglRenc,"center"],[9,tglAkt,"center"]];
+  vals.forEach(([c,val,al])=>{
+   const cell=ws.getCell(curR,c);cell.value=val;cell.font=fReg;cell.border=bdr;
+   cell.alignment={horizontal:al,vertical:"middle",wrapText:true};
+  });
+  const maxLines=Math.max(Math.ceil((item.d||"").length/34),Math.ceil((item.t||"").length/44),2);
+  ws.getRow(curR).height=item.foto?135:Math.max(32,maxLines*16+10);
+  if(item.foto){
+   try{
+    const ext=item.foto.includes("image/png")?"png":"jpeg";
+    const imgId=wb.addImage({base64:item.foto.split(",")[1],extension:ext});
+    ws.addImage(imgId,{tl:{col:3.08,row:curR-1+0.08},ext:{width:235,height:165}});
+   }catch(err){}
+  }
+  curR++;
+ });
+
+ // Bagian Daftar Hadir ("Diinspeksi Oleh :")
+ curR+=2;
+ ws.mergeCells(`B${curR}:C${curR}`);
+ ws.getCell(curR,2).value="Diinspeksi Oleh :";ws.getCell(curR,2).font=fBold;
+ curR++;
+ ws.mergeCells(`F${curR}:I${curR}`);
+ ws.getRow(curR).height=24;
+ [[2,"No"],[3,"Nama"],[4,"Posisi - Dept"],[5,"Tanda Tangan"],[6,"Penanggung jawab lokasi yang diinspeksi"]].forEach(([c,txt])=>{
+  const cell=ws.getCell(curR,c);cell.value=txt;cell.font=fBold;cell.fill=fillGray;
+  cell.alignment={horizontal:"center",vertical:"middle",wrapText:true};
+ });
+ for(let c=2;c<=9;c++)ws.getCell(curR,c).border=bdr;
+
+ // Gabungkan peserta QR (dan penyelenggara bila belum tercatat di daftar hadir)
+ const peserta=[...hadir];
+ if(e.oleh&&!peserta.some(x=>String(x.nama).trim().toLowerCase()===String(e.oleh).trim().toLowerCase())){
+  peserta.unshift({nama:e.oleh,dept:"Penyelenggara",waktu:""});
+ }
+ const minRows=Math.max(peserta.length,4),startAtt=curR+1;
+ for(let i=0;i<minRows;i++){
+  const r=startAtt+i,p=peserta[i];
+  ws.getRow(r).height=26;
+  const jab=p?(empMap.get(String(p.nama).trim().toLowerCase())||""):"";
+  const posDept=p?[jab,p.dept].filter(Boolean).join(" - "):"";
+  const ttdTxt=p?(p.waktu?`Hadir QR (${p.waktu.slice(11,16)})`:""):"";
+  [[2,p?i+1:"","center"],[3,p?p.nama:"","left"],[4,posDept,"left"],[5,ttdTxt,"center"]].forEach(([c,val,al])=>{
+   const cell=ws.getCell(r,c);cell.value=val;cell.font=fReg;cell.border=bdr;cell.alignment={horizontal:al,vertical:"middle",wrapText:true};
+  });
+ }
+ const endAtt=startAtt+minRows-1;
+ ws.mergeCells(`F${startAtt}:I${endAtt}`);
+ for(let r=startAtt;r<=endAtt;r++)for(let c=6;c<=9;c++)ws.getCell(r,c).border=bdr;
+ const pjCell=ws.getCell(startAtt,6);
+ pjCell.value=cfg.pj?`\n\n\n( ${cfg.pj} )`:"";
+ pjCell.font=fBold;pjCell.alignment={horizontal:"center",vertical:"bottom",wrapText:true};
+
+ const buf=await wb.xlsx.writeBuffer();
+ const blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+ const a=document.createElement("a");
+ const safeName=(e.area||e.judul||"Inspeksi").replace(/[^a-zA-Z0-9_-]+/g,"_").slice(0,30);
+ a.href=URL.createObjectURL(blob);a.download=`PICA_${safeName}_${tglIso.replace(/-/g,"")}.xlsx`;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+
+// ==================== FORMULIR LAPORAN HARIAN ====================
+const DEPT_BASE=["Angkutan & Stasiun","Technical Service","Produksi","HSE","Plant & Maintenance","HRGA","Land Acquisition, External Relation & CSR","Finance, Accounting & Budgeting","Supply Chain Management","Civil","Government Relations & Reporting"];
+const D11=DEPT_BASE,D10=DEPT_BASE.filter(x=>x!=="Supply Chain Management").map(x=>x==="Plant & Maintenance"?"Plant Maintenance & Logistic":x);
+const DP=DEPT_BASE.map(x=>x==="HRGA"?"HRGA & Security":x);
 const DA=["ENGINEERING","PRODUKSI","SHE"],AMM="PT. ANTAREJA MAHADA MAKMUR",ST=["Open","Progress","Closed"],N5=[1,2,3,4,5];
 const IUP=["PT. DIZAMATRA POWERINDO","PT. PRIAMANAYA ENERGI","PT. PRIAMANAYA ENERGI (PLTU)","PT. ASTA MAHARANITA"];
 const v=k=>$("#f_"+k)?.value||"",AR=n=>S.masters.area.filter(a=>n!="safetytalk"||a!="DISPOSAL"),opts=x=>typeof x.op=="function"?x.op():x.op;
-const nd=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,""),cd=(a,b)=>{a=nd(a);b=nd(b);return!!a&&!!b&&(a.indexOf(b)==0||b.indexOf(a)==0)};
 const DEPT=(d)=>({k:"dept",l:"Departemen",t:"sel",op:d,d:()=>d.find(x=>cd(x,S.profil.dept))||""});
 const TTD={k:"ttd",l:"Tanda tangan",t:"ttd"};
 const FORMS={
@@ -1488,62 +651,64 @@ observasi:{t:"Observasi",f:[DEPT(D11),{k:"tanggal",l:"Tanggal observasi",t:"date
  {k:"tindakan",l:"Tindakan perbaikan",t:"ta",o:1},{k:"foto",l:"Dokumentasi pelaksanaan observasi",t:"file",o:1},TTD]},
 safetytalk:{t:"Safety talk/P5M",f:[DEPT(D11),{k:"tanggal",l:"Tanggal safety talk/P5M",t:"date"},{k:"jam",l:"Waktu pelaksanaan",t:"time"},{k:"area",l:"Area kerja",t:"sel",op:()=>AR("safetytalk")},{k:"lokasi",l:"Detail lokasi"},
  {k:"pemateri",l:"Pemateri/fasilitator",o:1},{k:"materi",l:"Materi safety talk",t:"ta",o:1},{k:"foto",l:"Dokumentasi pelaksanaan",t:"file"},{k:"ttd",l:"Tanda tangan kehadiran",t:"ttd"}]}};
+
 let cur;
 const newId=()=>String(Date.now())+(10+Math.floor(Math.random()*90));
-const kecil=f=>new Promise(ok=>{const i=new Image();i.onload=()=>{const s=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");
- c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.7))};i.src=URL.createObjectURL(f)});
+const kecil=f=>new Promise(ok=>{const i=new Image();i.onload=()=>{const s=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.7))};i.src=URL.createObjectURL(f)});
+
 function fld(x){const t=x.t||"text",i=`id=f_${x.k}${x.o?"":" required"}`,d=new Date();let c="";
  if(t=="sel")c=`<select ${i}>${opt(opts(x))}</select>`;else if(t=="ta")c=`<textarea ${i}></textarea>`;else if(t=="file")c=`<input type=file ${i} accept="image/*" multiple>`;
  else if(t=="emp")c=`<input ${i} list=dl oninput=emp(this)>`;
- else if(t=="date"||t=="time"||t=="text")c=`<input ${i} type=${t} ${t=="date"?`value=${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`:t=="time"?`value=${p2(d.getHours())}:${p2(d.getMinutes())}`:""}>`;
+ else if(t=="date"||t=="time"||t=="text")c=`<input ${i} type=${t} ${t=="date"?`value=${ymd(d)}`:t=="time"?`value=${p2(d.getHours())}:${p2(d.getMinutes())}`:""}>`;
  const r=t=="temuan"?`<h3 class=sec style="margin-top:4px">Temuan</h3><div id=tm></div><button type=button class=s onclick=tmb()>+ Tambah temuan</button>`:t=="chk"||t=="risk"?"":t=="ttd"?`<label>${x.l}</label><canvas id=f_ttd class=ttd width=600 height=200></canvas><a class=lnk onclick=clr()>Hapus tanda tangan</a>`:`<label>${x.l}${c}</label>`;
  return `<div data-k=${x.k} class="${["ta","chk","risk","ttd","file","temuan"].includes(t)?"w":""}">${r}</div>`}
+
 function upd(){FORMS[cur].f.forEach(x=>{const w=document.querySelector(`[data-k=${x.k}]`);
  if(x.w){const on=x.w();w.hidden=!on;w.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=!on)}
  if(x.t=="chk"){const a=x.s(),s=a.join("|");if(w.dataset.s!=s){w.dataset.s=s;w.innerHTML=a.map(y=>`<label class=k><input type=checkbox value="${esc(y)}">${esc(y)}</label>`).join("")+(a.length?`<input id=f_oth placeholder="Lainnya (opsional)">`:"")}}
  if(x.t=="risk"){const n=v("prob")*v("sev"),l=n>=15?"HIGH":n>=5?"MEDIUM":"LOW";w.innerHTML=n?`<div class="r r${l[0].toLowerCase()}">Nilai risiko ${n}: ${l}</div>`:""}})}
+
 function emp(el){const e=(S.masters.emp||[]).find(x=>x[0]==el.value);if(e)$("#f_jabatan").value=e[1]}
-function tmb(){if($("#tm").children.length>=9)return;const d=document.createElement("div");d.className="tm";
- d.innerHTML=`<label>Deskripsi temuan<textarea class=d required></textarea></label><label>Tindakan yang dilakukan<textarea class=t required></textarea></label><label>Person in charge (PIC)<input class=p required></label><label>Departemen PIC<select class=dp required>${opt(D11)}</select></label><label>Status temuan<select class=s2 required>${opt(ST)}</select></label>${$("#tm").children.length?`<a onclick="this.parentNode.remove()">Hapus temuan</a>`:""}`;$("#tm").append(d)}
+function tmb(isPica){
+ if($("#tm").children.length>=15)return;
+ const d=document.createElement("div");d.className="tm";
+ const defLoc=esc((EV_CUR&&EV_CUR.e&&EV_CUR.e.lokasi)||"");
+ const defDue=ymd(new Date(Date.now()+10*864e5));
+ d.innerHTML=`<div class=tm-hd><span>Temuan #${$("#tm").children.length+1}</span>${$("#tm").children.length||isPica?`<a class=lnk style="margin:0;color:var(--red)" onclick="this.closest('.tm').remove()">Hapus</a>`:""}</div>
+${isPica?`<label>Lokasi temuan<input class=l required value="${defLoc}" placeholder="Contoh: Workshop CY Sukacinta"></label><label>Foto temuan (masuk ke Excel PICA)<input type=file class=ft accept="image/*"></label>`:""}
+<label>Deskripsi temuan<textarea class=d required></textarea></label>
+<label>Tindakan yang dilakukan<textarea class=t required></textarea></label>
+<label>Person in charge (PIC)<input class=p required></label>
+<label>Departemen PIC<select class=dp required>${opt(D11)}</select></label>
+${isPica?`<label>Target penyelesaian (Rencana)<input type=date class=tr value="${defDue}"></label>`:""}
+<label>Status temuan<select class=s2 required>${opt(ST)}</select></label>`;
+ $("#tm").append(d);
+}
 function clr(){const c=$("#f_ttd"),g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);delete c.dataset.d}
 function pad(c){const g=c.getContext("2d");clr();g.lineWidth=3;g.lineCap="round";g.strokeStyle="#0b2a5b";let on=0;
  const P=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
  c.onpointerdown=e=>{on=1;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...P(e))};
  c.onpointermove=e=>{if(on){g.lineTo(...P(e));g.stroke();c.dataset.d=1}};c.onpointerup=()=>on=0}
+
 function bukaForm(n){cur=n;const F=FORMS[n],P=S.profil;shell(F.t,`<form class=fcard onsubmit="kirimF(event,'${n}')"><div class=ident>${esc(P.nama)} · NIK ${esc(P.nik)} · ${esc(P.jabatan)}</div><div class=grid>${F.f.map(fld).join("")}</div>${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<div class=bar><button class=go>Kirim laporan</button><p id=msg></p></div></form>`,F.t,1);
  const f=$("form");f.addEventListener("input",upd);f.addEventListener("change",upd);
- F.f.forEach(x=>{if(x.d)$("#f_"+x.k).value=x.d()});const dp=$("#f_dept");if(dp&&dp.value){dp.style.pointerEvents="none";dp.tabIndex=-1;dp.style.background="#F2F5FA";dp.insertAdjacentHTML("afterend","<small>Otomatis dari Data Karyawan</small>")}pad($("#f_ttd"));if(n=="inspeksi")tmb();upd()}
+ F.f.forEach(x=>{if(x.d)$("#f_"+x.k).value=x.d()});const dp=$("#f_dept");if(dp&&dp.value){dp.style.pointerEvents="none";dp.tabIndex=-1;dp.style.background="#F2F5FA";dp.insertAdjacentHTML("afterend","<small>Otomatis dari Data Karyawan</small>")}pad($("#f_ttd"));if(n=="inspeksi")tmb(false);upd()}
+
 async function kirimF(e,n){e.preventDefault();const b=$("button.go"),tt=$("#f_ttd");
- if(!tt.dataset.d)return msg("Tanda tangan wajib diisi.");
- b.disabled=true;msg("Memproses foto...");
-try{const f={},fl=k=>Promise.all([...($("#f_"+k)?.disabled?[]:$("#f_"+k)?.files||[])].slice(0,3).map(kecil));
- FORMS[n].f.forEach(x=>{const t=x.t||"text",el=$("#f_"+x.k);
-  if(t=="temuan")f.temuan=[...document.querySelectorAll(".tm")].map(m=>({d:m.querySelector(".d").value,t:m.querySelector(".t").value,p:m.querySelector(".p").value,dp:m.querySelector(".dp").value,s:m.querySelector(".s2").value}));
-  else if(t=="chk"){f.sub=[...document.querySelectorAll("[data-k=sub] input:checked")].map(c=>c.value);const o=$("#f_oth")?.value.trim();if(o)f.sub.push(o)}
-  else if(!["file","ttd","risk"].includes(t)&&!el.disabled)f[x.k]=el.value});
- if(n=="hazard"){const T=v("kategori")[0]=="T";f.tta=T?f.sub:[];f.kta=T?[]:f.sub;delete f.sub}
- setQ([...Q(),{action:"sahabatForm",form:n,id:newId(),fotos:await fl("foto"),fotos2:await fl("foto2"),fotoc:await fl("fotoc"),ttd:tt.toDataURL("image/png"),f}]);
- if(await kirimAntrian()===false)return;
- menu();$("#q").textContent=Q().length?(galat?"Belum terkirim: "+galat:"Tersimpan di HP. Akan dikirim otomatis saat ada sinyal."):"Laporan terkirim."
-}catch(x){msg("Gagal: "+x.message);b.disabled=false}}
+ if(!tt.dataset.d)return msg("Tanda tangan wajib diisi.");b.disabled=true;msg("Memproses foto...");
+ try{const f={},fl=k=>Promise.all([...($("#f_"+k)?.disabled?[]:$("#f_"+k)?.files||[])].slice(0,3).map(kecil));
+  FORMS[n].f.forEach(x=>{const t=x.t||"text",el=$("#f_"+x.k);
+   if(t=="temuan")f.temuan=[...document.querySelectorAll(".tm")].map(m=>({d:m.querySelector(".d").value,t:m.querySelector(".t").value,p:m.querySelector(".p").value,dp:m.querySelector(".dp").value,s:m.querySelector(".s2").value}));
+   else if(t=="chk"){f.sub=[...document.querySelectorAll("[data-k=sub] input:checked")].map(c=>c.value);const o=$("#f_oth")?.value.trim();if(o)f.sub.push(o)}
+   else if(!["file","ttd","risk"].includes(t)&&!el.disabled)f[x.k]=el.value});
+  if(n=="hazard"){const T=v("kategori")[0]=="T";f.tta=T?f.sub:[];f.kta=T?[]:f.sub;delete f.sub}
+  setQ([...Q(),{action:"sahabatForm",form:n,id:newId(),fotos:await fl("foto"),fotos2:await fl("foto2"),fotoc:await fl("fotoc"),ttd:tt.toDataURL("image/png"),f}]);
+  if(await kirimAntrian()===false)return;
+  menu();$("#q").textContent=Q().length?(galat?"Belum terkirim: "+galat:"Tersimpan di HP. Akan dikirim otomatis saat ada sinyal."):"Laporan terkirim."
+ }catch(x){msg("Gagal: "+x.message);b.disabled=false}}
 
 // ==================== DASHBOARD STATISTIK (HAZARD TRACKER) ====================
-const ST_CHART_JS="https://cdn.jsdelivr.net/npm/chart.js";
-const ST_DL_JS="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0";
-const ST_PPTX_JS="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js";
-const ST_LOADS={},ST_CH={};
-let ST_HAZ=[],ST_SAP=[],ST_PICS=[],ST_REPS=[],ST_META={};
-
-function stScript(url){
- if(!ST_LOADS[url])ST_LOADS[url]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=url;s.onload=ok;s.onerror=()=>{delete ST_LOADS[url];no(new Error("Gagal memuat pustaka. Periksa koneksi."))};document.head.appendChild(s)});
- return ST_LOADS[url];
-}
-async function stEnsureCharts(){
- await stScript(ST_CHART_JS);
- await stScript(ST_DL_JS);
- if(!window.__stDlReg){Chart.register(ChartDataLabels);window.__stDlReg=true}
-}
-
+const ST_CH={};let ST_HAZ=[],ST_SAP=[],ST_PICS=[],ST_REPS=[],ST_META={};
 const stClean=v=>String(v==null?"":v).replace(/\s+/g," ").trim();
 const stIsHse=n=>{const u=stClean(n).toUpperCase();return!!u&&["HSE","HEALTH SAFETY"].some(k=>k==="HSE"?/(^|[^A-Z])HSE([^A-Z]|$)/.test(u):u.includes(k))};
 const stNormRisk=v=>{const t=stClean(v).toUpperCase();return(t&&t!=="-")?t:"BELUM DINILAI"};
@@ -1552,9 +717,9 @@ const stRiskColor=r=>r==="EXTREME"?"#7f1d1d":(r==="HIGH"||r==="TINGGI")?"#dc3545
 const stHazKind=k=>{const u=stClean(k).toUpperCase();return(u.includes("TINDAKAN")||/\bTTA\b/.test(u))?"TTA":(u.includes("KONDISI")||/\bKTA\b/.test(u))?"KTA":"LAIN"};
 const stStatusKind=s=>{const l=stClean(s).toLowerCase();return l==="open"?"Open":l==="progress"?"Progress":l.startsWith("menunggu")?"Menunggu":l==="closed"?"Closed":"Lain"};
 const stSapKind=k=>{const l=stClean(k).toLowerCase();return l.includes("hazard")?"Hazard Report":l.includes("inspeksi")?"Inspeksi":l.includes("observasi")?"Observasi":l.includes("safety")?"Safety Talk":"Lain"};
-const stValidDept=name=>{const n=stClean(name);if(!n||/^[a-z]/.test(n)||/\b(segera|perbaiki|melaporkan|laporkan|mohon|tolong|sudah|belum)\b/i.test(n)||n.length>45||/^[\d\W]+$/.test(n))return false;return true};
+const stValidDept=name=>{const n=stClean(name);return!!n&&!/^[a-z]/.test(n)&&!/\b(segera|perbaiki|melaporkan|laporkan|mohon|tolong|sudah|belum)\b/i.test(n)&&n.length<=45&&!/^[\d\W]+$/.test(n)};
 const stSplit=txt=>String(txt||"").split(/\r?\n/).map(s=>stClean(s.replace(/^\s*(?:[-•*]|\d+[.)])\s*/,""))).filter(Boolean);
-function stCounter(){const m=new Map();return{add(l){const k=String(l).toLowerCase(),e=m.get(k);if(e)e.n++;else m.set(k,{label:l,n:1})},entries(){return Array.from(m.values()).sort((a,b)=>b.n-a.n)}}}
+function stCounter(){const m=new Map();return{add(l){const k=String(l).toLowerCase(),e=m.get(k);if(e)e.n++;else m.set(k,{label:l,n:1})},entries(){return[...m.values()].sort((a,b)=>b.n-a.n)}}}
 function stWrap(txt,maxC,maxL){
  const lines=[];let cur="";
  String(txt).split(" ").forEach(w=>{
@@ -1565,97 +730,49 @@ function stWrap(txt,maxC,maxL){
  if(lines.length>maxL){const cut=lines.slice(0,maxL);cut[maxL-1]=cut[maxL-1].slice(0,Math.max(1,maxC-1))+"…";return cut}
  return lines;
 }
+function parseHazItems(arr){
+ const areaC=stCounter(),ktaC=stCounter(),ttaC=stCounter();
+ arr.forEach(d=>{
+  areaC.add(stClean(d.areaKerja).toUpperCase()||"LAIN-LAIN");
+  const j=stHazKind(d.kategori);
+  if(j==="KTA"&&d.detailKTA)stSplit(d.detailKTA).forEach(x=>ktaC.add(x));
+  if(j==="TTA"&&d.detailTTA)stSplit(d.detailTTA).forEach(x=>{if(!x.toLowerCase().includes("kondisi tidak aman"))ttaC.add(x)});
+ });
+ return{areaC,ktaC,ttaC};
+}
 
 const ST_PIE_OPT={responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}},datalabels:{color:"#fff",font:{weight:"bold",size:12},formatter:v=>v>0?v:""}}};
 const stBarOpt=full=>({indexAxis:"y",responsive:true,maintainAspectRatio:false,layout:{padding:{right:8,left:2}},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>full[it[0].dataIndex]}},datalabels:{anchor:"end",align:"end",color:"#0B2559",font:{weight:"bold",size:11},formatter:v=>v>0?v:""}},scales:{x:{display:false,beginAtZero:true,grace:"12%"},y:{grid:{display:false},ticks:{font:{size:11},autoSkip:false}}}});
 const stVBarOpt=full=>({indexAxis:"x",responsive:true,maintainAspectRatio:false,layout:{padding:{top:22}},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>full[it[0].dataIndex]}},datalabels:{anchor:"end",align:"end",color:"#0B2559",font:{weight:"bold",size:12},formatter:v=>v>0?v:""}},scales:{x:{grid:{display:false},ticks:{font:{size:11}}},y:{display:false,beginAtZero:true,grace:"10%"}}});
 
 function stBuildChart(key,id,type,labels,data,colors,vert){
- const el=document.getElementById(id);if(!el)return;
- if(ST_CH[key])ST_CH[key].destroy();
+ const el=document.getElementById(id);if(!el)return;if(ST_CH[key])ST_CH[key].destroy();
  const box=el.parentElement;let useL=labels,opt=ST_PIE_OPT;box.style.minHeight="0";
  if(type==="bar"){
   if(vert){opt=stVBarOpt(labels);box.style.height="280px"}
-  else{
-   const w=box.clientWidth||400,maxC=Math.max(14,Math.min(60,Math.floor(w*.38/5.8)));
-   useL=labels.map(l=>stWrap(l,maxC,3));opt=stBarOpt(labels);
-   box.style.height=Math.max(210,useL.reduce((a,l)=>a+Math.max(1,l.length)*14+14,0)+28)+"px";
-  }
+  else{const w=box.clientWidth||400,maxC=Math.max(14,Math.min(60,Math.floor(w*.38/5.8)));useL=labels.map(l=>stWrap(l,maxC,3));opt=stBarOpt(labels);box.style.height=Math.max(210,useL.reduce((a,l)=>a+Math.max(1,l.length)*14+14,0)+28)+"px"}
  }else box.style.height="300px";
  ST_CH[key]=new Chart(el,{type,data:{labels:useL,datasets:[{data,backgroundColor:colors,borderWidth:type==="doughnut"?2:0,borderRadius:type==="bar"?4:0,barPercentage:.8,categoryPercentage:.92,maxBarThickness:30}]},options:opt});
 }
-function stSyncH(a,b){
- const ea=document.getElementById(a),eb=document.getElementById(b);if(!ea||!eb)return;
- const pa=ea.parentElement,pb=eb.parentElement,h=Math.max(parseInt(pa.style.height)||0,parseInt(pb.style.height)||0);
- if(h>0){pa.style.height=h+"px";pb.style.height=h+"px"}
-}
-
+function stSyncH(a,b){const ea=document.getElementById(a),eb=document.getElementById(b);if(!ea||!eb)return;const pa=ea.parentElement,pb=eb.parentElement,h=Math.max(parseInt(pa.style.height)||0,parseInt(pb.style.height)||0);if(h>0){pa.style.height=h+"px";pb.style.height=h+"px"}}
 function stToggleDd(id){const el=document.getElementById(id),vis=el.style.display==="block";document.querySelectorAll(".st-dd").forEach(d=>d.style.display="none");if(el)el.style.display=vis?"none":"block"}
 document.addEventListener("click",e=>{if(!e.target.closest(".st-ms"))document.querySelectorAll(".st-dd").forEach(d=>d.style.display="none")});
 function stAllCb(dId,sId,tId){const ck=document.getElementById(sId).checked,cbs=document.querySelectorAll(`#${dId} input[type=checkbox]:not([id="${sId}"])`);cbs.forEach(c=>c.checked=ck);stCbTxt(dId,cbs.length,tId);stRenderAll()}
-function stOneCb(dId,sId,tId){const cbs=document.querySelectorAll(`#${dId} input[type=checkbox]:not([id="${sId}"])`),n=Array.from(cbs).filter(c=>c.checked).length;document.getElementById(sId).checked=(n===cbs.length);stCbTxt(dId,cbs.length,tId);stRenderAll()}
+function stOneCb(dId,sId,tId){const cbs=document.querySelectorAll(`#${dId} input[type=checkbox]:not([id="${sId}"])`),n=[...cbs].filter(c=>c.checked).length;document.getElementById(sId).checked=(n===cbs.length);stCbTxt(dId,cbs.length,tId);stRenderAll()}
 function stCbTxt(dId,tot,tId){const n=document.querySelectorAll(`#${dId} input[type=checkbox]:not([id$="-all"]):checked`).length,el=document.getElementById(tId);if(el)el.textContent=(n===tot||n===0)?el.dataset.all:`${n} ${el.dataset.unit} Dipilih`}
-function stSelVals(dId){return Array.from(document.querySelectorAll(`#${dId} input[type=checkbox]:not([id$="-all"]):checked`)).map(c=>c.value)}
+function stSelVals(dId){return[...document.querySelectorAll(`#${dId} input[type=checkbox]:not([id$="-all"]):checked`)].map(c=>c.value)}
 
 async function statistik(paksa){
- shell("Statistik",`<div id="st-root">
-  <div class="fcard">
-   <div class="st-top">
-    <div style="font-weight:700;color:var(--navy);font-size:14px">Filter Data Statistik</div>
-    <div class="st-btns">
-     <button class="st-btn ghost" onclick="statistik(1)">Segarkan</button>
-     <button class="st-btn grn" id="st-ppt-btn" onclick="stDownloadPpt()">Download PowerPoint</button>
-    </div>
-   </div>
-   <div class="st-fgrid">
-    <div class="st-ms"><div class="st-sbox" onclick="stToggleDd('st-rep-dd')"><span id="st-rep-txt" data-all="Semua Departemen Pelapor" data-unit="Departemen">Semua Departemen Pelapor</span><span>▾</span></div><div id="st-rep-dd" class="st-dd"></div></div>
-    <div class="st-ms"><div class="st-sbox" onclick="stToggleDd('st-pic-dd')"><span id="st-pic-txt" data-all="Semua PIC/Perusahaan (Hazard)" data-unit="PIC">Semua PIC/Perusahaan (Hazard)</span><span>▾</span></div><div id="st-pic-dd" class="st-dd"></div></div>
-    <select id="st-month" onchange="stRenderAll()"><option value="All">Semua Bulan</option><option value="0">Januari</option><option value="1">Februari</option><option value="2">Maret</option><option value="3">April</option><option value="4">Mei</option><option value="5">Juni</option><option value="6">Juli</option><option value="7">Agustus</option><option value="8">September</option><option value="9">Oktober</option><option value="10">November</option><option value="11">Desember</option></select>
-    <select id="st-year" onchange="stRenderAll()"><option value="All">Semua Tahun</option></select>
-   </div>
-   <div id="st-integrity" class="st-note" hidden></div>
-  </div>
-  <p class="note" id="st-load">Memuat pustaka grafik & data statistik...</p>
-  <div id="st-body" hidden>
-   <h3 class="sec">Analisis Mendalam & Rekomendasi</h3>
-   <div id="st-analysis"></div>
-   <h3 class="sec">Statistik Keseluruhan SAP</h3>
-   <div class="st-dgrid">
-    <div class="st-card st-c4"><div class="st-ctitle">Total Pelaksanaan SAP</div><div class="st-cbox"><canvas id="stSapTotal"></canvas></div></div>
-    <div class="st-card st-c8"><div class="st-ctitle">Distribusi SAP per Departemen Pelapor</div><div class="st-cbox"><canvas id="stSapDept"></canvas></div></div>
-    <div class="st-card st-c12"><div class="st-ctitle">Tren Bulanan Pelaksanaan SAP</div><div class="st-cbox" style="height:320px"><canvas id="stTrend"></canvas></div></div>
-   </div>
-   <h3 class="sec">Rincian Hazard Report</h3>
-   <div class="st-dgrid">
-    <div class="st-card st-c4"><div class="st-ctitle">Status Temuan</div><div class="st-cbox"><canvas id="stStatus"></canvas></div></div>
-    <div class="st-card st-c4"><div class="st-ctitle">Kategori Bahaya</div><div class="st-cbox"><canvas id="stKat"></canvas></div></div>
-    <div class="st-card st-c4"><div class="st-ctitle">Kriteria Risiko (Hazard Report)</div><div class="st-cbox"><canvas id="stRisiko"></canvas></div></div>
-    <div class="st-card st-c4"><div class="st-ctitle">Umur Temuan Belum Closed (Aging)</div><div class="st-cbox"><canvas id="stAging"></canvas></div></div>
-    <div class="st-card st-c8"><div class="st-ctitle">Top 10 PIC dengan Temuan Belum Closed</div><div class="st-cbox"><canvas id="stPicOpen"></canvas></div></div>
-    <div class="st-card st-c6"><div class="st-ctitle">Top 10 Area Kerja</div><div class="st-cbox"><canvas id="stArea"></canvas></div></div>
-    <div class="st-card st-c6"><div class="st-ctitle">Temuan per PIC/Dept</div><div class="st-cbox"><canvas id="stPic"></canvas></div></div>
-    <div class="st-card st-c6"><div class="st-ctitle">Top 10 Kondisi Tidak Aman (KTA)</div><div class="st-cbox"><canvas id="stKta"></canvas></div></div>
-    <div class="st-card st-c6"><div class="st-ctitle">Top 10 Tindakan Tidak Aman (TTA)</div><div class="st-cbox"><canvas id="stTta"></canvas></div></div>
-    <div class="st-card st-c12" id="st-pel-card" hidden><div class="st-ctitle">Hazard per Pengawas Pelapor (Top 15)</div><div class="st-cbox"><canvas id="stPelapor"></canvas></div></div>
-   </div>
-  </div>
- </div>`,"Statistik",1);
-
+ shell("Statistik",`<div id="st-root"><div class="fcard"><div class="st-top"><div style="font-weight:700;color:var(--navy);font-size:14px">Filter Data Statistik</div><div class="st-btns"><button class="st-btn ghost" onclick="statistik(1)">Segarkan</button><button class="st-btn grn" id="st-ppt-btn" onclick="stDownloadPpt()">Download PowerPoint</button></div></div><div class="st-fgrid"><div class="st-ms"><div class="st-sbox" onclick="stToggleDd('st-rep-dd')"><span id="st-rep-txt" data-all="Semua Departemen Pelapor" data-unit="Departemen">Semua Departemen Pelapor</span><span>▾</span></div><div id="st-rep-dd" class="st-dd"></div></div><div class="st-ms"><div class="st-sbox" onclick="stToggleDd('st-pic-dd')"><span id="st-pic-txt" data-all="Semua PIC/Perusahaan (Hazard)" data-unit="PIC">Semua PIC/Perusahaan (Hazard)</span><span>▾</span></div><div id="st-pic-dd" class="st-dd"></div></div><select id="st-month" onchange="stRenderAll()"><option value="All">Semua Bulan</option>${EV_BLN.map((b,i)=>`<option value="${i}">${b}</option>`).join("")}</select><select id="st-year" onchange="stRenderAll()"><option value="All">Semua Tahun</option></select></div><div id="st-integrity" class="st-note" hidden></div></div><p class="note" id="st-load">Memuat pustaka grafik & data statistik...</p><div id="st-body" hidden><h3 class="sec">Analisis Mendalam & Rekomendasi</h3><div id="st-analysis"></div><h3 class="sec">Statistik Keseluruhan SAP</h3><div class="st-dgrid"><div class="st-card st-c4"><div class="st-ctitle">Total Pelaksanaan SAP</div><div class="st-cbox"><canvas id="stSapTotal"></canvas></div></div><div class="st-card st-c8"><div class="st-ctitle">Distribusi SAP per Departemen Pelapor</div><div class="st-cbox"><canvas id="stSapDept"></canvas></div></div><div class="st-card st-c12"><div class="st-ctitle">Tren Bulanan Pelaksanaan SAP</div><div class="st-cbox" style="height:320px"><canvas id="stTrend"></canvas></div></div></div><h3 class="sec">Rincian Hazard Report</h3><div class="st-dgrid"><div class="st-card st-c4"><div class="st-ctitle">Status Temuan</div><div class="st-cbox"><canvas id="stStatus"></canvas></div></div><div class="st-card st-c4"><div class="st-ctitle">Kategori Bahaya</div><div class="st-cbox"><canvas id="stKat"></canvas></div></div><div class="st-card st-c4"><div class="st-ctitle">Kriteria Risiko (Hazard Report)</div><div class="st-cbox"><canvas id="stRisiko"></canvas></div></div><div class="st-card st-c4"><div class="st-ctitle">Umur Temuan Belum Closed (Aging)</div><div class="st-cbox"><canvas id="stAging"></canvas></div></div><div class="st-card st-c8"><div class="st-ctitle">Top 10 PIC dengan Temuan Belum Closed</div><div class="st-cbox"><canvas id="stPicOpen"></canvas></div></div><div class="st-card st-c6"><div class="st-ctitle">Top 10 Area Kerja</div><div class="st-cbox"><canvas id="stArea"></canvas></div></div><div class="st-card st-c6"><div class="st-ctitle">Temuan per PIC/Dept</div><div class="st-cbox"><canvas id="stPic"></canvas></div></div><div class="st-card st-c6"><div class="st-ctitle">Top 10 Kondisi Tidak Aman (KTA)</div><div class="st-cbox"><canvas id="stKta"></canvas></div></div><div class="st-card st-c6"><div class="st-ctitle">Top 10 Tindakan Tidak Aman (TTA)</div><div class="st-cbox"><canvas id="stTta"></canvas></div></div><div class="st-card st-c12" id="st-pel-card" hidden><div class="st-ctitle">Hazard per Pengawas Pelapor (Top 15)</div><div class="st-cbox"><canvas id="stPelapor"></canvas></div></div></div></div></div>`,"Statistik",1);
  try{
-  await stEnsureCharts();
+  await loadScript(CDN.chart);await loadScript(CDN.dl);
+  if(!window.__stDlReg){Chart.register(ChartDataLabels);window.__stDlReg=true}
   const cHaz=localStorage.getItem("hazardDataCache"),cSap=localStorage.getItem("sapStatCache");
-  if(!paksa&&cHaz){
-   ST_HAZ=JSON.parse(cHaz);if(cSap)ST_SAP=JSON.parse(cSap);
-   stInitFilters();$("#st-load").hidden=true;$("#st-body").hidden=false;stRenderAll();
-  }
-  const r1=await post({action:"getHazardData"});
-  if(!$("#st-root"))return;
-  if(!r1.success)throw new Error(r1.message||"Gagal memuat data Hazard");
+  if(!paksa&&cHaz){ST_HAZ=JSON.parse(cHaz);if(cSap)ST_SAP=JSON.parse(cSap);stInitFilters();$("#st-load").hidden=true;$("#st-body").hidden=false;stRenderAll()}
+  const r1=await post({action:"getHazardData"});if(!$("#st-root"))return;if(!r1.success)throw new Error(r1.message||"Gagal memuat data Hazard");
   ST_HAZ=r1.data||[];try{localStorage.setItem("hazardDataCache",JSON.stringify(ST_HAZ))}catch(e){}
   stInitFilters();$("#st-load").hidden=true;$("#st-body").hidden=false;stRenderAll();
-
-  const r2=await post({action:"getStatistikSemuaSAP"});
-  if(!$("#st-root"))return;
+  const r2=await post({action:"getStatistikSemuaSAP"});if(!$("#st-root"))return;
   if(r2.success){ST_SAP=r2.data||[];try{localStorage.setItem("sapStatCache",JSON.stringify(ST_SAP))}catch(e){}stInitFilters();stRenderAll()}
  }catch(e){if($("#st-load"))$("#st-load").textContent="Gagal memuat statistik: "+e.message}
 }
@@ -1664,30 +781,18 @@ function stInitFilters(){
  if(!$("#st-root"))return;
  const picSet=new Set(),yrSet=new Set(),repMap=new Map();
  const addRep=v=>{const n=stClean(v);if(n&&stValidDept(n)&&!stIsHse(n)&&!repMap.has(n.toLowerCase()))repMap.set(n.toLowerCase(),n)};
- ST_HAZ.forEach(d=>{
-  if(d.pic&&d.pic!=="Belum Ada PIC")picSet.add(d.pic);
-  if(d.isoDate){const y=new Date(d.isoDate).getFullYear();if(y>1900)yrSet.add(y)}
-  addRep(d.deptPelapor);
- });
- (ST_SAP||[]).forEach(d=>{
-  const t=d.tanggal||d.isoDate;if(t){const y=new Date(t).getFullYear();if(y>1900)yrSet.add(y)}
-  addRep(d.departemen);
- });
-
- ST_PICS=Array.from(picSet).sort((a,b)=>{const ap=a.toUpperCase().startsWith("PT."),bp=b.toUpperCase().startsWith("PT.");return ap&&!bp?-1:!ap&&bp?1:a.localeCompare(b)});
+ ST_HAZ.forEach(d=>{if(d.pic&&d.pic!=="Belum Ada PIC")picSet.add(d.pic);if(d.isoDate){const y=new Date(d.isoDate).getFullYear();if(y>1900)yrSet.add(y)}addRep(d.deptPelapor)});
+ (ST_SAP||[]).forEach(d=>{const t=d.tanggal||d.isoDate;if(t){const y=new Date(t).getFullYear();if(y>1900)yrSet.add(y)}addRep(d.departemen)});
+ ST_PICS=[...picSet].sort((a,b)=>{const ap=a.toUpperCase().startsWith("PT."),bp=b.toUpperCase().startsWith("PT.");return ap&&!bp?-1:!ap&&bp?1:a.localeCompare(b)});
  const prevP=stSelVals("st-pic-dd"),keepP=!prevP.length||prevP.length===ST_PICS.length;
- $("#st-pic-dd").innerHTML=`<label><input type=checkbox id="st-pic-all" onchange="stAllCb('st-pic-dd','st-pic-all','st-pic-txt')" checked> <b>Pilih Semua</b></label>`+
-  ST_PICS.map(p=>`<label><input type=checkbox value="${esc(p)}" onchange="stOneCb('st-pic-dd','st-pic-all','st-pic-txt')" ${keepP||prevP.includes(p)?"checked":""}> ${esc(p)}</label>`).join("");
+ $("#st-pic-dd").innerHTML=`<label><input type=checkbox id="st-pic-all" onchange="stAllCb('st-pic-dd','st-pic-all','st-pic-txt')" checked> <b>Pilih Semua</b></label>`+ST_PICS.map(p=>`<label><input type=checkbox value="${esc(p)}" onchange="stOneCb('st-pic-dd','st-pic-all','st-pic-txt')" ${keepP||prevP.includes(p)?"checked":""}> ${esc(p)}</label>`).join("");
  stCbTxt("st-pic-dd",ST_PICS.length,"st-pic-txt");
-
- ST_REPS=Array.from(repMap.values()).sort((a,b)=>a.localeCompare(b));
+ ST_REPS=[...repMap.values()].sort((a,b)=>a.localeCompare(b));
  const prevR=stSelVals("st-rep-dd"),keepR=!prevR.length||prevR.length===ST_REPS.length;
- $("#st-rep-dd").innerHTML=`<label><input type=checkbox id="st-rep-all" onchange="stAllCb('st-rep-dd','st-rep-all','st-rep-txt')" checked> <b>Pilih Semua</b></label>`+
-  ST_REPS.map(r=>`<label><input type=checkbox value="${esc(r)}" onchange="stOneCb('st-rep-dd','st-rep-all','st-rep-txt')" ${keepR||prevR.includes(r)?"checked":""}> ${esc(r)}</label>`).join("");
+ $("#st-rep-dd").innerHTML=`<label><input type=checkbox id="st-rep-all" onchange="stAllCb('st-rep-dd','st-rep-all','st-rep-txt')" checked> <b>Pilih Semua</b></label>`+ST_REPS.map(r=>`<label><input type=checkbox value="${esc(r)}" onchange="stOneCb('st-rep-dd','st-rep-all','st-rep-txt')" ${keepR||prevR.includes(r)?"checked":""}> ${esc(r)}</label>`).join("");
  stCbTxt("st-rep-dd",ST_REPS.length,"st-rep-txt");
-
  const ySel=$("#st-year"),curY=ySel.value;
- ySel.innerHTML='<option value="All">Semua Tahun</option>'+Array.from(yrSet).sort((a,b)=>b-a).map(y=>`<option value="${y}">${y}</option>`).join("");
+ ySel.innerHTML='<option value="All">Semua Tahun</option>'+[...yrSet].sort((a,b)=>b-a).map(y=>`<option value="${y}">${y}</option>`).join("");
  if([...ySel.options].some(o=>o.value===curY))ySel.value=curY;
 }
 
@@ -1695,62 +800,37 @@ function stRenderAll(){
  if(!$("#st-root")||!window.Chart)return;
  const selP=stSelVals("st-pic-dd"),picSet=new Set(selP),allPic=!selP.length||selP.length===ST_PICS.length;
  const selR=stSelVals("st-rep-dd"),repSet=new Set(selR.map(x=>x.toLowerCase())),allRep=!selR.length||selR.length===ST_REPS.length;
- const mVal=$("#st-month").value,yVal=$("#st-year").value;
- const pM=mVal!=="All"?parseInt(mVal):"All",pY=yVal!=="All"?parseInt(yVal):"All";
-
+ const mVal=$("#st-month").value,yVal=$("#st-year").value,pM=mVal!=="All"?parseInt(mVal):"All",pY=yVal!=="All"?parseInt(yVal):"All";
  const dtOk=t=>{if(!t)return pM==="All"&&pY==="All";const d=new Date(t);return(pM==="All"||d.getMonth()===pM)&&(pY==="All"||d.getFullYear()===pY)};
  const repOk=n=>allRep||(stValidDept(n)&&repSet.has(stClean(n).toLowerCase()));
  const noMOk=t=>{if(!t)return false;const d=new Date(t);return pY==="All"||d.getFullYear()===pY};
-
  const hazF=ST_HAZ.filter(d=>(allPic||picSet.has(d.pic))&&repOk(d.deptPelapor)&&dtOk(d.isoDate));
  const sapF=(ST_SAP||[]).filter(d=>repOk(d.departemen)&&dtOk(d.tanggal||d.isoDate));
  const hazT=ST_HAZ.filter(d=>(allPic||picSet.has(d.pic))&&repOk(d.deptPelapor)&&noMOk(d.isoDate));
  const sapT=(ST_SAP||[]).filter(d=>repOk(d.departemen)&&noMOk(d.tanggal||d.isoDate));
-
- stRenderHaz(hazF);
- stRenderSap(sapF,hazF,!allPic);
- stRenderAnalysis(sapF,hazF,sapT,hazT,allRep);
+ const parsed=parseHazItems(hazF);
+ stRenderHaz(hazF,parsed);stRenderSap(sapF,hazF,!allPic);stRenderAnalysis(sapF,hazF,sapT,hazT,allRep,parsed);
 }
 
-function stRenderHaz(arr){
- const cSt={Open:0,Progress:0,Menunggu:0,Closed:0,Lain:0},cKat={KTA:0,TTA:0,LAIN:0};
- const areaC=stCounter(),picC=stCounter(),ktaC=stCounter(),ttaC=stCounter(),risC=stCounter();
- arr.forEach(d=>{
-  cSt[stStatusKind(d.status)]++;
-  const j=stHazKind(d.kategori);cKat[j]++;
-  areaC.add(stClean(d.areaKerja).toUpperCase()||"LAIN-LAIN");
-  picC.add(stClean(d.pic)||"Belum Ada PIC");
-  risC.add(stNormRisk(d.kriteriaRisiko));
-  if(j==="KTA"&&d.detailKTA)stSplit(d.detailKTA).forEach(x=>ktaC.add(x));
-  if(j==="TTA"&&d.detailTTA)stSplit(d.detailTTA).forEach(x=>{if(!x.toLowerCase().includes("kondisi tidak aman"))ttaC.add(x)});
- });
-
+function stRenderHaz(arr,{areaC,ktaC,ttaC}){
+ const cSt={Open:0,Progress:0,Menunggu:0,Closed:0,Lain:0},cKat={KTA:0,TTA:0,LAIN:0},picC=stCounter(),risC=stCounter();
+ arr.forEach(d=>{cSt[stStatusKind(d.status)]++;cKat[stHazKind(d.kategori)]++;picC.add(stClean(d.pic)||"Belum Ada PIC");risC.add(stNormRisk(d.kriteriaRisiko))});
  const stL=["Open","Progress","Menunggu Approval","Closed"],stD=[cSt.Open,cSt.Progress,cSt.Menunggu,cSt.Closed],stC=["#dc3545","#ffc107","#ff851b","#28a745"];
  if(cSt.Lain>0){stL.push("Status Lainnya");stD.push(cSt.Lain);stC.push("#94a3b8")}
  stBuildChart("status","stStatus","doughnut",stL,stD,stC);
-
  const kL=["KTA","TTA"],kD=[cKat.KTA,cKat.TTA],kC=["#fd7e14","#6f42c1"];
  if(cKat.LAIN>0){kL.push("Kategori Lainnya");kD.push(cKat.LAIN);kC.push("#94a3b8")}
  stBuildChart("kat","stKat","doughnut",kL,kD,kC);
-
  const rS=risC.entries().sort((a,b)=>stRiskRank(a.label)-stRiskRank(b.label)||b.n-a.n);
  stBuildChart("ris","stRisiko","doughnut",rS.map(e=>e.label),rS.map(e=>e.n),rS.map(e=>stRiskColor(e.label)));
-
  const aS=areaC.entries().slice(0,10),pS=picC.entries().slice(0,15),ktS=ktaC.entries().slice(0,10),ttS=ttaC.entries().slice(0,10);
  stBuildChart("area","stArea","bar",aS.map(e=>e.label),aS.map(e=>e.n),"#20c997");
  stBuildChart("pic","stPic","bar",pS.map(e=>e.label),pS.map(e=>e.n),"#00a8cc");
  stBuildChart("kta","stKta","bar",ktS.map(e=>e.label),ktS.map(e=>e.n),"#e83e8c");
  stBuildChart("tta","stTta","bar",ttS.map(e=>e.label),ttS.map(e=>e.n),"#ff851b");
  stSyncH("stArea","stPic");stSyncH("stKta","stTta");
-
- const adaPel=arr.some(d=>stClean(d.namaPelapor));
- $("#st-pel-card").hidden=!adaPel;
- if(adaPel){
-  const pelC=stCounter();
-  arr.forEach(d=>{const n=stClean(d.namaPelapor);if(!n||stIsHse(d.deptPelapor))return;const dp=stClean(d.deptPelapor);pelC.add(dp?`${n} (${dp})`:n)});
-  const pl=pelC.entries().slice(0,15);
-  stBuildChart("pel","stPelapor","bar",pl.map(e=>e.label),pl.map(e=>e.n),"#6f42c1");
- }
+ const adaPel=arr.some(d=>stClean(d.namaPelapor));$("#st-pel-card").hidden=!adaPel;
+ if(adaPel){const pelC=stCounter();arr.forEach(d=>{const n=stClean(d.namaPelapor);if(!n||stIsHse(d.deptPelapor))return;const dp=stClean(d.deptPelapor);pelC.add(dp?`${n} (${dp})`:n)});const pl=pelC.entries().slice(0,15);stBuildChart("pel","stPelapor","bar",pl.map(e=>e.label),pl.map(e=>e.n),"#6f42c1")}
  ST_META={total:arr.length,katLain:cKat.LAIN,stLain:cSt.Lain,belum:(risC.entries().find(e=>e.label==="BELUM DINILAI")||{n:0}).n};
 }
 
@@ -1758,22 +838,19 @@ function stRenderSap(sapArr,hazArr,picActive){
  const cnt={"Hazard Report":hazArr.length,Inspeksi:0,Observasi:0,"Safety Talk":0},deptC=stCounter();
  let hazIgn=0,katLain=0,invD=0,empD=0;const samp=new Set();
  const addD=raw=>{const r=stClean(raw);if(stIsHse(r))return;if(!r){empD++;deptC.add("Belum Ada Departemen")}else if(!stValidDept(r)){invD++;if(samp.size<5)samp.add(r);deptC.add("Data Departemen Tidak Valid")}else deptC.add(r)};
-
  (sapArr||[]).forEach(d=>{const k=stSapKind(d.kategori);if(k==="Hazard Report"){hazIgn++;return}if(k==="Lain"){katLain++;return}cnt[k]++;addD(d.departemen)});
  hazArr.forEach(h=>addD(h.deptPelapor));
-
  stBuildChart("sapTot","stSapTotal","doughnut",["Hazard","Inspeksi","Observasi","Safety Talk"],[cnt["Hazard Report"],cnt.Inspeksi,cnt.Observasi,cnt["Safety Talk"]],["#dc3545","#00a8cc","#6f42c1","#28a745"]);
  const dS=deptC.entries().slice(0,10);
  stBuildChart("sapDept","stSapDept","bar",dS.map(e=>e.label),dS.map(e=>e.n),dS.map(e=>e.label==="Data Departemen Tidak Valid"?"#dc3545":e.label==="Belum Ada Departemen"?"#94a3b8":"#0B2559"));
  stSyncH("stSapTotal","stSapDept");
-
  const tot=cnt["Hazard Report"]+cnt.Inspeksi+cnt.Observasi+cnt["Safety Talk"];
  let h=`<b>Validasi data:</b> Total SAP <b>${tot}</b> = Hazard <b>${cnt["Hazard Report"]}</b> + Inspeksi <b>${cnt.Inspeksi}</b> + Observasi <b>${cnt.Observasi}</b> + Safety Talk <b>${cnt["Safety Talk"]}</b>.`,w=false;
  if(picActive)h+=`<br>• Filter PIC/Perusahaan hanya berlaku untuk data Hazard; program lain tidak ikut tersaring.`;
  if(empD>0){w=true;h+=`<br>• ${empD} data tidak memiliki departemen pelapor.`}
  if(!(ST_SAP&&ST_SAP.length))h+=`<br>• Data Inspeksi/Observasi/Safety Talk sedang dimuat...`;
  if(hazIgn>0)h+=`<br>• ${hazIgn} baris Hazard di data SAP diabaikan agar tidak terhitung ganda.`;
- if(invD>0){w=true;h+=`<br>• <b>${invD}</b> data memiliki nama departemen tidak valid${samp.size?" ("+Array.from(samp).map(s=>'"'+esc(s)+'"').join(", ")+")":""}.`}
+ if(invD>0){w=true;h+=`<br>• <b>${invD}</b> data memiliki nama departemen tidak valid${samp.size?" ("+[...samp].map(s=>'"'+esc(s)+'"').join(", ")+")":""}.`}
  if(katLain>0){w=true;h+=`<br>• ${katLain} data SAP berkategori tidak dikenali.`}
  if(ST_META.katLain>0){w=true;h+=`<br>• ${ST_META.katLain} hazard berkategori selain KTA/TTA.`}
  if(ST_META.stLain>0){w=true;h+=`<br>• ${ST_META.stLain} hazard berstatus tidak dikenali.`}
@@ -1781,53 +858,33 @@ function stRenderSap(sapArr,hazArr,picActive){
  const el=$("#st-integrity");el.className="st-note"+(w?" warn":"");el.innerHTML=h;el.hidden=false;
 }
 
-function stRenderAnalysis(sapArr,hazArr,sapTrend,hazTrend,isAllRep){
+function stRenderAnalysis(sapArr,hazArr,sapTrend,hazTrend,isAllRep,{areaC,ktaC,ttaC}){
  const el=$("#st-analysis");if(!el)return;
- const T={close:80,age:30,crit:90,dur:14,tta:10,dom:50,area:25,drop:20};
- const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
- const mk=d=>d.getFullYear()+"-"+p2(d.getMonth()+1),pct=(a,b)=>b>0?Math.round(a/b*1000)/10:0;
- const now=new Date(),ySel=$("#st-year").value,sapOk=!!(ST_SAP&&ST_SAP.length);
-
- const keys=[];
- if(ySel!=="All")for(let m=0;m<12;m++)keys.push(ySel+"-"+p2(m+1));
- else for(let k=11;k>=0;k--)keys.push(mk(new Date(now.getFullYear(),now.getMonth()-k,1)));
+ const T={close:80,age:30,crit:90,dur:14,tta:10,dom:50,area:25,drop:20},BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+ const mk=d=>d.getFullYear()+"-"+p2(d.getMonth()+1),pct=(a,b)=>b>0?Math.round(a/b*1000)/10:0,now=new Date(),ySel=$("#st-year").value,sapOk=!!(ST_SAP&&ST_SAP.length);
+ const keys=[];if(ySel!=="All")for(let m=0;m<12;m++)keys.push(ySel+"-"+p2(m+1));else for(let k=11;k>=0;k--)keys.push(mk(new Date(now.getFullYear(),now.getMonth()-k,1)));
  const lblB=keys.map(k=>{const p=k.split("-");return BLN[parseInt(p[1])-1]+" "+p[0].slice(2)});
- const PROGS=["Hazard Report","Inspeksi","Observasi","Safety Talk"],PC={};
- PC["Hazard Report"]="#dc3545";PC["Inspeksi"]="#00a8cc";PC["Observasi"]="#6f42c1";PC["Safety Talk"]="#28a745";
+ const PROGS=["Hazard Report","Inspeksi","Observasi","Safety Talk"],PC={"Hazard Report":"#dc3545",Inspeksi:"#00a8cc",Observasi:"#6f42c1","Safety Talk":"#28a745"};
  const ser={},idx={};PROGS.forEach(p=>ser[p]=Array(keys.length).fill(0));keys.forEach((k,i)=>idx[k]=i);
  const bump=(p,t)=>{if(!t)return;const d=new Date(t);if(!isNaN(d)&&idx[mk(d)]!==undefined)ser[p][idx[mk(d)]]++};
- hazTrend.forEach(d=>bump("Hazard Report",d.isoDate));
- sapTrend.forEach(d=>{const k=stSapKind(d.kategori);if(k!=="Lain"&&k!=="Hazard Report")bump(k,d.tanggal||d.isoDate)});
-
+ hazTrend.forEach(d=>bump("Hazard Report",d.isoDate));sapTrend.forEach(d=>{const k=stSapKind(d.kategori);if(k!=="Lain"&&k!=="Hazard Report")bump(k,d.tanggal||d.isoDate)});
  if(ST_CH.trend)ST_CH.trend.destroy();
- const tCan=$("#stTrend");
- if(tCan)ST_CH.trend=new Chart(tCan,{type:"line",data:{labels:lblB,datasets:PROGS.map(p=>({label:p,data:ser[p],borderColor:PC[p],backgroundColor:PC[p],tension:.3,pointRadius:3,borderWidth:2}))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}},datalabels:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+ const tCan=$("#stTrend");if(tCan)ST_CH.trend=new Chart(tCan,{type:"line",data:{labels:lblB,datasets:PROGS.map(p=>({label:p,data:ser[p],borderColor:PC[p],backgroundColor:PC[p],tension:.3,pointRadius:3,borderWidth:2}))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}},datalabels:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
 
  const valid=keys.map((_,i)=>i).filter(i=>keys[i]<mk(now));
  const trOf=p=>{if(valid.length<2)return null;const l=valid[valid.length-1],pv=valid[valid.length-2],last=ser[p][l],prev=ser[p][pv];return{last,prev,ll:lblB[l],pl:lblB[pv],ch:prev>0?Math.round((last-prev)/prev*100):null}};
-
- const tot=hazArr.length,clArr=hazArr.filter(d=>stStatusKind(d.status)==="Closed"),opArr=hazArr.filter(d=>stStatusKind(d.status)!=="Closed");
- const clRate=pct(clArr.length,tot);
- const ages=opArr.filter(d=>d.isoDate).map(d=>Math.floor((now-new Date(d.isoDate))/864e5));
- const bkt=[0,0,0,0];ages.forEach(x=>{if(x<=7)bkt[0]++;else if(x<=30)bkt[1]++;else if(x<=90)bkt[2]++;else bkt[3]++});
+ const tot=hazArr.length,clArr=hazArr.filter(d=>stStatusKind(d.status)==="Closed"),opArr=hazArr.filter(d=>stStatusKind(d.status)!=="Closed"),clRate=pct(clArr.length,tot);
+ const ages=opArr.filter(d=>d.isoDate).map(d=>Math.floor((now-new Date(d.isoDate))/864e5)),bkt=[0,0,0,0];
+ ages.forEach(x=>{if(x<=7)bkt[0]++;else if(x<=30)bkt[1]++;else if(x<=90)bkt[2]++;else bkt[3]++});
  stBuildChart("aging","stAging","bar",["0–7 hari","8–30 hari","31–90 hari","> 90 hari"],bkt,["#28a745","#ffc107","#ff851b","#dc3545"],true);
+ const poC=stCounter();opArr.forEach(d=>poC.add(stClean(d.pic)||"Belum Ada PIC"));const po=poC.entries().slice(0,10);
+ stBuildChart("picOp","stPicOpen","bar",po.map(e=>e.label),po.map(e=>e.n),"#ff851b");stSyncH("stAging","stPicOpen");
 
- const poC=stCounter();opArr.forEach(d=>poC.add(stClean(d.pic)||"Belum Ada PIC"));
- const po=poC.entries().slice(0,10);
- stBuildChart("picOp","stPicOpen","bar",po.map(e=>e.label),po.map(e=>e.n),"#ff851b");
- stSyncH("stAging","stPicOpen");
-
- const lama=ages.filter(x=>x>T.age),kritis=ages.filter(x=>x>T.crit);
- const dur=clArr.filter(d=>d.isoDate&&d.isoClosingDate).map(d=>(new Date(d.isoClosingDate)-new Date(d.isoDate))/864e5).filter(x=>x>=0);
- const avgCl=dur.length?Math.round(dur.reduce((a,b)=>a+b,0)/dur.length*10)/10:null;
- const hiOp=opArr.filter(d=>["HIGH","EXTREME","TINGGI"].includes(stNormRisk(d.kriteriaRisiko)));
- const blm=hazArr.filter(d=>stNormRisk(d.kriteriaRisiko)==="BELUM DINILAI").length;
- const rej=hazArr.filter(d=>(d.jumlahReject||0)>0).length,bnd=hazArr.filter(d=>d.bandingStatus==="Pending").length;
+ const lama=ages.filter(x=>x>T.age),kritis=ages.filter(x=>x>T.crit),dur=clArr.filter(d=>d.isoDate&&d.isoClosingDate).map(d=>(new Date(d.isoClosingDate)-new Date(d.isoDate))/864e5).filter(x=>x>=0);
+ const avgCl=dur.length?Math.round(dur.reduce((a,b)=>a+b,0)/dur.length*10)/10:null,hiOp=opArr.filter(d=>["HIGH","EXTREME","TINGGI"].includes(stNormRisk(d.kriteriaRisiko)));
+ const blm=hazArr.filter(d=>stNormRisk(d.kriteriaRisiko)==="BELUM DINILAI").length,rej=hazArr.filter(d=>(d.jumlahReject||0)>0).length,bnd=hazArr.filter(d=>d.bandingStatus==="Pending").length;
  const ktaN=hazArr.filter(d=>stHazKind(d.kategori)==="KTA").length,ttaN=hazArr.filter(d=>stHazKind(d.kategori)==="TTA").length,ttaSh=pct(ttaN,tot);
- const arC=stCounter(),ktC=stCounter(),ttC=stCounter();
- hazArr.forEach(d=>{arC.add(stClean(d.areaKerja).toUpperCase()||"LAIN-LAIN");const j=stHazKind(d.kategori);if(j==="KTA")stSplit(d.detailKTA).forEach(x=>ktC.add(x));if(j==="TTA")stSplit(d.detailTTA).forEach(x=>{if(!x.toLowerCase().includes("kondisi tidak aman"))ttC.add(x)})});
- const topAr=arC.entries().slice(0,3).filter(a=>a.label!=="LAIN-LAIN"&&a.label!=="LAINNYA"),topKt=ktC.entries().slice(0,3),topTt=ttC.entries().slice(0,3);
- const jTop=a=>a.map(e=>`${e.label} (${e.n})`).join(", ");
+ const topAr=areaC.entries().slice(0,3).filter(a=>a.label!=="LAIN-LAIN"&&a.label!=="LAINNYA"),topKt=ktaC.entries().slice(0,3),topTt=ttaC.entries().slice(0,3),jTop=a=>a.map(e=>`${e.label} (${e.n})`).join(", ");
 
  const hz=[];
  if(!tot)hz.push({lv:"info",t:"Tidak ada data hazard pada filter ini.",s:""});
@@ -1849,8 +906,7 @@ function stRenderAnalysis(sapArr,hazArr,sapTrend,hazTrend,isAllRep){
  const pAna=(prog,foc)=>{
   if(!sapOk)return{tiles:[["Total","…"]],items:[{lv:"info",t:"Data SAP masih dimuat...",s:""}]};
   const arr=sapArr.filter(d=>stSapKind(d.kategori)===prog),tr=trOf(prog);
-  const tiles=[["Total",arr.length],["Bulan terakhir"+(tr?` (${tr.ll})`:""),tr?tr.last:"-"],["Vs bulan lalu",tr&&tr.ch!==null?(tr.ch>0?"+":"")+tr.ch+"%":"-"]];
-  const items=[];
+  const tiles=[["Total",arr.length],["Bulan terakhir"+(tr?` (${tr.ll})`:""),tr?tr.last:"-"],["Vs bulan lalu",tr&&tr.ch!==null?(tr.ch>0?"+":"")+tr.ch+"%":"-"]],items=[];
   if(!arr.length)return{tiles,items:[{lv:"high",t:`Belum ada kegiatan ${prog} pada periode/filter ini.`,s:"Pastikan data sudah terinput atau jadwalkan pelaksanaan segera."}]};
   if(tr&&tr.prev>0){
    if(tr.ch<=-T.drop)items.push({lv:"med",t:`${prog} bulan ${tr.ll} turun ${Math.abs(tr.ch)}% dibanding ${tr.pl} (${tr.last} vs ${tr.prev}).`,s:"Telusuri penyebabnya dan jadwalkan ulang kegiatan."});
@@ -1867,8 +923,7 @@ function stRenderAnalysis(sapArr,hazArr,sapTrend,hazTrend,isAllRep){
    else items.push({lv:"ok",t:`Seluruh departemen (${ST_REPS.length}) tercatat melaksanakan ${prog}.`,s:""});
   }
   if(prog!=="Safety Talk"&&topAr.length&&arr.some(d=>stClean(d.area)!=="")){
-   const rows=topAr.map(a=>({a:a.label,haz:a.n,p:arr.filter(d=>stClean(d.area).toUpperCase().includes(a.label)).length}));
-   const kur=rows.filter(r=>r.p<r.haz);
+   const rows=topAr.map(a=>({a:a.label,haz:a.n,p:arr.filter(d=>stClean(d.area).toUpperCase().includes(a.label)).length})),kur=rows.filter(r=>r.p<r.haz);
    items.push({lv:kur.length?"med":"ok",t:`Area hazard terbanyak vs ${prog}: ${rows.map(r=>`${r.a}: ${r.haz} hazard / ${r.p} ${prog.toLowerCase()}`).join("; ")}.`,s:kur.length?`Tambah frekuensi ${prog.toLowerCase()} di ${kur.map(r=>r.a).join(", ")}.`:""});
   }
   if(foc)items.push({lv:"info",t:foc.t,s:foc.s});
@@ -1879,47 +934,37 @@ function stRenderAnalysis(sapArr,hazArr,sapTrend,hazTrend,isAllRep){
  const obs=pAna("Observasi",topTt.length?{t:`TTA berulang: ${jTop(topTt)}.`,s:"Arahkan fokus pengamatan perilaku pada tindakan ini."}:null);
  const mix=topTt.slice(0,2).concat(topKt.slice(0,2));
  const st=pAna("Safety Talk",mix.length?{t:`Usulan tema Safety Talk: ${jTop(mix)}.`,s:"Pilih tema yang relevan dengan pekerjaan minggu ini."}:null);
-
- const prio=[];
- [["Hazard",hz],["Inspeksi",insp.items],["Observasi",obs.items],["Safety Talk",st.items]].forEach(g=>g[1].filter(x=>x.lv==="high").forEach(x=>prio.push(`<li><b>${esc(g[0])}:</b> ${esc(x.t)}</li>`)));
+ const prio=[];[["Hazard",hz],["Inspeksi",insp.items],["Observasi",obs.items],["Safety Talk",st.items]].forEach(g=>g[1].filter(x=>x.lv==="high").forEach(x=>prio.push(`<li><b>${esc(g[0])}:</b> ${esc(x.t)}</li>`)));
  const card=(title,col,tiles,items)=>`<div class="st-acard" style="border-top:5px solid ${col}"><b style="color:${col};font-size:15px">${esc(title)}</b><div class="st-tiles">${tiles.map(t=>`<div class="st-tile"><b>${esc(t[1])}</b><span>${esc(t[0])}</span></div>`).join("")}</div>${items.map(it=>`<div class="st-aitem lv-${it.lv}"><b>${esc(it.t)}</b>${it.s?`<span class="st-saran">Saran: ${esc(it.s)}</span>`:""}</div>`).join("")}</div>`;
-
- el.innerHTML=(prio.length?`<div class="st-prio"><b>Prioritas Tindakan</b><ul>${prio.slice(0,6).join("")}</ul></div>`:`<div class="st-prio ok"><b>Tidak ada temuan prioritas tinggi pada filter ini.</b></div>`)+
-  `<div class="st-agrid">${card("Hazard Report","#dc3545",[["Total",tot],["Closing Rate",clRate+"%"],["Terbuka",opArr.length],["Rata² Closing",avgCl===null?"-":avgCl+" hr"],["High Terbuka",hiOp.length]],hz)}${card("Inspeksi","#00a8cc",insp.tiles,insp.items)}${card("Observasi","#6f42c1",obs.tiles,obs.items)}${card("Safety Talk","#28a745",st.tiles,st.items)}</div>`;
+ el.innerHTML=(prio.length?`<div class="st-prio"><b>Prioritas Tindakan</b><ul>${prio.slice(0,6).join("")}</ul></div>`:`<div class="st-prio ok"><b>Tidak ada temuan prioritas tinggi pada filter ini.</b></div>`)+`<div class="st-agrid">${card("Hazard Report","#dc3545",[["Total",tot],["Closing Rate",clRate+"%"],["Terbuka",opArr.length],["Rata² Closing",avgCl===null?"-":avgCl+" hr"],["High Terbuka",hiOp.length]],hz)}${card("Inspeksi","#00a8cc",insp.tiles,insp.items)}${card("Observasi","#6f42c1",obs.tiles,obs.items)}${card("Safety Talk","#28a745",st.tiles,st.items)}</div>`;
 }
 
 async function stDownloadPpt(){
  const btn=$("#st-ppt-btn");if(btn){btn.disabled=true;btn.textContent="Menyiapkan PPT..."}
  try{
-  await stScript(ST_PPTX_JS);
-  const cards=Array.from(document.querySelectorAll("#st-body .st-card")).filter(c=>!c.hidden);
-  if(!cards.length)throw new Error("Grafik belum siap.");
+  await loadScript(CDN.pptx);
+  const cards=[...document.querySelectorAll("#st-body .st-card")].filter(c=>!c.hidden);if(!cards.length)throw new Error("Grafik belum siap.");
   const pptx=new PptxGenJS();pptx.defineLayout({name:"W169",width:13.33,height:7.5});pptx.layout="W169";
   const cv=pptx.addSlide();cv.background={color:"0B2559"};
   cv.addText("RESUME STATISTIK LAPORAN & KINERJA HSE",{x:1,y:2.3,w:"80%",h:1.4,align:"center",fontSize:30,bold:true,color:"FFFFFF"});
   cv.addText("Dicetak pada: "+new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}),{x:1,y:3.8,w:"80%",h:.5,align:"center",fontSize:15,color:"B9C9EA"});
-
   cards.forEach(card=>{
-   const title=(card.querySelector(".st-ctitle")?.innerText||"Grafik Statistik").trim();
-   const can=card.querySelector("canvas");if(!can)return;
+   const title=(card.querySelector(".st-ctitle")?.innerText||"Grafik Statistik").trim(),can=card.querySelector("canvas");if(!can)return;
    const isBar=["stArea","stPic","stKta","stTta","stSapDept","stPicOpen","stTrend","stPelapor"].includes(can.id);
    const cw=2400,ch=isBar?1600:1300,scv=document.createElement("canvas");scv.width=cw;scv.height=ch;
    const ctx=scv.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cw,ch);
-   const bx=isBar?120:350,by=isBar?60:100,bw=isBar?2160:1700,bh=isBar?1480:1100;
-   const sc=Math.min(bw/can.width,bh/can.height),dw=can.width*sc,dh=can.height*sc;
+   const bx=isBar?120:350,by=isBar?60:100,bw=isBar?2160:1700,bh=isBar?1480:1100,sc=Math.min(bw/can.width,bh/can.height),dw=can.width*sc,dh=can.height*sc;
    ctx.drawImage(can,bx+(bw-dw)/2,by+(bh-dh)/2,dw,dh);
-   const sl=pptx.addSlide();sl.background={color:"F2F5FA"};
-   sl.addText(title,{x:.8,y:.4,w:"85%",h:.5,fontSize:20,bold:true,color:"0B2559"});
-   const cfg=isBar?{x:.8,y:1.1,w:11.7,h:6}:{x:2.66,y:1.2,w:8,h:5.6};
-   sl.addImage({data:scv.toDataURL("image/png",1),...cfg,sizing:{type:"contain",...cfg}});
+   const sl=pptx.addSlide();sl.background={color:"F2F5FA"};sl.addText(title,{x:.8,y:.4,w:"85%",h:.5,fontSize:20,bold:true,color:"0B2559"});
+   const cfg=isBar?{x:.8,y:1.1,w:11.7,h:6}:{x:2.66,y:1.2,w:8,h:5.6};sl.addImage({data:scv.toDataURL("image/png",1),...cfg,sizing:{type:"contain",...cfg}});
   });
-  await pptx.writeFile({fileName:`Resume_Statistik_HSE_${new Date().toISOString().slice(0,10).replace(/-/g,"")}.pptx`});
+  await pptx.writeFile({fileName:`Resume_Statistik_HSE_${ymd(new Date()).replace(/-/g,"")}.pptx`});
  }catch(e){alert("Gagal membuat PowerPoint: "+e.message)}
  finally{if(btn){btn.disabled=false;btn.textContent="Download PowerPoint"}}
 }
 let stRzT;addEventListener("resize",()=>{clearTimeout(stRzT);stRzT=setTimeout(()=>{if($("#st-root")&&!$("#st-body").hidden)stRenderAll()},350)});
-// ==================== AKHIR DASHBOARD STATISTIK ====================
 
+// ==================== ANTRIAN OFFLINE & INISIALISASI ====================
 let galat="";
 async function kirimAntrian(){galat="";for(const j of Q()){try{const r=await post({action:"sahabatHazard",token:S.token,...j});
  if(r.auth===false){login();return false}
