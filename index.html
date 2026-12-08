@@ -155,7 +155,7 @@ function shell(judul,isi,aktif,balik){
   ["Tautan",[["link","Follow up","",f]]]
  ];
  const it=n=>`<a class="${n[1]==aktif?"on":""}" ${n[3]?`href="${esc(n[3])}" target=_blank rel=noopener`:`onclick="${n[2]}"`}>${ic(n[0])}${n[1]}${n[0]=="inbox"?"<i class=tb></i>":""}</a>`;
- const tabItems=[["home","Beranda","Beranda","menu()"],["qr","Kegiatan QR","Kegiatan","kegiatan()"],["inbox","Temuan departemen","Temuan","temuan()"],["phone","Emergency call","Darurat","kontak()","st"]];
+ const tabItems=[["home","Beranda","Beranda","menu()"],["scan","Scan QR","Scan QR","bukaScan()"],["inbox","Temuan departemen","Temuan","temuan()"],["phone","Emergency call","Darurat","kontak()","st"]];
  $("#app").innerHTML=`<div class=app><aside class=side><div class=brand><span class=logo>S</span><div><b>SAHABAT</b><small>Priamanaya Group</small></div></div><nav>${G.map(x=>`<small class=gh>${x[0]}</small>`+x[1].map(it).join("")).join("")}</nav><a class="sosl${aktif=="Emergency call"?" on":""}" onclick=kontak()>${ic("phone")}Emergency call</a><a class=out onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}Keluar</a></aside>
 <div class=main><header class=top>${balik?`<a class=bk onclick="${balik===1?'menu()':balik}">${ic("back")}</a>`:`<span class=logo>S</span>`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span><a class=outm title="Keluar" onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}</a></header><main class=page>${isi}</main></div>
 <nav class=tabs>${tabItems.map(n=>`<a class="${n[4]||""} ${n[1]==aktif?"on":""}" onclick="${n[3]}">${ic(n[0])}<span>${n[2]}</span>${n[0]=="inbox"?"<i class=tb></i>":""}</a>`).join("")}</nav></div>`;scrollTo(0,0)}
@@ -229,7 +229,7 @@ function menu(){const c=S.masters.cfg||{},f=/^https:/.test(c.FOLLOWUP_URL||"")?c
  const T=(k,i,t,s,v)=>`<a class="tile ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`,
  R=(i,t,s,x)=>`<a class=row ${x}><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${s}</small></div></a>`;
  shell("Beranda",`<section class=hero><small>${sapa}</small><h2>${esc(P.nama)}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
-<div style="margin-top:12px">${R("scan","Scan QR Kehadiran","Pindai QR Inspeksi Gabungan atau Safety Talk langsung dari aplikasi",'onclick="bukaScan()"')}</div>
+<div class=mo style="margin-top:12px">${R("qr","Kegiatan QR","Jadwal inspeksi gabungan & safety talk QR",'onclick="kegiatan()"')}</div>
 ${HSE()?"":`<h3 class=sec>Capaian SAP bulan ini</h3><div class=fcard id=cap-home><small>Memuat capaian bulan berjalan...</small></div>`}
 <h3 class=sec>Buat laporan</h3><div class=tiles>${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Observasi pekerjaan","a3")}${T("safetytalk","users","Safety talk/P5M","Kehadiran dan materi","a4")}</div>
 <div class=mo><h3 class=sec>Pantau & Tautan</h3><div class=list>${HSE()?"":R("chart","Capaian SAP saya","Cek capaian berdasarkan tanggal yang ditentukan",'onclick="capaian()"')}${R("bar","Statistik","Dashboard statistik SAP & Hazard Report",'onclick="statistik()"')}${R("link","Follow up Hazard Tracker","Buka portal seluruh temuan",`href="${esc(f)}" target=_blank rel=noopener`)}</div></div>
