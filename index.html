@@ -11,12 +11,14 @@ a{color:inherit;text-decoration:none;cursor:pointer}p{margin:0}h1,h2,h3{margin:0
 .ic{width:20px;height:20px;flex:none}
 .logo{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;font-weight:800}
 .app{min-height:100vh;display:flex}.side{display:none}.main{flex:1;min-width:0;display:flex;flex-direction:column}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top h1{font-size:17px;flex:1}.who{font-size:12px;color:var(--mut);max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.who{font-size:12px;color:var(--mut);max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bk{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--bg)}
+.outm{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#FEECEA;color:var(--red)}
 .page{width:100%;max-width:900px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:4px;position:relative}
+.tabs a.on{color:var(--blue);font-weight:700}
 .tb{font-style:normal;background:var(--red);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:0 7px;line-height:18px;margin-left:auto}.tb:empty{display:none}.tabs .tb{position:absolute;top:0;left:56%;margin:0}
 .hero{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:20px;background:linear-gradient(135deg,var(--navy),var(--blue) 70%,#0E8A95)}
 .hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
@@ -63,7 +65,7 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 10px;color:#fff}.brand small{display:block;color:#8FA6D6}
 .side nav{display:grid;gap:4px}.side nav a,.side .out{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;font-weight:600;font-size:14px}.side nav a:hover,.side .out:hover{background:rgba(255,255,255,.08)}
 .side nav a.on{background:rgba(18,181,166,.2);color:#7EE8D6}.side .out{color:#F0A8A2}.side .sosl{margin-top:auto;display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;font-weight:700;font-size:14px;background:rgba(229,72,77,.2);color:#FFB4AE}.side .sosl.on{background:rgba(229,72,77,.35)}.gh{display:block;padding:10px 12px 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7F95C2}.mo{display:none}.do{display:block}
-.tabs{display:none}.page{padding:28px 32px 40px}.bar{bottom:0}.top{padding-left:32px;padding-right:32px}.top .logo{display:none}.top h1{font-size:20px}.who{max-width:none}
+.tabs,.outm{display:none}.page{padding:28px 32px 40px}.bar{bottom:0}.top{padding-left:32px;padding-right:32px}.top .logo{display:none}.top h1{font-size:20px}.who{max-width:none}
 .lg{grid-template-rows:none;grid-template-columns:1.1fr 1fr}.lh{display:flex;flex-direction:column;justify-content:center;padding:60px}.lh h1{font-size:46px}.lf{place-items:center;margin:0;padding:32px}}
 </style></head><body><div id="app"></div><script>
 const API="https://script.google.com/macros/s/AKfycbyiUoZpxq5Z6b8ZAjxcywsMG8hcI40y60AjK2Qar-PsIJqKjcMQ16eUaPF7b1bDvYxW7w/exec";
@@ -77,13 +79,21 @@ const save=()=>localStorage.sahabat=JSON.stringify(S);
 const p2=n=>String(n).padStart(2,"0");
 const IC={home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6"};
 const ic=n=>`<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="${IC[n]}"/></svg>`;
-const NAV=[["home","Beranda","menu()"],["alert","Hazard report","bukaForm('hazard')"],["clip","Inspeksi","bukaForm('inspeksi')"],["eye","Observasi","bukaForm('observasi')"],["users","Safety talk/P5M","bukaForm('safetytalk')"],["qr","Inspeksi gabungan","gabungan()"],["qr","Safety talk QR","stQr()"],["chart","Capaian SAP","capaian()"],["inbox","Temuan departemen","temuan()"],["phone","Emergency call","kontak()"]];
-function shell(judul,isi,aktif,balik){const P=S.profil||{},c=(S.masters||{}).cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;
- const G=[["",[["home","Beranda","menu()"]]],["Laporan",[["alert","Hazard report","bukaForm('hazard')"],["clip","Inspeksi","bukaForm('inspeksi')"],["eye","Observasi","bukaForm('observasi')"],["users","Safety talk/P5M","bukaForm('safetytalk')"]]],["Kegiatan",[["qr","Kegiatan QR","kegiatan()"]]],["Pantau",[["inbox","Temuan departemen","temuan()"],...(HSE()?[]:[["chart","Capaian SAP","capaian()"]])]],["Tautan",[...(g?[["bar","Graphic","",g]]:[]),["link","Follow up","",f]]]];
+
+function shell(judul,isi,aktif,balik){
+ const P=S.profil||{},c=(S.masters||{}).cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;
+ const G=[
+  ["",[["home","Beranda","menu()"]]],
+  ["Laporan",[["alert","Hazard report","bukaForm('hazard')"],["clip","Inspeksi","bukaForm('inspeksi')"],["eye","Observasi","bukaForm('observasi')"],["users","Safety talk/P5M","bukaForm('safetytalk')"]]],
+  ["Kegiatan",[["qr","Kegiatan QR","kegiatan()"]]],
+  ["Pantau",[["inbox","Temuan departemen","temuan()"],...(HSE()?[]:[["chart","Capaian SAP","capaian()"]])]],
+  ["Tautan",[...(g?[["bar","Graphic","",g]]:[]),["link","Follow up","",f]]]
+ ];
  const it=n=>`<a class="${n[1]==aktif?"on":""}" ${n[3]?`href="${esc(n[3])}" target=_blank rel=noopener`:`onclick="${n[2]}"`}>${ic(n[0])}${n[1]}${n[0]=="inbox"?"<i class=tb></i>":""}</a>`;
- $("#app").innerHTML=`<div class=app><aside class=side><div class=brand><span class=logo>S</span><div><b>SAHABAT</b><small>Priamanaya Group</small></div></div><nav>${G.map(x=>(x[0]?`<small class=gh>${x[0]}</small>`:"")+x[1].map(it).join("")).join("")}</nav><a class="sosl${aktif=="Emergency call"?" on":""}" onclick=kontak()>${ic("phone")}Emergency call</a><a class=out onclick=keluar()>${ic("out")}Keluar</a></aside>
-<div class=main><header class=top>${balik?`<a class=bk onclick="${balik===1?'menu()':balik}">${ic("back")}</a>`:`<span class=logo>S</span>`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span></header><main class=page>${isi}</main></div>
-<nav class=tabs>${[["home","Beranda","menu()"],["qr","Kegiatan","kegiatan()"],["inbox","Temuan","temuan()"],["phone","Darurat","kontak()","st"],["out","Keluar","keluar()"]].map(n=>`<a class="${n[3]||""}" onclick="${n[2]}">${ic(n[0])}<span>${n[1]}</span>${n[0]=="inbox"?"<i class=tb></i>":""}</a>`).join("")}</nav></div>`;scrollTo(0,0)}
+ const tabItems=[["home","Beranda","Beranda","menu()"],["qr","Kegiatan QR","Kegiatan","kegiatan()"],["inbox","Temuan departemen","Temuan","temuan()"],["phone","Emergency call","Darurat","kontak()","st"]];
+ $("#app").innerHTML=`<div class=app><aside class=side><div class=brand><span class=logo>S</span><div><b>SAHABAT</b><small>Priamanaya Group</small></div></div><nav>${G.map(x=>(x[0]?`<small class=gh>${x[0]}</small>`:"")+x[1].map(it).join("")).join("")}</nav><a class="sosl${aktif=="Emergency call"?" on":""}" onclick=kontak()>${ic("phone")}Emergency call</a><a class=out onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}Keluar</a></aside>
+<div class=main><header class=top>${balik?`<a class=bk onclick="${balik===1?'menu()':balik}">${ic("back")}</a>`:`<span class=logo>S</span>`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span><a class=outm title="Keluar" onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}</a></header><main class=page>${isi}</main></div>
+<nav class=tabs>${tabItems.map(n=>`<a class="${n[4]||""} ${n[1]==aktif?"on":""}" onclick="${n[3]}">${ic(n[0])}<span>${n[2]}</span>${n[0]=="inbox"?"<i class=tb></i>":""}</a>`).join("")}</nav></div>`;scrollTo(0,0)}
 const badge=n=>document.querySelectorAll(".tb").forEach(b=>b.textContent=n?n:"");
 const opt=(a,t="Pilih")=>`<option value="">${t}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join("");
 
@@ -102,42 +112,51 @@ function ringkas(){const e=$("#rs");if(!e)return;const L=S.ts;if(!L){e.innerHTML
  e.innerHTML=`<div class=grid style="grid-template-columns:repeat(4,1fr);text-align:center"><div><div class=big>${S.tot??L.length}</div><small>Terbuka</small></div><div><div class=big style="color:var(--red)">${n(/high/i)}</div><small>HIGH</small></div><div><div class=big style="color:var(--amb)">${n(/med/i)}</div><small>MEDIUM</small></div><div><div class=big style="color:var(--grn)">${n(/low/i)}</div><small>LOW</small></div></div><small style="display:block;margin-top:10px">Departemen: ${esc(S.dpt||"-")} · ketuk untuk membuka daftar</small>`}
 function menu(){const c=S.masters.cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER,P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
  const T=(k,i,t,s,v)=>`<a class="tile ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`,
- R=(i,t,s,x)=>`<a class=row ${x}><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${s}</small></div>${i=="inbox"?"<i class=tb></i>":""}</a>`;
+ R=(i,t,s,x)=>`<a class=row ${x}><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${s}</small></div></a>`;
  shell("Beranda",`<section class=hero><small>${sapa}</small><h2>${esc(P.nama)}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
 <h3 class=sec>Buat laporan</h3><div class=tiles>${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Observasi pekerjaan","a3")}${T("safetytalk","users","Safety talk/P5M","Kehadiran dan materi","a4")}</div>
-<div class=mo><h3 class=sec>Pantau</h3><div class=list>${R("inbox","Temuan departemen saya","Temuan terbuka untuk ditindaklanjuti",'onclick="temuan()"')}${HSE()?"":R("chart","Capaian SAP saya","Target dan realisasi bulan ini",'onclick="capaian()"')}${R("qr","Kegiatan QR","Safety talk dan inspeksi gabungan",'onclick="kegiatan()"')}${g?R("bar","Graphic","Grafik pencapaian",`href="${esc(g)}" target=_blank rel=noopener`):""}${R("link","Follow up","Buka Hazard Tracker",`href="${esc(f)}" target=_blank rel=noopener`)}</div></div>
+<div class=mo><h3 class=sec>Pantau & Tautan</h3><div class=list>${HSE()?"":R("chart","Capaian SAP saya","Target dan realisasi bulan ini",'onclick="capaian()"')}${g?R("bar","Graphic","Grafik pencapaian",`href="${esc(g)}" target=_blank rel=noopener`):""}${R("link","Follow up Hazard Tracker","Buka portal seluruh temuan",`href="${esc(f)}" target=_blank rel=noopener`)}</div></div>
 <div class=do><h3 class=sec>Ringkasan temuan departemen</h3><a class=fcard id=rs onclick="temuan()" style="display:block;cursor:pointer"><small>Memuat...</small></a></div>
 <p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(S.ts){badge(S.tot??S.ts.length);ringkas()}
- Date.now()-(S.tt||0)>12e4&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
+ Date.now()-(S.tt||0)>3e5&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
  Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();save()}}).catch(()=>{})}
 function kontak(){const K=S.masters.kontak||[];shell("Emergency call",K.length?K.map(k=>`<a class=sos href="tel:${esc(k[1].replace(/[^0-9+]/g,""))}">${ic("phone")}<div><b>${esc(k[0])}</b><small>${esc(k[1])} ${esc(k[2])}</small></div></a>`).join(""):"<p class=note>Belum ada kontak darurat. Admin HSE mengisinya di tab KONTAK DARURAT.</p>","Emergency call",1)}
 async function temuan(d){shell("Temuan departemen","<p class=note id=m0>Memuat...</p>","Temuan departemen",1);
  try{const r=await post({action:"sahabatTemuanSaya",token:S.token,dept:d===undefined?(S.dpt||""):d});
   if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"server menolak");
-  S.dpt=r.dept;S.ts=r.data;S.tot=r.ringkas[r.dept]??r.data.length;S.tt=Date.now();const K=Object.keys(r.ringkas).sort((a,b)=>r.ringkas[b]-r.ringkas[a]),u=(S.masters.cfg||{}).FOLLOWUP_URL||TRACKER;
+  S.dpt=r.dept;S.ts=r.data;S.tot=r.ringkas[r.dept]??r.data.length;S.tt=Date.now();save();const K=Object.keys(r.ringkas).sort((a,b)=>r.ringkas[b]-r.ringkas[a]);
   shell("Temuan departemen",`<small>Departemen Anda di Data Karyawan: ${esc(r.deptSaya||"-")}</small>
 <label style="margin-top:10px">Departemen PIC<select onchange="temuan(this.value)"><option value="">Pilih departemen</option>${K.map(x=>`<option value="${esc(x)}"${x==r.dept?" selected":""}>${esc(x)} (${r.ringkas[x]})</option>`).join("")}</select></label>
 <input id=cari placeholder="Cari ID, lokasi, atau uraian bahaya" oninput=saring() style="margin-top:12px">
-${r.data.length?r.data.map((t,i)=>`<a class="cd ${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":""}" onclick="detail(${i})"><b>${esc(t.risiko||"-")} · ${esc(t.status)}</b><span>${esc(t.bahaya)}</span><small>${esc(t.tgl)} · ${esc(t.perusahaan)} · ${esc(t.area)} / ${esc(t.lokasi)}</small><small>Pelapor: ${esc(t.pelapor)} · ID ${esc(t.id)} · Ketuk untuk membuka dan menutup temuan</small></a>`).join(""):"<p class=note>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}
-<a class="row" style="margin-top:14px" href="${esc(u)}" target=_blank rel=noopener><span class=ti>${ic("link")}</span><div><b>Buka Hazard Tracker</b><small>Tampilan lengkap semua temuan</small></div></a>`,"Temuan departemen",1);badge(S.tot)}
+${r.data.length?r.data.map((t,i)=>`<a class="cd ${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":""}" onclick="detail(${i})"><b>${esc(t.risiko||"-")} · ${esc(t.status)}</b><span>${esc(t.bahaya)}</span><small>${esc(t.tgl)} · ${esc(t.perusahaan)} · ${esc(t.area)} / ${esc(t.lokasi)}</small><small>Pelapor: ${esc(t.pelapor)} · ID ${esc(t.id)} · Ketuk untuk membuka dan menutup temuan</small></a>`).join(""):"<p class=note>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}`,"Temuan departemen",1);badge(S.tot)}
  catch(e){$("#m0").textContent="Gagal memuat: "+e.message}}
 const SAPAPI="https://script.google.com/macros/s/AKfycbyBvgx4a1rtfuCfx0-h5WEP1Pb82DvVMFcPhBOAQY9dJiJ197daXpgkfWJUBS02b5Q_/exec";
 const ymd=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
+function renderCap(d,a,b,t,segarkan){
+ const per=`<div class=fcard style="margin-top:14px"><div class=grid><label>Dari<input type=date id=sa value="${a}"></label><label>Sampai<input type=date id=sb value="${b}"></label></div><button class=go style="margin-top:12px;width:100%" onclick="capaian($('#sa').value,$('#sb').value,1)">Tampilkan</button></div>`;
+ if(d.status=="not_found")return shell("Capaian SAP",`<p class=note>Anda belum terdaftar sebagai pengawas di Portal SAP, sehingga target belum ada. Hubungi HSE bila seharusnya terdaftar.</p>${per}`,"Capaian SAP",1);
+ const bar=(l,x)=>{const p=parseInt(x.Pct)||0,c=p>=100?"grn":p>=50?"amb":"red";return `<div class=cd style="border-left-color:var(--${c})"><b>${l}</b><small>${esc(x.Act)} dari ${esc(x.Goal)} laporan</small><div class=pb><i style="width:${Math.min(p,100)}%;background:var(--${c})"></i></div><b>${p}%</b></div>`};
+ shell("Capaian SAP",`<section class=hero><small>Total capaian SAP · ${esc(a)} s/d ${esc(b)}</small><div class=big>${esc(d.TotalSAP)}</div><p>${esc(d.Nama)} · ${esc(d.Jabatan)}</p></section>
+${bar("Inspeksi",d["Inspeksi KPLH"])}${bar("Observasi",d["Observasi"])}${bar("Safety talk/P5M",d["Safety Talk"])}${bar("Hazard report",d["Hazard Report"])}<small id=capst style="display:block;margin-top:10px">${segarkan?"Memperbarui data terbaru...":"Diperbarui "+Math.max(0,Math.round((Date.now()-t)/6e4))+" menit lalu"} · <a class=lnk onclick="capaian('${a}','${b}',1)">Segarkan</a></small>${per}`,"Capaian SAP",1)
+}
 async function capaian(a,b,paksa){if(HSE())return shell("Capaian SAP","<p class=note>Departemen HSE tidak memiliki target SAP.</p>","Capaian SAP",1);
  const n=new Date();a=a||ymd(new Date(n.getFullYear(),n.getMonth(),1));b=b||ymd(new Date(n.getFullYear(),n.getMonth()+1,0));
- shell("Capaian SAP","<p class=note id=m0>Memuat data dari Portal SAP...</p>","Capaian SAP",1);
- try{const url=((S.masters||{}).cfg||{}).SAP_URL||SAPAPI,k=a+"|"+b,C=S.cap;let d,t=Date.now();
-  if(!paksa&&C&&C.k==k&&t-C.t<6e5){d=C.d;t=C.t}
-  else{for(const kw of [S.profil.nik,S.profil.nama]){const r=await fetch(url,{method:"POST",body:JSON.stringify({action:"cariData",keyword:kw,startDate:a,endDate:b})}).then(x=>x.json());
-   if(r.status!="success")throw new Error(r.message||"portal menolak");d=r.data;if(d.status!="not_found")break}
-   if(d.status!="not_found"&&d.status!="success")throw new Error(d.error_message||d.message||"data tidak tersedia");S.cap={k,t,d};save()}
-  const per=`<div class=fcard style="margin-top:14px"><div class=grid><label>Dari<input type=date id=sa value="${a}"></label><label>Sampai<input type=date id=sb value="${b}"></label></div><button class=go style="margin-top:12px;width:100%" onclick="capaian($('#sa').value,$('#sb').value)">Tampilkan</button></div>`;
-  if(d.status=="not_found")return shell("Capaian SAP",`<p class=note>Anda belum terdaftar sebagai pengawas di Portal SAP, sehingga target belum ada. Hubungi HSE bila seharusnya terdaftar.</p>${per}`,"Capaian SAP",1);
-  const bar=(l,x)=>{const p=parseInt(x.Pct)||0,c=p>=100?"grn":p>=50?"amb":"red";return `<div class=cd style="border-left-color:var(--${c})"><b>${l}</b><small>${esc(x.Act)} dari ${esc(x.Goal)} laporan</small><div class=pb><i style="width:${Math.min(p,100)}%;background:var(--${c})"></i></div><b>${p}%</b></div>`};
-  shell("Capaian SAP",`<section class=hero><small>Total capaian SAP · ${esc(a)} s/d ${esc(b)}</small><div class=big>${esc(d.TotalSAP)}</div><p>${esc(d.Nama)} · ${esc(d.Jabatan)}</p></section>
-${bar("Inspeksi",d["Inspeksi KPLH"])}${bar("Observasi",d["Observasi"])}${bar("Safety talk/P5M",d["Safety Talk"])}${bar("Hazard report",d["Hazard Report"])}<small style="display:block;margin-top:10px">Diperbarui ${Math.max(0,Math.round((Date.now()-t)/6e4))} menit lalu · <a class=lnk onclick="capaian('${a}','${b}',1)">Segarkan</a></small>${per}`,"Capaian SAP",1)
- }catch(e){$("#m0").textContent="Gagal memuat: "+e.message}}
+ const k=a+"|"+b,C=S.cap,adaCache=C&&C.k==k&&C.d;
+ if(adaCache){renderCap(C.d,a,b,C.t,!paksa&&Date.now()-C.t>=3e5);if(!paksa&&Date.now()-C.t<3e5)return}
+ else shell("Capaian SAP","<p class=note id=m0>Memuat data dari Portal SAP...</p>","Capaian SAP",1);
+ try{const url=((S.masters||{}).cfg||{}).SAP_URL||SAPAPI;
+  let r=await fetch(url,{method:"POST",body:JSON.stringify({action:"cariData",keyword:S.profil.nik,startDate:a,endDate:b})}).then(x=>x.json());
+  if(r.status!="success")throw new Error(r.message||"portal menolak");
+  let d=r.data;
+  if(d.status=="not_found"&&!/\d/.test(S.profil.nik)){
+   r=await fetch(url,{method:"POST",body:JSON.stringify({action:"cariData",keyword:S.profil.nama,startDate:a,endDate:b})}).then(x=>x.json());
+   if(r.status=="success")d=r.data;
+  }
+  if(d.status!="not_found"&&d.status!="success")throw new Error(d.error_message||d.message||"data tidak tersedia");
+  S.cap={k,t:Date.now(),d};save();
+  if($("#sa")||$("#m0"))renderCap(d,a,b,S.cap.t,false);
+ }catch(e){if(!adaCache&&$("#m0"))$("#m0").textContent="Gagal memuat: "+e.message;else if($("#capst"))$("#capst").textContent="Gagal menyegarkan (menampilkan data tersimpan)."}}
 const QRL=(function(){const M={},R=n=>M[n];function d(n,f){const m={exports:{}};f(m);M[n]=m.exports}
 d('QRMode',function(module){module.exports = {
 MODE_NUMBER :       1 << 0,
@@ -750,7 +769,7 @@ this.modules = new Array(this.moduleCount);
 for (var row = 0; row < this.moduleCount; row++) {
 this.modules[row] = new Array(this.moduleCount);
 for (var col = 0; col < this.moduleCount; col++) {
-this.modules[row][col] = null;//(col + row) % 3;
+this.modules[row][col] = null;
 }
 }
 this.setupPositionProbePattern(0, 0);
