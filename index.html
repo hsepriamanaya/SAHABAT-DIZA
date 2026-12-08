@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}p{margin:0}h1,h2,h3{margin:0
 .top h1{font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.who{font-size:12px;color:var(--mut);max-width:34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bk{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--bg)}
 .outm{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#FEECEA;color:var(--red)}
-.page{width:100%;max-width:900px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+.page{width:100%;max-width:960px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:4px;position:relative}
 .tabs a.on{color:var(--blue);font-weight:700}
@@ -59,7 +59,45 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
 .lf{display:grid;place-items:start center;padding:0 16px 32px;margin-top:-34px;position:relative}
 .lc{width:100%;max-width:400px;display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 40px rgba(15,27,51,.12)}.lc h2{font-size:22px}.sub{color:var(--mut);margin-top:-8px}
 .do{display:none}.seg{display:flex;background:#E8EDF6;border-radius:12px;padding:4px;margin-bottom:14px}.seg a{flex:1;text-align:center;padding:9px;border-radius:9px;font-weight:600;font-size:14px;color:var(--mut)}.seg a.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,27,51,.12)}.tabs a.st{color:var(--red)}
-@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.grid>.w{grid-column:1/-1}.fcard{padding:24px}.bar{margin:22px -24px -24px;padding:14px 24px}}
+/* STATISTIK DASHBOARD */
+.st-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.st-btns{display:flex;gap:8px;flex-wrap:wrap}
+.st-btn{min-height:38px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.st-btn.grn{background:var(--grn);color:#fff}
+.st-fgrid{display:grid;grid-template-columns:1fr;gap:10px}
+.st-ms{position:relative;width:100%}
+.st-sbox{min-height:44px;padding:9px 12px;border:1px solid #C5CFE0;border-radius:12px;background:#fff;font-size:13.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st-sbox span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.st-dd{display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #C5CFE0;border-radius:12px;max-height:240px;overflow-y:auto;z-index:20;box-shadow:0 10px 25px rgba(15,27,51,.14)}
+.st-dd label{flex-direction:row;align-items:center;gap:8px;padding:8px 12px;font-weight:400;font-size:13px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--ink)}
+.st-dd label:hover{background:var(--bg)}
+.st-dd input[type=checkbox]{width:16px;height:16px;min-height:16px;margin:0;flex:none}
+.st-note{background:#EEF6FF;border-left:5px solid #00A8CC;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin-top:14px;color:#1E3A5F}
+.st-note.warn{background:#FFF8E1;border-left-color:var(--amb);color:#5C3C00}
+.st-prio{background:#FFF5F5;border-left:5px solid var(--red);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}
+.st-prio ul{margin:6px 0 0;padding-left:20px;line-height:1.6}
+.st-prio.ok{background:#F3FBF5;border-left-color:var(--grn)}
+.st-agrid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+.st-acard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(15,27,51,.04)}
+.st-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin:10px 0}
+.st-tile{background:var(--bg);border-radius:10px;padding:8px 6px;text-align:center}
+.st-tile b{display:block;font-size:16px;color:var(--navy)}.st-tile span{font-size:11px;color:var(--mut)}
+.st-aitem{border-left:4px solid #CBD5E1;padding:8px 10px;margin-top:8px;font-size:13px;line-height:1.45;background:#FAFBFD;border-radius:0 10px 10px 0}
+.st-aitem.lv-high{border-left-color:var(--red);background:#FFF5F5}
+.st-aitem.lv-med{border-left-color:var(--amb);background:#FFFDF2}
+.st-aitem.lv-ok{border-left-color:var(--grn);background:#F3FBF5}
+.st-aitem.lv-info{border-left-color:#00A8CC;background:#F0FAFD}
+.st-saran{display:block;margin-top:3px;color:var(--mut);font-weight:400}
+.st-dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.st-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 2px rgba(15,27,51,.04);grid-column:span 12}
+.st-ctitle{font-size:14.5px;font-weight:700;color:var(--navy);margin:0 0 10px}
+.st-cbox{position:relative;width:100%;min-height:240px;max-width:100%}
+@media(min-width:700px){
+ .tiles{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.grid>.w{grid-column:1/-1}.fcard{padding:24px}.bar{margin:22px -24px -24px;padding:14px 24px}
+ .st-fgrid{grid-template-columns:1fr 1fr}.st-agrid{grid-template-columns:1fr 1fr}
+ .st-c4{grid-column:span 6}.st-c6{grid-column:span 6}.st-c8{grid-column:span 12}.st-c12{grid-column:span 12}
+}
+@media(min-width:1060px){.st-c4{grid-column:span 4}.st-c8{grid-column:span 8}.st-fgrid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:900px){
 .side{overflow-y:auto;display:flex;flex-direction:column;gap:6px;width:264px;flex:none;position:sticky;top:0;height:100vh;padding:22px 14px;background:linear-gradient(180deg,#0B2559,#09183A);color:#C5D2EE}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 10px;color:#fff}.brand small{display:block;color:#8FA6D6}
@@ -75,16 +113,16 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const msg=t=>{const e=$("#msg");if(e)e.textContent=t};
 const post=b=>fetch(API,{method:"POST",body:JSON.stringify(b)}).then(r=>r.json());
 const Q=()=>JSON.parse(localStorage.antrian||"[]"),setQ=q=>localStorage.antrian=JSON.stringify(q);
-const save=()=>localStorage.sahabat=JSON.stringify(S);
+const save=()=>{try{localStorage.sahabat=JSON.stringify(S)}catch(e){}};
 const p2=n=>String(n).padStart(2,"0");
 const IC={home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6"};
 const ic=n=>`<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="${IC[n]}"/></svg>`;
 
 function shell(judul,isi,aktif,balik){
- const P=S.profil||{},c=(S.masters||{}).cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;
+ const P=S.profil||{},c=(S.masters||{}).cfg||{},f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;
  const G=[
-  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["inbox","Temuan departemen","temuan()"],...(HSE()?[]:[["chart","Capaian SAP","capaian()"]])]],
-  ["Tautan",[...(g?[["bar","Graphic","",g]]:[]),["link","Follow up","",f]]]
+  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["inbox","Temuan departemen","temuan()"],["bar","Statistik","statistik()"],...(HSE()?[]:[["chart","Capaian SAP","capaian()"]])]],
+  ["Tautan",[["link","Follow up","",f]]]
  ];
  const it=n=>`<a class="${n[1]==aktif?"on":""}" ${n[3]?`href="${esc(n[3])}" target=_blank rel=noopener`:`onclick="${n[2]}"`}>${ic(n[0])}${n[1]}${n[0]=="inbox"?"<i class=tb></i>":""}</a>`;
  const tabItems=[["home","Beranda","Beranda","menu()"],["qr","Kegiatan QR","Kegiatan","kegiatan()"],["inbox","Temuan departemen","Temuan","temuan()"],["phone","Emergency call","Darurat","kontak()","st"]];
@@ -107,12 +145,12 @@ async function auth(a){msg("Memproses...");try{
 
 function ringkas(){const e=$("#rs");if(!e)return;const L=S.ts;if(!L){e.innerHTML="<small>Memuat...</small>";return}const n=x=>L.filter(t=>x.test(t.risiko||"")).length;
  e.innerHTML=`<div class=grid style="grid-template-columns:repeat(4,1fr);text-align:center"><div><div class=big>${S.tot??L.length}</div><small>Terbuka</small></div><div><div class=big style="color:var(--red)">${n(/high/i)}</div><small>HIGH</small></div><div><div class=big style="color:var(--amb)">${n(/med/i)}</div><small>MEDIUM</small></div><div><div class=big style="color:var(--grn)">${n(/low/i)}</div><small>LOW</small></div></div><small style="display:block;margin-top:10px">Departemen: ${esc(S.dpt||"-")} · buka menu <b>Temuan departemen</b> di samping untuk menindaklanjuti</small>`}
-function menu(){const c=S.masters.cfg||{},g=/^https:/.test(c.GRAPHIC_URL||"")?c.GRAPHIC_URL:"",f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER,P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
+function menu(){const c=S.masters.cfg||{},f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER,P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
  const T=(k,i,t,s,v)=>`<a class="tile ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`,
  R=(i,t,s,x)=>`<a class=row ${x}><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${s}</small></div></a>`;
  shell("Beranda",`<section class=hero><small>${sapa}</small><h2>${esc(P.nama)}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
 <h3 class=sec>Buat laporan</h3><div class=tiles>${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Observasi pekerjaan","a3")}${T("safetytalk","users","Safety talk/P5M","Kehadiran dan materi","a4")}</div>
-<div class=mo><h3 class=sec>Pantau & Tautan</h3><div class=list>${HSE()?"":R("chart","Capaian SAP saya","Target dan realisasi bulan ini",'onclick="capaian()"')}${g?R("bar","Graphic","Grafik pencapaian",`href="${esc(g)}" target=_blank rel=noopener`):""}${R("link","Follow up Hazard Tracker","Buka portal seluruh temuan",`href="${esc(f)}" target=_blank rel=noopener`)}</div></div>
+<div class=mo><h3 class=sec>Pantau & Tautan</h3><div class=list>${HSE()?"":R("chart","Capaian SAP saya","Target dan realisasi bulan ini",'onclick="capaian()"')}${R("bar","Statistik","Dashboard statistik SAP & Hazard Report",'onclick="statistik()"')}${R("link","Follow up Hazard Tracker","Buka portal seluruh temuan",`href="${esc(f)}" target=_blank rel=noopener`)}</div></div>
 <div class=do><h3 class=sec>Status temuan departemen</h3><div class=fcard id=rs><small>Memuat...</small></div></div>
 <p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(S.ts){badge(S.tot??S.ts.length);ringkas()}
@@ -1158,6 +1196,399 @@ try{const f={},fl=k=>Promise.all([...($("#f_"+k)?.disabled?[]:$("#f_"+k)?.files|
  if(await kirimAntrian()===false)return;
  menu();$("#q").textContent=Q().length?(galat?"Belum terkirim: "+galat:"Tersimpan di HP. Akan dikirim otomatis saat ada sinyal."):"Laporan terkirim."
 }catch(x){msg("Gagal: "+x.message);b.disabled=false}}
+
+// ==================== DASHBOARD STATISTIK (HAZARD TRACKER) ====================
+const ST_CHART_JS="https://cdn.jsdelivr.net/npm/chart.js";
+const ST_DL_JS="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0";
+const ST_PPTX_JS="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js";
+const ST_LOADS={},ST_CH={};
+let ST_HAZ=[],ST_SAP=[],ST_PICS=[],ST_REPS=[],ST_META={};
+
+function stScript(url){
+ if(!ST_LOADS[url])ST_LOADS[url]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=url;s.onload=ok;s.onerror=()=>{delete ST_LOADS[url];no(new Error("Gagal memuat pustaka grafik. Periksa koneksi."))};document.head.appendChild(s)});
+ return ST_LOADS[url];
+}
+async function stEnsureCharts(){
+ await stScript(ST_CHART_JS);
+ await stScript(ST_DL_JS);
+ if(!window.__stDlReg){Chart.register(ChartDataLabels);window.__stDlReg=true}
+}
+
+const stClean=v=>String(v==null?"":v).replace(/\s+/g," ").trim();
+const stIsHse=n=>{const u=stClean(n).toUpperCase();return!!u&&["HSE","HEALTH SAFETY"].some(k=>k==="HSE"?/(^|[^A-Z])HSE([^A-Z]|$)/.test(u):u.includes(k))};
+const stNormRisk=v=>{const t=stClean(v).toUpperCase();return(t&&t!=="-")?t:"BELUM DINILAI"};
+const stRiskRank=r=>{const i=["EXTREME","HIGH","MEDIUM","LOW","BELUM DINILAI"].indexOf(r);return i===-1?99:i};
+const stRiskColor=r=>r==="EXTREME"?"#7f1d1d":(r==="HIGH"||r==="TINGGI")?"#dc3545":(r==="MEDIUM"||r==="SEDANG")?"#ffc107":(r==="LOW"||r==="RENDAH")?"#28a745":r==="BELUM DINILAI"?"#94a3b8":"#17a2b8";
+const stHazKind=k=>{const u=stClean(k).toUpperCase();return(u.includes("TINDAKAN")||/\bTTA\b/.test(u))?"TTA":(u.includes("KONDISI")||/\bKTA\b/.test(u))?"KTA":"LAIN"};
+const stStatusKind=s=>{const l=stClean(s).toLowerCase();return l==="open"?"Open":l==="progress"?"Progress":l.startsWith("menunggu")?"Menunggu":l==="closed"?"Closed":"Lain"};
+const stSapKind=k=>{const l=stClean(k).toLowerCase();return l.includes("hazard")?"Hazard Report":l.includes("inspeksi")?"Inspeksi":l.includes("observasi")?"Observasi":l.includes("safety")?"Safety Talk":"Lain"};
+const stValidDept=name=>{const n=stClean(name);if(!n||/^[a-z]/.test(n)||/\b(segera|perbaiki|melaporkan|laporkan|mohon|tolong|sudah|belum)\b/i.test(n)||n.length>45||/^[\d\W]+$/.test(n))return false;return true};
+const stSplit=txt=>String(txt||"").split(/\r?\n/).map(s=>stClean(s.replace(/^\s*(?:[-•*]|\d+[.)])\s*/,""))).filter(Boolean);
+function stCounter(){const m=new Map();return{add(l){const k=String(l).toLowerCase(),e=m.get(k);if(e)e.n++;else m.set(k,{label:l,n:1})},entries(){return Array.from(m.values()).sort((a,b)=>b.n-a.n)}}}
+function stWrap(txt,maxC,maxL){
+ const lines=[];let cur="";
+ String(txt).split(" ").forEach(w=>{
+  if(w.length>maxC){if(cur){lines.push(cur);cur=""}for(let i=0;i<w.length;i+=maxC)lines.push(w.slice(i,i+maxC));return}
+  if(cur&&(cur+" "+w).length>maxC){lines.push(cur);cur=w}else cur=(cur+" "+w).trim();
+ });
+ if(cur)lines.push(cur);
+ if(lines.length>maxL){const cut=lines.slice(0,maxL);cut[maxL-1]=cut[maxL-1].slice(0,Math.max(1,maxC-1))+"…";return cut}
+ return lines;
+}
+
+const ST_PIE_OPT={responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}},datalabels:{color:"#fff",font:{weight:"bold",size:12},formatter:v=>v>0?v:""}}};
+const stBarOpt=full=>({indexAxis:"y",responsive:true,maintainAspectRatio:false,layout:{padding:{right:8,left:2}},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>full[it[0].dataIndex]}},datalabels:{anchor:"end",align:"end",color:"#0B2559",font:{weight:"bold",size:11},formatter:v=>v>0?v:""}},scales:{x:{display:false,beginAtZero:true,grace:"12%"},y:{grid:{display:false},ticks:{font:{size:11},autoSkip:false}}}});
+const stVBarOpt=full=>({indexAxis:"x",responsive:true,maintainAspectRatio:false,layout:{padding:{top:22}},plugins:{legend:{display:false},tooltip:{callbacks:{title:it=>full[it[0].dataIndex]}},datalabels:{anchor:"end",align:"end",color:"#0B2559",font:{weight:"bold",size:12},formatter:v=>v>0?v:""}},scales:{x:{grid:{display:false},ticks:{font:{size:11}}},y:{display:false,beginAtZero:true,grace:"10%"}}});
+
+function stBuildChart(key,id,type,labels,data,colors,vert){
+ const el=document.getElementById(id);if(!el)return;
+ if(ST_CH[key])ST_CH[key].destroy();
+ const box=el.parentElement;let useL=labels,opt=ST_PIE_OPT;box.style.minHeight="0";
+ if(type==="bar"){
+  if(vert){opt=stVBarOpt(labels);box.style.height="280px"}
+  else{
+   const w=box.clientWidth||400,maxC=Math.max(14,Math.min(60,Math.floor(w*.38/5.8)));
+   useL=labels.map(l=>stWrap(l,maxC,3));opt=stBarOpt(labels);
+   box.style.height=Math.max(210,useL.reduce((a,l)=>a+Math.max(1,l.length)*14+14,0)+28)+"px";
+  }
+ }else box.style.height="300px";
+ ST_CH[key]=new Chart(el,{type,data:{labels:useL,datasets:[{data,backgroundColor:colors,borderWidth:type==="doughnut"?2:0,borderRadius:type==="bar"?4:0,barPercentage:.8,categoryPercentage:.92,maxBarThickness:30}]},options:opt});
+}
+function stSyncH(a,b){
+ const ea=document.getElementById(a),eb=document.getElementById(b);if(!ea||!eb)return;
+ const pa=ea.parentElement,pb=eb.parentElement,h=Math.max(parseInt(pa.style.height)||0,parseInt(pb.style.height)||0);
+ if(h>0){pa.style.height=h+"px";pb.style.height=h+"px"}
+}
+
+function stToggleDd(id){const el=document.getElementById(id),vis=el.style.display==="block";document.querySelectorAll(".st-dd").forEach(d=>d.style.display="none");if(el)el.style.display=vis?"none":"block"}
+document.addEventListener("click",e=>{if(!e.target.closest(".st-ms"))document.querySelectorAll(".st-dd").forEach(d=>d.style.display="none")});
+function stAllCb(dId,sId,tId){const ck=document.getElementById(sId).checked,cbs=document.querySelectorAll(`#${dId} input[type=checkbox]:not([id="${sId}"])`);cbs.forEach(c=>c.checked=ck);stCbTxt(dId,cbs.length,tId);stRenderAll()}
+function stOneCb(dId,sId,tId){const cbs=document.querySelectorAll(`#${dId} input[type=checkbox]:not([id="${sId}"])`),n=Array.from(cbs).filter(c=>c.checked).length;document.getElementById(sId).checked=(n===cbs.length);stCbTxt(dId,cbs.length,tId);stRenderAll()}
+function stCbTxt(dId,tot,tId){const n=document.querySelectorAll(`#${dId} input[type=checkbox]:not([id$="-all"]):checked`).length,el=document.getElementById(tId);if(el)el.textContent=(n===tot||n===0)?el.dataset.all:`${n} ${el.dataset.unit} Dipilih`}
+function stSelVals(dId){return Array.from(document.querySelectorAll(`#${dId} input[type=checkbox]:not([id$="-all"]):checked`)).map(c=>c.value)}
+
+async function statistik(paksa){
+ shell("Statistik",`<div id="st-root">
+  <div class="fcard">
+   <div class="st-top">
+    <div style="font-weight:700;color:var(--navy);font-size:14px">Filter Data Statistik</div>
+    <div class="st-btns">
+     <button class="st-btn ghost" onclick="statistik(1)">Segarkan</button>
+     <button class="st-btn grn" id="st-ppt-btn" onclick="stDownloadPpt()">Download PowerPoint</button>
+    </div>
+   </div>
+   <div class="st-fgrid">
+    <div class="st-ms"><div class="st-sbox" onclick="stToggleDd('st-rep-dd')"><span id="st-rep-txt" data-all="Semua Departemen Pelapor" data-unit="Departemen">Semua Departemen Pelapor</span><span>▾</span></div><div id="st-rep-dd" class="st-dd"></div></div>
+    <div class="st-ms"><div class="st-sbox" onclick="stToggleDd('st-pic-dd')"><span id="st-pic-txt" data-all="Semua PIC/Perusahaan (Hazard)" data-unit="PIC">Semua PIC/Perusahaan (Hazard)</span><span>▾</span></div><div id="st-pic-dd" class="st-dd"></div></div>
+    <select id="st-month" onchange="stRenderAll()"><option value="All">Semua Bulan</option><option value="0">Januari</option><option value="1">Februari</option><option value="2">Maret</option><option value="3">April</option><option value="4">Mei</option><option value="5">Juni</option><option value="6">Juli</option><option value="7">Agustus</option><option value="8">September</option><option value="9">Oktober</option><option value="10">November</option><option value="11">Desember</option></select>
+    <select id="st-year" onchange="stRenderAll()"><option value="All">Semua Tahun</option></select>
+   </div>
+   <div id="st-integrity" class="st-note" hidden></div>
+  </div>
+  <p class="note" id="st-load">Memuat pustaka grafik & data statistik...</p>
+  <div id="st-body" hidden>
+   <h3 class="sec">Analisis Mendalam & Rekomendasi</h3>
+   <div id="st-analysis"></div>
+   <h3 class="sec">Statistik Keseluruhan SAP</h3>
+   <div class="st-dgrid">
+    <div class="st-card st-c4"><div class="st-ctitle">Total Pelaksanaan SAP</div><div class="st-cbox"><canvas id="stSapTotal"></canvas></div></div>
+    <div class="st-card st-c8"><div class="st-ctitle">Distribusi SAP per Departemen Pelapor</div><div class="st-cbox"><canvas id="stSapDept"></canvas></div></div>
+    <div class="st-card st-c12"><div class="st-ctitle">Tren Bulanan Pelaksanaan SAP</div><div class="st-cbox" style="height:320px"><canvas id="stTrend"></canvas></div></div>
+   </div>
+   <h3 class="sec">Rincian Hazard Report</h3>
+   <div class="st-dgrid">
+    <div class="st-card st-c4"><div class="st-ctitle">Status Temuan</div><div class="st-cbox"><canvas id="stStatus"></canvas></div></div>
+    <div class="st-card st-c4"><div class="st-ctitle">Kategori Bahaya</div><div class="st-cbox"><canvas id="stKat"></canvas></div></div>
+    <div class="st-card st-c4"><div class="st-ctitle">Kriteria Risiko (Hazard Report)</div><div class="st-cbox"><canvas id="stRisiko"></canvas></div></div>
+    <div class="st-card st-c4"><div class="st-ctitle">Umur Temuan Belum Closed (Aging)</div><div class="st-cbox"><canvas id="stAging"></canvas></div></div>
+    <div class="st-card st-c8"><div class="st-ctitle">Top 10 PIC dengan Temuan Belum Closed</div><div class="st-cbox"><canvas id="stPicOpen"></canvas></div></div>
+    <div class="st-card st-c6"><div class="st-ctitle">Top 10 Area Kerja</div><div class="st-cbox"><canvas id="stArea"></canvas></div></div>
+    <div class="st-card st-c6"><div class="st-ctitle">Temuan per PIC/Dept</div><div class="st-cbox"><canvas id="stPic"></canvas></div></div>
+    <div class="st-card st-c6"><div class="st-ctitle">Top 10 Kondisi Tidak Aman (KTA)</div><div class="st-cbox"><canvas id="stKta"></canvas></div></div>
+    <div class="st-card st-c6"><div class="st-ctitle">Top 10 Tindakan Tidak Aman (TTA)</div><div class="st-cbox"><canvas id="stTta"></canvas></div></div>
+    <div class="st-card st-c12" id="st-pel-card" hidden><div class="st-ctitle">Hazard per Pengawas Pelapor (Top 15)</div><div class="st-cbox"><canvas id="stPelapor"></canvas></div></div>
+   </div>
+  </div>
+ </div>`,"Statistik",1);
+
+ try{
+  await stEnsureCharts();
+  const cHaz=localStorage.getItem("hazardDataCache"),cSap=localStorage.getItem("sapStatCache");
+  if(!paksa&&cHaz){
+   ST_HAZ=JSON.parse(cHaz);if(cSap)ST_SAP=JSON.parse(cSap);
+   stInitFilters();$("#st-load").hidden=true;$("#st-body").hidden=false;stRenderAll();
+  }
+  const r1=await post({action:"getHazardData"});
+  if(!$("#st-root"))return;
+  if(!r1.success)throw new Error(r1.message||"Gagal memuat data Hazard");
+  ST_HAZ=r1.data||[];try{localStorage.setItem("hazardDataCache",JSON.stringify(ST_HAZ))}catch(e){}
+  stInitFilters();$("#st-load").hidden=true;$("#st-body").hidden=false;stRenderAll();
+
+  const r2=await post({action:"getStatistikSemuaSAP"});
+  if(!$("#st-root"))return;
+  if(r2.success){ST_SAP=r2.data||[];try{localStorage.setItem("sapStatCache",JSON.stringify(ST_SAP))}catch(e){}stInitFilters();stRenderAll()}
+ }catch(e){if($("#st-load"))$("#st-load").textContent="Gagal memuat statistik: "+e.message}
+}
+
+function stInitFilters(){
+ if(!$("#st-root"))return;
+ const picSet=new Set(),yrSet=new Set(),repMap=new Map();
+ const addRep=v=>{const n=stClean(v);if(n&&stValidDept(n)&&!stIsHse(n)&&!repMap.has(n.toLowerCase()))repMap.set(n.toLowerCase(),n)};
+ ST_HAZ.forEach(d=>{
+  if(d.pic&&d.pic!=="Belum Ada PIC")picSet.add(d.pic);
+  if(d.isoDate){const y=new Date(d.isoDate).getFullYear();if(y>1900)yrSet.add(y)}
+  addRep(d.deptPelapor);
+ });
+ (ST_SAP||[]).forEach(d=>{
+  const t=d.tanggal||d.isoDate;if(t){const y=new Date(t).getFullYear();if(y>1900)yrSet.add(y)}
+  addRep(d.departemen);
+ });
+
+ ST_PICS=Array.from(picSet).sort((a,b)=>{const ap=a.toUpperCase().startsWith("PT."),bp=b.toUpperCase().startsWith("PT.");return ap&&!bp?-1:!ap&&bp?1:a.localeCompare(b)});
+ const prevP=stSelVals("st-pic-dd"),keepP=!prevP.length||prevP.length===ST_PICS.length;
+ $("#st-pic-dd").innerHTML=`<label><input type=checkbox id="st-pic-all" onchange="stAllCb('st-pic-dd','st-pic-all','st-pic-txt')" checked> <b>Pilih Semua</b></label>`+
+  ST_PICS.map(p=>`<label><input type=checkbox value="${esc(p)}" onchange="stOneCb('st-pic-dd','st-pic-all','st-pic-txt')" ${keepP||prevP.includes(p)?"checked":""}> ${esc(p)}</label>`).join("");
+ stCbTxt("st-pic-dd",ST_PICS.length,"st-pic-txt");
+
+ ST_REPS=Array.from(repMap.values()).sort((a,b)=>a.localeCompare(b));
+ const prevR=stSelVals("st-rep-dd"),keepR=!prevR.length||prevR.length===ST_REPS.length;
+ $("#st-rep-dd").innerHTML=`<label><input type=checkbox id="st-rep-all" onchange="stAllCb('st-rep-dd','st-rep-all','st-rep-txt')" checked> <b>Pilih Semua</b></label>`+
+  ST_REPS.map(r=>`<label><input type=checkbox value="${esc(r)}" onchange="stOneCb('st-rep-dd','st-rep-all','st-rep-txt')" ${keepR||prevR.includes(r)?"checked":""}> ${esc(r)}</label>`).join("");
+ stCbTxt("st-rep-dd",ST_REPS.length,"st-rep-txt");
+
+ const ySel=$("#st-year"),curY=ySel.value;
+ ySel.innerHTML='<option value="All">Semua Tahun</option>'+Array.from(yrSet).sort((a,b)=>b-a).map(y=>`<option value="${y}">${y}</option>`).join("");
+ if([...ySel.options].some(o=>o.value===curY))ySel.value=curY;
+}
+
+function stRenderAll(){
+ if(!$("#st-root")||!window.Chart)return;
+ const selP=stSelVals("st-pic-dd"),picSet=new Set(selP),allPic=!selP.length||selP.length===ST_PICS.length;
+ const selR=stSelVals("st-rep-dd"),repSet=new Set(selR.map(x=>x.toLowerCase())),allRep=!selR.length||selR.length===ST_REPS.length;
+ const mVal=$("#st-month").value,yVal=$("#st-year").value;
+ const pM=mVal!=="All"?parseInt(mVal):"All",pY=yVal!=="All"?parseInt(yVal):"All";
+
+ const dtOk=t=>{if(!t)return pM==="All"&&pY==="All";const d=new Date(t);return(pM==="All"||d.getMonth()===pM)&&(pY==="All"||d.getFullYear()===pY)};
+ const repOk=n=>allRep||(stValidDept(n)&&repSet.has(stClean(n).toLowerCase()));
+ const noMOk=t=>{if(!t)return false;const d=new Date(t);return pY==="All"||d.getFullYear()===pY};
+
+ const hazF=ST_HAZ.filter(d=>(allPic||picSet.has(d.pic))&&repOk(d.deptPelapor)&&dtOk(d.isoDate));
+ const sapF=(ST_SAP||[]).filter(d=>repOk(d.departemen)&&dtOk(d.tanggal||d.isoDate));
+ const hazT=ST_HAZ.filter(d=>(allPic||picSet.has(d.pic))&&repOk(d.deptPelapor)&&noMOk(d.isoDate));
+ const sapT=(ST_SAP||[]).filter(d=>repOk(d.departemen)&&noMOk(d.tanggal||d.isoDate));
+
+ stRenderHaz(hazF);
+ stRenderSap(sapF,hazF,!allPic);
+ stRenderAnalysis(sapF,hazF,sapT,hazT,allRep);
+}
+
+function stRenderHaz(arr){
+ const cSt={Open:0,Progress:0,Menunggu:0,Closed:0,Lain:0},cKat={KTA:0,TTA:0,LAIN:0};
+ const areaC=stCounter(),picC=stCounter(),ktaC=stCounter(),ttaC=stCounter(),risC=stCounter();
+ arr.forEach(d=>{
+  cSt[stStatusKind(d.status)]++;
+  const j=stHazKind(d.kategori);cKat[j]++;
+  areaC.add(stClean(d.areaKerja).toUpperCase()||"LAIN-LAIN");
+  picC.add(stClean(d.pic)||"Belum Ada PIC");
+  risC.add(stNormRisk(d.kriteriaRisiko));
+  if(j==="KTA"&&d.detailKTA)stSplit(d.detailKTA).forEach(x=>ktaC.add(x));
+  if(j==="TTA"&&d.detailTTA)stSplit(d.detailTTA).forEach(x=>{if(!x.toLowerCase().includes("kondisi tidak aman"))ttaC.add(x)});
+ });
+
+ const stL=["Open","Progress","Menunggu Approval","Closed"],stD=[cSt.Open,cSt.Progress,cSt.Menunggu,cSt.Closed],stC=["#dc3545","#ffc107","#ff851b","#28a745"];
+ if(cSt.Lain>0){stL.push("Status Lainnya");stD.push(cSt.Lain);stC.push("#94a3b8")}
+ stBuildChart("status","stStatus","doughnut",stL,stD,stC);
+
+ const kL=["KTA","TTA"],kD=[cKat.KTA,cKat.TTA],kC=["#fd7e14","#6f42c1"];
+ if(cKat.LAIN>0){kL.push("Kategori Lainnya");kD.push(cKat.LAIN);kC.push("#94a3b8")}
+ stBuildChart("kat","stKat","doughnut",kL,kD,kC);
+
+ const rS=risC.entries().sort((a,b)=>stRiskRank(a.label)-stRiskRank(b.label)||b.n-a.n);
+ stBuildChart("ris","stRisiko","doughnut",rS.map(e=>e.label),rS.map(e=>e.n),rS.map(e=>stRiskColor(e.label)));
+
+ const aS=areaC.entries().slice(0,10),pS=picC.entries().slice(0,15),ktS=ktaC.entries().slice(0,10),ttS=ttaC.entries().slice(0,10);
+ stBuildChart("area","stArea","bar",aS.map(e=>e.label),aS.map(e=>e.n),"#20c997");
+ stBuildChart("pic","stPic","bar",pS.map(e=>e.label),pS.map(e=>e.n),"#00a8cc");
+ stBuildChart("kta","stKta","bar",ktS.map(e=>e.label),ktS.map(e=>e.n),"#e83e8c");
+ stBuildChart("tta","stTta","bar",ttS.map(e=>e.label),ttS.map(e=>e.n),"#ff851b");
+ stSyncH("stArea","stPic");stSyncH("stKta","stTta");
+
+ const adaPel=arr.some(d=>stClean(d.namaPelapor));
+ $("#st-pel-card").hidden=!adaPel;
+ if(adaPel){
+  const pelC=stCounter();
+  arr.forEach(d=>{const n=stClean(d.namaPelapor);if(!n||stIsHse(d.deptPelapor))return;const dp=stClean(d.deptPelapor);pelC.add(dp?`${n} (${dp})`:n)});
+  const pl=pelC.entries().slice(0,15);
+  stBuildChart("pel","stPelapor","bar",pl.map(e=>e.label),pl.map(e=>e.n),"#6f42c1");
+ }
+ ST_META={total:arr.length,katLain:cKat.LAIN,stLain:cSt.Lain,belum:(risC.entries().find(e=>e.label==="BELUM DINILAI")||{n:0}).n};
+}
+
+function stRenderSap(sapArr,hazArr,picActive){
+ const cnt={"Hazard Report":hazArr.length,Inspeksi:0,Observasi:0,"Safety Talk":0},deptC=stCounter();
+ let hazIgn=0,katLain=0,invD=0,empD=0;const samp=new Set();
+ const addD=raw=>{const r=stClean(raw);if(stIsHse(r))return;if(!r){empD++;deptC.add("Belum Ada Departemen")}else if(!stValidDept(r)){invD++;if(samp.size<5)samp.add(r);deptC.add("Data Departemen Tidak Valid")}else deptC.add(r)};
+
+ (sapArr||[]).forEach(d=>{const k=stSapKind(d.kategori);if(k==="Hazard Report"){hazIgn++;return}if(k==="Lain"){katLain++;return}cnt[k]++;addD(d.departemen)});
+ hazArr.forEach(h=>addD(h.deptPelapor));
+
+ stBuildChart("sapTot","stSapTotal","doughnut",["Hazard","Inspeksi","Observasi","Safety Talk"],[cnt["Hazard Report"],cnt.Inspeksi,cnt.Observasi,cnt["Safety Talk"]],["#dc3545","#00a8cc","#6f42c1","#28a745"]);
+ const dS=deptC.entries().slice(0,10);
+ stBuildChart("sapDept","stSapDept","bar",dS.map(e=>e.label),dS.map(e=>e.n),dS.map(e=>e.label==="Data Departemen Tidak Valid"?"#dc3545":e.label==="Belum Ada Departemen"?"#94a3b8":"#0B2559"));
+ stSyncH("stSapTotal","stSapDept");
+
+ const tot=cnt["Hazard Report"]+cnt.Inspeksi+cnt.Observasi+cnt["Safety Talk"];
+ let h=`<b>Validasi data:</b> Total SAP <b>${tot}</b> = Hazard <b>${cnt["Hazard Report"]}</b> + Inspeksi <b>${cnt.Inspeksi}</b> + Observasi <b>${cnt.Observasi}</b> + Safety Talk <b>${cnt["Safety Talk"]}</b>.`,w=false;
+ if(picActive)h+=`<br>• Filter PIC/Perusahaan hanya berlaku untuk data Hazard; program lain tidak ikut tersaring.`;
+ if(empD>0){w=true;h+=`<br>• ${empD} data tidak memiliki departemen pelapor.`}
+ if(!(ST_SAP&&ST_SAP.length))h+=`<br>• Data Inspeksi/Observasi/Safety Talk sedang dimuat...`;
+ if(hazIgn>0)h+=`<br>• ${hazIgn} baris Hazard di data SAP diabaikan agar tidak terhitung ganda.`;
+ if(invD>0){w=true;h+=`<br>• <b>${invD}</b> data memiliki nama departemen tidak valid${samp.size?" ("+Array.from(samp).map(s=>'"'+esc(s)+'"').join(", ")+")":""}.`}
+ if(katLain>0){w=true;h+=`<br>• ${katLain} data SAP berkategori tidak dikenali.`}
+ if(ST_META.katLain>0){w=true;h+=`<br>• ${ST_META.katLain} hazard berkategori selain KTA/TTA.`}
+ if(ST_META.stLain>0){w=true;h+=`<br>• ${ST_META.stLain} hazard berstatus tidak dikenali.`}
+ if(ST_META.belum>0)h+=`<br>• ${ST_META.belum} hazard belum dinilai kriteria risikonya.`;
+ const el=$("#st-integrity");el.className="st-note"+(w?" warn":"");el.innerHTML=h;el.hidden=false;
+}
+
+function stRenderAnalysis(sapArr,hazArr,sapTrend,hazTrend,isAllRep){
+ const el=$("#st-analysis");if(!el)return;
+ const T={close:80,age:30,crit:90,dur:14,tta:10,dom:50,area:25,drop:20};
+ const BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+ const mk=d=>d.getFullYear()+"-"+p2(d.getMonth()+1),pct=(a,b)=>b>0?Math.round(a/b*1000)/10:0;
+ const now=new Date(),ySel=$("#st-year").value,sapOk=!!(ST_SAP&&ST_SAP.length);
+
+ const keys=[];
+ if(ySel!=="All")for(let m=0;m<12;m++)keys.push(ySel+"-"+p2(m+1));
+ else for(let k=11;k>=0;k--)keys.push(mk(new Date(now.getFullYear(),now.getMonth()-k,1)));
+ const lblB=keys.map(k=>{const p=k.split("-");return BLN[parseInt(p[1])-1]+" "+p[0].slice(2)});
+ const PROGS=["Hazard Report","Inspeksi","Observasi","Safety Talk"],PC={};
+ PC["Hazard Report"]="#dc3545";PC["Inspeksi"]="#00a8cc";PC["Observasi"]="#6f42c1";PC["Safety Talk"]="#28a745";
+ const ser={},idx={};PROGS.forEach(p=>ser[p]=Array(keys.length).fill(0));keys.forEach((k,i)=>idx[k]=i);
+ const bump=(p,t)=>{if(!t)return;const d=new Date(t);if(!isNaN(d)&&idx[mk(d)]!==undefined)ser[p][idx[mk(d)]]++};
+ hazTrend.forEach(d=>bump("Hazard Report",d.isoDate));
+ sapTrend.forEach(d=>{const k=stSapKind(d.kategori);if(k!=="Lain"&&k!=="Hazard Report")bump(k,d.tanggal||d.isoDate)});
+
+ if(ST_CH.trend)ST_CH.trend.destroy();
+ const tCan=$("#stTrend");
+ if(tCan)ST_CH.trend=new Chart(tCan,{type:"line",data:{labels:lblB,datasets:PROGS.map(p=>({label:p,data:ser[p],borderColor:PC[p],backgroundColor:PC[p],tension:.3,pointRadius:3,borderWidth:2}))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:"index",intersect:false},plugins:{legend:{position:"bottom",labels:{boxWidth:12,font:{size:11}}},datalabels:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+
+ const valid=keys.map((_,i)=>i).filter(i=>keys[i]<mk(now));
+ const trOf=p=>{if(valid.length<2)return null;const l=valid[valid.length-1],pv=valid[valid.length-2],last=ser[p][l],prev=ser[p][pv];return{last,prev,ll:lblB[l],pl:lblB[pv],ch:prev>0?Math.round((last-prev)/prev*100):null}};
+
+ const tot=hazArr.length,clArr=hazArr.filter(d=>stStatusKind(d.status)==="Closed"),opArr=hazArr.filter(d=>stStatusKind(d.status)!=="Closed");
+ const clRate=pct(clArr.length,tot);
+ const ages=opArr.filter(d=>d.isoDate).map(d=>Math.floor((now-new Date(d.isoDate))/864e5));
+ const bkt=[0,0,0,0];ages.forEach(x=>{if(x<=7)bkt[0]++;else if(x<=30)bkt[1]++;else if(x<=90)bkt[2]++;else bkt[3]++});
+ stBuildChart("aging","stAging","bar",["0–7 hari","8–30 hari","31–90 hari","> 90 hari"],bkt,["#28a745","#ffc107","#ff851b","#dc3545"],true);
+
+ const poC=stCounter();opArr.forEach(d=>poC.add(stClean(d.pic)||"Belum Ada PIC"));
+ const po=poC.entries().slice(0,10);
+ stBuildChart("picOp","stPicOpen","bar",po.map(e=>e.label),po.map(e=>e.n),"#ff851b");
+ stSyncH("stAging","stPicOpen");
+
+ const lama=ages.filter(x=>x>T.age),kritis=ages.filter(x=>x>T.crit);
+ const dur=clArr.filter(d=>d.isoDate&&d.isoClosingDate).map(d=>(new Date(d.isoClosingDate)-new Date(d.isoDate))/864e5).filter(x=>x>=0);
+ const avgCl=dur.length?Math.round(dur.reduce((a,b)=>a+b,0)/dur.length*10)/10:null;
+ const hiOp=opArr.filter(d=>["HIGH","EXTREME","TINGGI"].includes(stNormRisk(d.kriteriaRisiko)));
+ const blm=hazArr.filter(d=>stNormRisk(d.kriteriaRisiko)==="BELUM DINILAI").length;
+ const rej=hazArr.filter(d=>(d.jumlahReject||0)>0).length,bnd=hazArr.filter(d=>d.bandingStatus==="Pending").length;
+ const ktaN=hazArr.filter(d=>stHazKind(d.kategori)==="KTA").length,ttaN=hazArr.filter(d=>stHazKind(d.kategori)==="TTA").length,ttaSh=pct(ttaN,tot);
+ const arC=stCounter(),ktC=stCounter(),ttC=stCounter();
+ hazArr.forEach(d=>{arC.add(stClean(d.areaKerja).toUpperCase()||"LAIN-LAIN");const j=stHazKind(d.kategori);if(j==="KTA")stSplit(d.detailKTA).forEach(x=>ktC.add(x));if(j==="TTA")stSplit(d.detailTTA).forEach(x=>{if(!x.toLowerCase().includes("kondisi tidak aman"))ttC.add(x)})});
+ const topAr=arC.entries().slice(0,3).filter(a=>a.label!=="LAIN-LAIN"&&a.label!=="LAINNYA"),topKt=ktC.entries().slice(0,3),topTt=ttC.entries().slice(0,3);
+ const jTop=a=>a.map(e=>`${e.label} (${e.n})`).join(", ");
+
+ const hz=[];
+ if(!tot)hz.push({lv:"info",t:"Tidak ada data hazard pada filter ini.",s:""});
+ else{
+  const lvC=clRate>=T.close?"ok":clRate>=T.close-20?"med":"high";
+  hz.push({lv:lvC,t:`Closing rate ${clRate}% (${clArr.length} dari ${tot}); acuan ${T.close}%. ${opArr.length} temuan belum closed, ${lama.length} di antaranya > ${T.age} hari.`,s:lvC==="ok"?"":`Adakan review mingguan temuan terbuka bersama PIC. Terbanyak: ${jTop(poC.entries().slice(0,3))}.`});
+  if(kritis.length)hz.push({lv:"high",t:`${kritis.length} temuan belum closed lebih dari ${T.crit} hari.`,s:"Eskalasi ke pimpinan departemen/manajemen PIC terkait dengan tenggat tertulis dan pasang pengendalian sementara."});
+  if(hiOp.length)hz.push({lv:"high",t:`${hiOp.length} temuan berisiko HIGH/EXTREME belum closed.`,s:"Prioritaskan lebih dulu dengan batas waktu singkat dan pantau terpisah di review mingguan."});
+  if(avgCl!==null){const lv=avgCl>T.dur?"med":"ok";hz.push({lv,t:`Rata-rata waktu closing ${avgCl} hari; acuan ${T.dur} hari.`,s:lv==="ok"?"":"Tetapkan SLA closing per tingkat risiko dan tampilkan capaiannya per PIC."})}
+  if(blm)hz.push({lv:"med",t:`${blm} temuan belum dinilai kriteria risikonya.`,s:"Lengkapi penilaian risiko agar prioritas perbaikan akurat."});
+  if(rej)hz.push({lv:"med",t:`${rej} temuan pernah ditolak saat closing oleh pelapor.`,s:"Sosialisasikan standar bukti closing (foto before–after jelas) ke PIC agar tidak bolak-balik."});
+  if(bnd)hz.push({lv:"med",t:`${bnd} banding/klarifikasi menunggu keputusan admin.`,s:"Putuskan segera agar status temuan tidak menggantung."});
+  if(tot>=20&&ttaSh<T.tta)hz.push({lv:"med",t:`Hanya ${ttaSh}% laporan bertipe TTA (${ttaN}) dibanding KTA (${ktaN}).`,s:"Perkuat Observasi perilaku dan beri contoh pelaporan TTA kepada pengawas."});
+  if(tot>=20&&topAr.length&&pct(topAr[0].n,tot)>=T.area)hz.push({lv:"med",t:`Area ${topAr[0].label} menyumbang ${pct(topAr[0].n,tot)}% temuan (${topAr[0].n}).`,s:"Prioritaskan inspeksi terjadwal dan telaah akar masalah di area ini."});
+  if(topKt.length&&topKt[0].n>=3)hz.push({lv:"info",t:`KTA terbanyak: ${jTop(topKt)}.`,s:"Cari perbaikan sistemik (standar, desain, perawatan)."});
+  if(topTt.length&&topTt[0].n>=3)hz.push({lv:"info",t:`TTA terbanyak: ${jTop(topTt)}.`,s:"Jadikan topik Safety Talk dan fokus Observasi."});
+ }
+
+ const pAna=(prog,foc)=>{
+  if(!sapOk)return{tiles:[["Total","…"]],items:[{lv:"info",t:"Data SAP masih dimuat...",s:""}]};
+  const arr=sapArr.filter(d=>stSapKind(d.kategori)===prog),tr=trOf(prog);
+  const tiles=[["Total",arr.length],["Bulan terakhir"+(tr?` (${tr.ll})`:""),tr?tr.last:"-"],["Vs bulan lalu",tr&&tr.ch!==null?(tr.ch>0?"+":"")+tr.ch+"%":"-"]];
+  const items=[];
+  if(!arr.length)return{tiles,items:[{lv:"high",t:`Belum ada kegiatan ${prog} pada periode/filter ini.`,s:"Pastikan data sudah terinput atau jadwalkan pelaksanaan segera."}]};
+  if(tr&&tr.prev>0){
+   if(tr.ch<=-T.drop)items.push({lv:"med",t:`${prog} bulan ${tr.ll} turun ${Math.abs(tr.ch)}% dibanding ${tr.pl} (${tr.last} vs ${tr.prev}).`,s:"Telusuri penyebabnya dan jadwalkan ulang kegiatan."});
+   else if(tr.ch>=T.drop)items.push({lv:"ok",t:`${prog} bulan ${tr.ll} naik ${tr.ch}% dibanding ${tr.pl} (${tr.last} vs ${tr.prev}).`,s:""});
+   else items.push({lv:"ok",t:`${prog} relatif stabil: ${tr.last} pada ${tr.ll} vs ${tr.prev} pada ${tr.pl}.`,s:""});
+  }
+  const dC=stCounter();arr.forEach(d=>{const n=stClean(d.departemen);if(n&&stValidDept(n)&&!stIsHse(n))dC.add(n)});
+  const dTop=dC.entries().slice(0,3),nNH=arr.filter(d=>!stIsHse(d.departemen)).length;
+  if(dTop.length&&nNH>=10&&pct(dTop[0].n,nNH)>=T.dom)items.push({lv:"med",t:`${prog} didominasi ${dTop[0].label} (${pct(dTop[0].n,nNH)}% dari ${nNH}).`,s:"Tetapkan target minimal per departemen agar partisipasi merata."});
+  if(isAllRep&&ST_REPS.length){
+   const have=new Set();arr.forEach(d=>{const n=stClean(d.departemen);if(n&&stValidDept(n)&&!stIsHse(n))have.add(n.toLowerCase())});
+   const abs=ST_REPS.filter(r=>!have.has(r.toLowerCase()));
+   if(abs.length)items.push({lv:"med",t:`${abs.length} dari ${ST_REPS.length} departemen belum tercatat melaksanakan ${prog}: ${abs.slice(0,5).join(", ")}${abs.length>5?", dll.":""}.`,s:"Ingatkan PIC departemen terkait untuk memenuhi target bulanan."});
+   else items.push({lv:"ok",t:`Seluruh departemen (${ST_REPS.length}) tercatat melaksanakan ${prog}.`,s:""});
+  }
+  if(prog!=="Safety Talk"&&topAr.length&&arr.some(d=>stClean(d.area)!=="")){
+   const rows=topAr.map(a=>({a:a.label,haz:a.n,p:arr.filter(d=>stClean(d.area).toUpperCase().includes(a.label)).length}));
+   const kur=rows.filter(r=>r.p<r.haz);
+   items.push({lv:kur.length?"med":"ok",t:`Area hazard terbanyak vs ${prog}: ${rows.map(r=>`${r.a}: ${r.haz} hazard / ${r.p} ${prog.toLowerCase()}`).join("; ")}.`,s:kur.length?`Tambah frekuensi ${prog.toLowerCase()} di ${kur.map(r=>r.a).join(", ")}.`:""});
+  }
+  if(foc)items.push({lv:"info",t:foc.t,s:foc.s});
+  return{tiles,items};
+ };
+
+ const insp=pAna("Inspeksi",topKt.length?{t:`KTA berulang: ${jTop(topKt)}.`,s:"Masukkan poin ini ke checklist inspeksi wajib."}:null);
+ const obs=pAna("Observasi",topTt.length?{t:`TTA berulang: ${jTop(topTt)}.`,s:"Arahkan fokus pengamatan perilaku pada tindakan ini."}:null);
+ const mix=topTt.slice(0,2).concat(topKt.slice(0,2));
+ const st=pAna("Safety Talk",mix.length?{t:`Usulan tema Safety Talk: ${jTop(mix)}.`,s:"Pilih tema yang relevan dengan pekerjaan minggu ini."}:null);
+
+ const prio=[];
+ [["Hazard",hz],["Inspeksi",insp.items],["Observasi",obs.items],["Safety Talk",st.items]].forEach(g=>g[1].filter(x=>x.lv==="high").forEach(x=>prio.push(`<li><b>${esc(g[0])}:</b> ${esc(x.t)}</li>`)));
+ const card=(title,col,tiles,items)=>`<div class="st-acard" style="border-top:5px solid ${col}"><b style="color:${col};font-size:15px">${esc(title)}</b><div class="st-tiles">${tiles.map(t=>`<div class="st-tile"><b>${esc(t[1])}</b><span>${esc(t[0])}</span></div>`).join("")}</div>${items.map(it=>`<div class="st-aitem lv-${it.lv}"><b>${esc(it.t)}</b>${it.s?`<span class="st-saran">Saran: ${esc(it.s)}</span>`:""}</div>`).join("")}</div>`;
+
+ el.innerHTML=(prio.length?`<div class="st-prio"><b>Prioritas Tindakan</b><ul>${prio.slice(0,6).join("")}</ul></div>`:`<div class="st-prio ok"><b>Tidak ada temuan prioritas tinggi pada filter ini.</b></div>`)+
+  `<div class="st-agrid">${card("Hazard Report","#dc3545",[["Total",tot],["Closing Rate",clRate+"%"],["Terbuka",opArr.length],["Rata² Closing",avgCl===null?"-":avgCl+" hr"],["High Terbuka",hiOp.length]],hz)}${card("Inspeksi","#00a8cc",insp.tiles,insp.items)}${card("Observasi","#6f42c1",obs.tiles,obs.items)}${card("Safety Talk","#28a745",st.tiles,st.items)}</div>`;
+}
+
+async function stDownloadPpt(){
+ const btn=$("#st-ppt-btn");if(btn){btn.disabled=true;btn.textContent="Menyiapkan PPT..."}
+ try{
+  await stScript(ST_PPTX_JS);
+  const cards=Array.from(document.querySelectorAll("#st-body .st-card")).filter(c=>!c.hidden);
+  if(!cards.length)throw new Error("Grafik belum siap.");
+  const pptx=new PptxGenJS();pptx.defineLayout({name:"W169",width:13.33,height:7.5});pptx.layout="W169";
+  const cv=pptx.addSlide();cv.background={color:"0B2559"};
+  cv.addText("RESUME STATISTIK LAPORAN & KINERJA HSE",{x:1,y:2.3,w:"80%",h:1.4,align:"center",fontSize:30,bold:true,color:"FFFFFF"});
+  cv.addText("Dicetak pada: "+new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}),{x:1,y:3.8,w:"80%",h:.5,align:"center",fontSize:15,color:"B9C9EA"});
+
+  cards.forEach(card=>{
+   const title=(card.querySelector(".st-ctitle")?.innerText||"Grafik Statistik").trim();
+   const can=card.querySelector("canvas");if(!can)return;
+   const isBar=["stArea","stPic","stKta","stTta","stSapDept","stPicOpen","stTrend","stPelapor"].includes(can.id);
+   const cw=2400,ch=isBar?1600:1300,scv=document.createElement("canvas");scv.width=cw;scv.height=ch;
+   const ctx=scv.getContext("2d");ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cw,ch);
+   const bx=isBar?120:350,by=isBar?60:100,bw=isBar?2160:1700,bh=isBar?1480:1100;
+   const sc=Math.min(bw/can.width,bh/can.height),dw=can.width*sc,dh=can.height*sc;
+   ctx.drawImage(can,bx+(bw-dw)/2,by+(bh-dh)/2,dw,dh);
+   const sl=pptx.addSlide();sl.background={color:"F2F5FA"};
+   sl.addText(title,{x:.8,y:.4,w:"85%",h:.5,fontSize:20,bold:true,color:"0B2559"});
+   const cfg=isBar?{x:.8,y:1.1,w:11.7,h:6}:{x:2.66,y:1.2,w:8,h:5.6};
+   sl.addImage({data:scv.toDataURL("image/png",1),...cfg,sizing:{type:"contain",...cfg}});
+  });
+  await pptx.writeFile({fileName:`Resume_Statistik_HSE_${new Date().toISOString().slice(0,10).replace(/-/g,"")}.pptx`});
+ }catch(e){alert("Gagal membuat PowerPoint: "+e.message)}
+ finally{if(btn){btn.disabled=false;btn.textContent="Download PowerPoint"}}
+}
+let stRzT;addEventListener("resize",()=>{clearTimeout(stRzT);stRzT=setTimeout(()=>{if($("#st-root")&&!$("#st-body").hidden)stRenderAll()},350)});
+// ==================== AKHIR DASHBOARD STATISTIK ====================
 
 let galat="";
 async function kirimAntrian(){galat="";for(const j of Q()){try{const r=await post({action:"sahabatHazard",token:S.token,...j});
