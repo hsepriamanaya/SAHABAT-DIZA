@@ -1089,7 +1089,16 @@ async function cekHadir(){const k=sessionStorage.hadir;if(!k)return;sessionStora
  try{const r=await post({action:"sahabatEvtHadir",token:S.token,kode:k,lat,lon});if(r.auth===false){sessionStorage.hadir=k;return login()}
   shell("Kehadiran",`<div class="r r${r.success?"l":"h"}">${esc(r.message||"")}</div><a class=row style="margin-top:14px" onclick=menu()><span class=ti>${ic("home")}</span><div><b>Kembali ke beranda</b></div></a>`,"Beranda",1)
  }catch(e){shell("Kehadiran",`<div class="r rh">Tidak ada koneksi. Scan ulang setelah sinyal tersedia.</div>`,"Beranda",1)}}
-const AK="Kegiatan QR";function kegiatan(){HSE()?gabungan():stQr()}
+const AK="Kegiatan QR";
+function kegiatan(){
+ const T=(i,t,s,fn,v)=>`<a class="tile ${v}" onclick="${fn}"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`;
+ shell("Kegiatan QR",`<h3 class=sec style="margin-top:0">Pilih jenis kegiatan</h3>
+<div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+ ${T("clip","Inspeksi gabungan",HSE()?"Jadwalkan inspeksi, tampilkan QR & kelola temuan":"Lihat jadwal & scan kehadiran QR","gabungan()","a2")}
+ ${T("users","Safety talk QR","Buat sesi safety talk, tampilkan QR & rekap SAP","stQr()","a4")}
+</div>
+<p class=note>Pilih jenis kegiatan terlebih dahulu agar halaman langsung terbuka tanpa menunggu muat data. Saat sesi berlangsung, peserta cukup memindai QR menggunakan kamera HP.</p>`,AK,1);
+}
 let TP="gab",EV_DATA=[],EV_BUAT=false;const TN=()=>TP=="st"?"Safety talk QR":"Inspeksi gabungan";
 function gabungan(){TP="gab";evtList()}
 function stQr(){TP="st";evtList()}
@@ -1135,7 +1144,7 @@ function evtRender(){
   </a>`;
  }).join(""):"<p class=note style=margin-top:12px>Tidak ada jadwal yang sesuai dengan filter.</p>";
 }
-async function evtList(){shell(TN(),"<p class=note id=m0>Memuat...</p>",AK,1);
+async function evtList(){shell(TN(),"<p class=note id=m0>Memuat...</p>",AK,"kegiatan()");
  try{const r=await post({action:"sahabatEvtDaftar",token:S.token,tipe:TP});if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
   EV_DATA=r.data||[];EV_BUAT=!!r.buat;const st=TP=="st";
   const areas=Array.from(new Set(EV_DATA.map(x=>x.area).filter(Boolean))).sort();
@@ -1167,7 +1176,7 @@ ${st?`<p class=note style="margin-top:10px">Pemateri membuat sesi, menampilkan Q
  </div>
  <div class=ev-fbar><span id=ev-count></span><a class=lnk style="margin:0" onclick="evtList()">Segarkan</a></div>
 </div>
-<div id=ev-list></div>`,AK,1);
+<div id=ev-list></div>`,AK,"kegiatan()");
   evtRender();
  }catch(e){$("#m0").textContent="Gagal memuat: "+e.message}}
 function evtBaru(){const st=TP=="st",n=new Date(),t=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes());
