@@ -217,7 +217,7 @@ const p2=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
 const curMonthRange=()=>{const n=new Date();return{a:ymd(new Date(n.getFullYear(),n.getMonth(),1)),b:ymd(new Date(n.getFullYear(),n.getMonth()+1,0))}};
 const opt=(a,t="Pilih")=>`<option value="">${t}</option>`+a.map(x=>`<option>${esc(x)}</option>`).join("");
-const nd=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,""),cd=(a,b)=>{a=nd(a);b=nd(b);return!!a&&!!b&&(a.indexOf(b)==0||b.indexOf(a)==0)};
+const nd=s=>String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,""),cd=(a,b)=>{a=nd(a);b=nd(b);if(a==="SUPPLYCHAINMANAGEMENT")a="PLANTMAINTENANCELOGISTIC";if(b==="SUPPLYCHAINMANAGEMENT")b="PLANTMAINTENANCELOGISTIC";return!!a&&!!b&&(a.indexOf(b)==0||b.indexOf(a)==0)};
 const HSE=()=>cd("HSE",(S.profil||{}).dept);
 const DEV=()=>!!((S.profil||{}).isDev||String((S.profil||{}).nik||"").replace(/[^0-9]/g,"")===DEV_NIK_CLIENT);
 const tickUI=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
@@ -941,7 +941,7 @@ const DP=DEPT_BASE.map(x=>x==="HRGA"?"HRGA & Security":x);
 const DA=["ENGINEERING","PRODUKSI","SHE"],AMM="PT. ANTAREJA MAHADA MAKMUR",ST=["Open","Progress","Closed"],N5=[1,2,3,4,5];
 const IUP=["PT. DIZAMATRA POWERINDO","PT. PRIAMANAYA ENERGI","PT. PRIAMANAYA ENERGI (PLTU)","PT. ASTA MAHARANITA"];
 const v=k=>$("#f_"+k)?.value||"",AR=n=>S.masters.area.filter(a=>n!="safetytalk"||a!="DISPOSAL"),opts=x=>typeof x.op=="function"?x.op():x.op;
-const DEPT=(d)=>({k:"dept",l:"Departemen",t:"sel",op:d,d:()=>d.find(x=>cd(x,S.profil.dept))||""});
+const DEPT=(d)=>({k:"dept",l:"Departemen",t:"sel",op:d,d:()=>{const pd=nd(S.profil.dept)==="SUPPLYCHAINMANAGEMENT"?"Plant Maintenance & Logistic":S.profil.dept;return d.find(x=>cd(x,pd))||""}});
 const TTD={k:"ttd",l:"Tanda tangan",t:"ttd"};
 const FORMS={
 hazard:{t:"Hazard report",f:[DEPT(D10),{k:"tanggal",l:"Tanggal kejadian",t:"date"},{k:"jam",l:"Waktu kejadian",t:"time"},{k:"area",l:"Area kerja",t:"sel",op:()=>AR("hazard")},{k:"lokasi",l:"Detail lokasi kejadian"},
