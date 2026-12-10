@@ -1672,7 +1672,7 @@ async function devRenderApr(){
     <div class=w><label>PIC yang closing-nya wajib disetujui pelapor: nama perusahaan atau departemen (pisahkan koma)<textarea id=apr-waj oninput="chipSync('apr-chips','apr-waj')">${esc(r2.deptWajib||"")}</textarea></label>
      <small style="display:block;margin:6px 0 4px;color:var(--mut)">Ketuk untuk menambah/mencabut:</small>
      <div id=apr-chips class=apr-chips></div></div>
-    <div class=w><label>Pelapor yang menerima approval: departemen pelapor (pisahkan koma; <b>kosongkan = semua pelapor</b>)<textarea id=apr-pel oninput="chipSync('apr-chips2','apr-pel')" style="min-height:56px">${esc(r2.pelaporDept||"")}</textarea></label>
+    <div class=w><label>Pelapor yang menerima approval: departemen pelapor (pisahkan koma; kosongkan = semua pelapor)<textarea id=apr-pel oninput="chipSync('apr-chips2','apr-pel')" style="min-height:56px">${esc(r2.pelaporDept||"")}</textarea></label>
      <small style="display:block;margin:6px 0 4px;color:var(--mut)">Pelapor di luar departemen terpilih, atau akun yang ditandai "tidak menerima approval" di tab Akun, tidak diminta approval: closing PIC langsung Closed.</small>
      <div id=apr-chips2 class=apr-chips></div></div>
     <div class=w><button class="go sm-btn">Simpan Aturan Approval</button></div>
