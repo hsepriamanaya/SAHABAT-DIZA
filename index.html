@@ -50,10 +50,10 @@ a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{co
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(18,183,106,.55)}70%{box-shadow:0 0 0 7px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
 
 /* Step-by-Step Process Modal */
-.proc-ov{position:fixed;inset:0;z-index:9990;background:rgba(9,24,58,.46);backdrop-filter:blur(5px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
+.proc-ov{position:fixed;inset:0;z-index:9990;background:rgba(9,24,58,.55);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
 .proc-ov.on{opacity:1;pointer-events:auto}
-.proc-box{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 22px;text-align:center;box-shadow:var(--sh-lg);transform:scale(.95) translateY(6px);transition:transform .24s var(--ease)}
-.proc-ov.on .proc-box{transform:scale(1) translateY(0)}
+.proc-box{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 22px;text-align:center;box-shadow:var(--sh-lg);opacity:0;transition:opacity .2s var(--ease)}
+.proc-ov.on .proc-box{opacity:1}
 .proc-step{display:inline-block;font-size:11.5px;font-weight:700;color:var(--blue);background:#E8EFFD;padding:3px 10px;border-radius:99px;margin:10px 0 6px}
 .proc-title{font-size:16px;font-weight:700;color:var(--ink)}
 .proc-sub{font-size:13px;color:var(--mut);margin-top:4px;min-height:19px}
@@ -512,12 +512,13 @@ ${HSE()?"":`<h3 class=sec>Capaian SAP bulan ini</h3><div class=fcard id=cap-home
 
 function waNum(s){let d=String(s||"").replace(/[^0-9]/g,"");if(d.length<8)return"";return d.startsWith("0")?"62"+d.slice(1):d.startsWith("8")?"62"+d:d}
 async function refreshKontak(){
- procShow("Sinkronisasi","Memperbarui daftar kontak darurat...","Mengambil nomor terbaru dari server");
+ const a=$("#kt-ref");if(a&&a.dataset.b)return;
+ if(a){a.dataset.b=1;a.innerHTML='<span class="spin" style="width:12px;height:12px;display:inline-block;vertical-align:-2px;margin-right:6px"></span>Memperbarui...'}
  try{
   const m=await post({action:"sahabatMasters",token:S.token});
   if(m.success){S.masters=m.data;S.mt=Date.now();save();kontak();toast("Daftar kontak darurat diperbarui","ok")}
  }catch(e){toast("Gagal menyegarkan kontak: "+e.message,"err")}
- finally{procHide()}
+ finally{const b=$("#kt-ref");if(b){delete b.dataset.b;b.textContent="Segarkan daftar kontak"}}
 }
 function kontak(){
  const K=S.masters.kontak||[];
@@ -525,7 +526,7 @@ function kontak(){
   const tel=String(k[1]||"").replace(/[^0-9+]/g,""),wa=waNum(k[1]),pesan=encodeURIComponent(`Halo ${k[0]||"Tim Darurat"}, saya ${S.profil?.nama||""} ingin melaporkan kondisi darurat.`);
   return `<div class=sos-card><b>${esc(k[0]||"-")}</b><small>${esc(k[1]||"")}${k[2]?" · "+esc(k[2]):""}</small><div class=sos-acts style="${wa?"":"grid-template-columns:1fr"}">${wa?`<a class="sos-btn sos-wa" href="https://wa.me/${wa}?text=${pesan}" target=_blank rel=noopener>${ic("wa")}Chat WhatsApp</a>`:""}<a class="sos-btn sos-call" href="tel:${esc(tel)}">${ic("phone")}Telepon</a></div></div>`;
  }).join("");
- shell("Emergency call",`${K.length?cards:`<p class=note>Belum ada kontak darurat. Admin HSE mengisinya di tab KONTAK DARURAT pada Google Sheets.</p>`}<p class=note><a class=lnk style="margin:0" onclick="refreshKontak()">Segarkan daftar kontak</a></p>`,"Emergency call",1);
+ shell("Emergency call",`${K.length?cards:`<p class=note>Belum ada kontak darurat. Admin HSE mengisinya di tab KONTAK DARURAT pada Google Sheets.</p>`}<p class=note><a class=lnk id=kt-ref style="margin:0" onclick="refreshKontak()">Segarkan daftar kontak</a></p>`,"Emergency call",1);
 }
 
 async function temuan(d){
