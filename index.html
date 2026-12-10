@@ -93,6 +93,19 @@ a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{co
 .tile:hover,.row:hover{transform:translateY(-2px);box-shadow:var(--sh-md);border-color:#C4D2EA}
 .tile:active,.row:active,.cd:active{transform:scale(.985)}
 .tile b{margin-top:8px;font-size:15px}
+.tile.cp{flex-direction:row;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;min-width:0}
+.tile.cp .ti{width:38px;height:38px;border-radius:12px;flex:none}
+.tile.cp b{margin-top:0;font-size:14px;line-height:1.2;display:block}
+.tile.cp small{display:block;font-size:11.5px;line-height:1.25;margin-top:1px}
+.tile.cp>div{min-width:0}
+.tiles.cp{gap:10px}
+.hero.cm{padding:14px 16px;border-radius:18px}.hero.cm h2{font-size:18px;margin:1px 0 0}.hero.cm p{font-size:12.5px;margin-top:1px}
+.nudge{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:12px;background:#FFF8E6;border:1px solid #F3DCA0;color:#7A4B00;font-size:12.5px;font-weight:600;cursor:pointer}
+.nudge svg{width:16px;height:16px;flex:none}
+.hm{display:grid;gap:12px;margin-top:14px}
+@media(min-width:900px){.tiles.cp{grid-template-columns:repeat(4,1fr)}.hm.two{grid-template-columns:1.1fr 1fr;align-items:start}.hm>.do{display:block}}
+.scan-torch{position:absolute;right:12px;top:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(9,24,58,.55);color:#fff;display:grid;place-items:center;padding:0;min-height:0}
+.scan-torch.on{background:#F5B83D;color:#3A2A00}.scan-torch svg{width:20px;height:20px}
 .ti{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--tl);color:#0B8F83}
 .a1 .ti{background:#FEECEA;color:var(--red)}.a2 .ti{background:#E8EFFD;color:var(--blue)}.a3 .ti{background:#FFF3DC;color:#B26A00}.a4 .ti{background:var(--tl)}
 .list{display:grid;gap:10px}.row{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh-sm);transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s}.row div{flex:1}.row b{display:block}.row.off{opacity:.55;pointer-events:none}
@@ -346,7 +359,7 @@ function loadScript(url){
  return LOADS[url];
 }
 
-const IC={mail:"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",check:"M20 6 9 17l-5-5",home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6",scan:"M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M7 12h10",wa:"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",dev:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"};
+const IC={menu:"M4 6h16M4 12h16M4 18h16",bolt:"M13 2 3 14h9l-1 8 10-12h-9l1-8z",mail:"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",check:"M20 6 9 17l-5-5",home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6",scan:"M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M7 12h10",wa:"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",dev:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"};
 const ic=n=>`<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="${IC[n]}"/></svg>`;
 
 let SCAN_STREAM=null,SCAN_RAF=0,SCAN_TRACK=null,SCAN_TORCH=false;
@@ -364,10 +377,10 @@ function shell(judul,isi,aktif,balik){
  const G=[
   ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["scan","Scan QR","bukaScan()"],["inbox","Temuan departemen","temuan()"],["check","Approval saya","approvalSaya()"],["clip","Monitoring PICA","picaMon()"],["bar","Statistik","statistik()"],...(HSE()?[]:[["chart","Capaian SAP saya","capaian()"]])]],
   ...(DEV()?[["Administrasi Sistem",[["dev","Mode Developer","bukaDev()"]]]]:[]),
-  ["Tautan",[["link","Follow up","",f]]]
+  ["Lainnya",[["link","Follow up","",f],["mail","Email notifikasi","emailForm()"]]]
  ];
  const it=n=>`<a class="${n[1]==aktif?"on":""}" data-nav="${n[1]}" ${n[3]?`href="${esc(n[3])}" target=_blank rel=noopener`:`onclick="${n[2]}"`}>${ic(n[0])}${n[1]}${n[0]=="inbox"?`<i class=tb>${esc(curBadge)}</i>`:""}${n[0]=="check"?`<i class="tb tb2">${esc(curBadge2)}</i>`:""}</a>`;
- const tabs=[["home","Beranda","Beranda","menu()"],["scan","Scan QR","Scan QR","bukaScan()"],["inbox","Temuan departemen","Temuan","temuan()"],["phone","Emergency call","Darurat","kontak()","st"]];
+ const tabs=[["home","Beranda","Beranda","menu()"],["scan","Scan QR","Scan QR","bukaScan()"],["inbox","Temuan departemen","Temuan","temuan()"],["menu","Menu","Menu","lainnya()"],["phone","Emergency call","Darurat","kontak()","st"]];
  const existingApp=$("#app .app");
  if(existingApp){
   existingApp.querySelectorAll(".side nav a[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===aktif));
@@ -383,7 +396,7 @@ function shell(judul,isi,aktif,balik){
  }else{
   $("#app").innerHTML=`<div class=app><aside class=side><div class=brand><span class=logo>S</span><div><b>SAHABAT</b><small>Priamanaya Group</small></div></div><nav>${G.map(x=>`<small class=gh>${x[0]}</small>`+x[1].map(it).join("")).join("")}</nav><a class="sosl${aktif=="Emergency call"?" on":""}" onclick=kontak()>${ic("phone")}Emergency call</a><a class=out onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}Keluar</a></aside>
 <div class=main><header class=top>${balik?`<a class=bk onclick="${balik===1?'menu()':balik}">${ic("back")}</a>`:`<span class=logo>S</span>`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span><a class=outm title="Keluar" onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}</a></header><main class="page page-enter">${isi}</main></div>
-<nav class=tabs>${tabs.map(n=>`<a data-nav="${n[1]}" class="${n[4]||""} ${n[1]==aktif?"on":""}" onclick="${n[3]}">${ic(n[0])}<span>${n[2]}</span>${n[0]=="inbox"?`<i class=tb>${esc(curBadge)}</i>`:""}</a>`).join("")}</nav></div>`;
+<nav class=tabs>${tabs.map(n=>`<a data-nav="${n[1]}" class="${n[4]||""} ${n[1]==aktif?"on":""}" onclick="${n[3]}">${ic(n[0])}<span>${n[2]}</span>${n[0]=="inbox"?`<i class=tb>${esc(curBadge)}</i>`:""}${n[0]=="menu"?`<i class="tb tb2">${esc(curBadge2)}</i>`:""}</a>`).join("")}</nav></div>`;
  }
  scrollTo(0,0);
 }
@@ -500,16 +513,12 @@ function ringkas(){
  e.innerHTML=`<div class=grid style="grid-template-columns:repeat(4,1fr);text-align:center"><div><div class=big>${S.tot??L.length}</div><small>Terbuka</small></div><div><div class=big style="color:var(--red)">${n(/high/i)}</div><small>HIGH</small></div><div><div class=big style="color:var(--amb)">${n(/med/i)}</div><small>MEDIUM</small></div><div><div class=big style="color:var(--grn)">${n(/low/i)}</div><small>LOW</small></div></div><small style="display:block;margin-top:10px">Departemen: ${esc(S.dpt||"-")} · buka menu <b>Temuan departemen</b> di samping untuk menindaklanjuti</small>`;
 }
 
-function menu(){const c=S.masters.cfg||{},f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER,P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
- const T=(k,i,t,s,v)=>`<a class="tile ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`,
- R=(i,t,s,x)=>`<a class=row ${x}><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${s}</small></div></a>`;
- shell("Beranda",`<section class=hero><small>${sapa}</small><h2>${esc(P.nama)} ${DEV()?`<span class="dev-badge">DEVELOPER</span>`:""}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
-${DEV()?`<div class=mo style="margin-top:12px">${R("dev","Mode Developer","Form Builder, Email PIC, Approval, Akun & Data Karyawan",'onclick="bukaDev()" style="border-color:#818CF8;background:linear-gradient(135deg,#EEF2FF,#F0F9FF)"')}</div>`:""}
-<div id=apr-alert></div>${P.email?"":`<a class="fcard" onclick="emailForm()" style="display:block;margin-top:12px;border-left:4px solid var(--amb);cursor:pointer"><b>Lengkapi email Anda</b><br><small>Agar temuan departemen langsung masuk ke email Anda, bukan hanya ke email PIC bersama.</small></a>`}<div class="mo list" style="margin-top:12px">${R("qr","Kegiatan QR","Jadwal inspeksi gabungan & safety talk QR",'onclick="kegiatan()"')}${R("check","Approval saya","Setujui atau tolak closing temuan yang Anda laporkan",'onclick="approvalSaya()"')}${R("clip","Monitoring PICA","Pantau tindak lanjut temuan inspeksi gabungan",'onclick="picaMon()"')}${R("mail","Email notifikasi",P.email?esc(P.email)+(P.notif===false?" (notifikasi mati)":""):"Belum diisi. Ketuk untuk menerima notifikasi temuan langsung",'onclick="emailForm()"')}</div>
-${HSE()?"":`<h3 class=sec>Capaian SAP bulan ini</h3><div class=fcard id=cap-home>${skelCap()}</div>`}
-<h3 class=sec>Buat laporan</h3><div class=tiles>${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Observasi pekerjaan","a3")}${T("safetytalk","users","Safety talk/P5M","Kehadiran dan materi","a4")}</div>
-<div class=mo><h3 class=sec>Pantau & Tautan</h3><div class=list>${HSE()?"":R("chart","Capaian SAP saya","Cek capaian berdasarkan tanggal yang ditentukan",'onclick="capaian()"')}${R("bar","Statistik","Dashboard statistik SAP & Hazard Report",'onclick="statistik()"')}${R("link","Follow up Hazard Tracker","Buka portal seluruh temuan",`href="${esc(f)}" target=_blank rel=noopener`)}</div></div>
-<div class=do><h3 class=sec>Status temuan departemen</h3><div class=fcard id=rs></div></div>
+function menu(){const P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
+ const T=(k,i,t,sub,v)=>`<a class="tile cp ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
+ shell("Beranda",`<section class="hero cm"><small>${sapa}</small><h2>${esc(P.nama)} ${DEV()?`<span class="dev-badge">DEVELOPER</span>`:""}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
+<div id=apr-alert></div>${P.email||S.emx?"":`<a class=nudge onclick="emailForm()">${ic("mail")}<span>Lengkapi email Anda agar temuan departemen langsung masuk ke email Anda</span></a>`}
+<h3 class=sec>Buat laporan</h3><div class="tiles cp">${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Pekerjaan","a3")}${T("safetytalk","users","Safety talk/P5M","Hadir & materi","a4")}</div>
+<div class="hm ${HSE()?"":"two"}">${HSE()?"":`<div><h3 class=sec style="margin-top:0">Capaian SAP bulan ini</h3><div class=fcard id=cap-home>${skelCap()}</div></div>`}<div class=do><h3 class=sec style="margin-top:0">Status temuan departemen</h3><div class=fcard id=rs></div></div></div>
 <p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(!HSE())loadCapHome(false);
  ringkas();aprPoll();
@@ -517,6 +526,25 @@ ${HSE()?"":`<h3 class=sec>Capaian SAP bulan ini</h3><div class=fcard id=cap-home
  Date.now()-(S.tt||0)>3e5&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""},{quiet:true}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
  Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token},{quiet:true}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();if(m.profil)S.profil=Object.assign(S.profil||{},m.profil);save()}}).catch(()=>{})}
 
+// Tab "Menu": semua fitur di luar pelaporan, dikelompokkan supaya Beranda tetap ringkas
+function lainnya(){
+ const c=S.masters.cfg||{},f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER,P=S.profil||{};
+ const I=(i,t,sub,x,bd)=>`<a class="tile cp" ${x}><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${sub}</small></div>${bd?`<i class="tb tb2">${esc(S.apr||"")}</i>`:""}</a>`;
+ shell("Menu",`<h3 class=sec style="margin-top:0">Fitur</h3><div class="tiles cp">
+ ${I("check","Approval saya","Closing temuan Anda",'onclick="approvalSaya()"',1)}
+ ${I("qr","Kegiatan QR","Inspeksi gabungan & safety talk",'onclick="kegiatan()"')}
+ ${I("clip","Monitoring PICA","Tindak lanjut temuan",'onclick="picaMon()"')}
+ ${I("bar","Statistik","SAP & Hazard Report",'onclick="statistik()"')}
+ ${HSE()?"":I("chart","Capaian SAP saya","Pilih periode",'onclick="capaian()"')}
+ </div>
+ <h3 class=sec>Akun & tautan</h3><div class="tiles cp">
+ ${I("mail","Email notifikasi",P.email?esc(P.email):"Belum diisi",'onclick="emailForm()"')}
+ ${I("link","Follow up","Hazard Tracker",`href="${esc(f)}" target=_blank rel=noopener`)}
+ ${DEV()?I("dev","Mode Developer","Pengaturan sistem",'onclick="bukaDev()"'):""}
+ ${I("out","Keluar","Akhiri sesi",`onclick="if(confirm('Keluar dari akun?'))keluar()"`)}
+ </div>`,"Menu");
+ aprPoll();
+}
 function emailForm(){
  const P=S.profil||{};
  shell("Email notifikasi",`<div class=fcard><p class=note>Email ini menerima langsung notifikasi temuan Hazard Report dan pengingat target perbaikan untuk departemen Anda (${esc(P.dept||"-")}). Email hanya terlihat oleh Anda dan admin HSE.</p>
@@ -635,12 +663,13 @@ function onQrFound(raw){
  sessionStorage.hadir=kode;cekHadir();
 }
 function bukaScan(balik){
- shell("Scan QR Kehadiran",`<div class=fcard style="text-align:center"><div class=scan-wrap><video id=sc-v playsinline muted></video><div class=scan-frame><i></i></div></div><p id=sc-msg class=note style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px"><span class="spin"></span><span>Mengaktifkan kamera...</span></p><div style="display:grid;gap:8px;margin-top:14px;max-width:440px;margin-left:auto;margin-right:auto"><button type=button id=sc-torch class=ghost hidden onclick="toggleTorch()">Nyalakan Senter</button><button type=button class=s onclick="$('#sc-file').click()">Scan dari Foto / Galeri</button><input type=file id=sc-file accept="image/*" capture="environment" hidden onchange="scanFile(this)"></div></div><p class=note style="text-align:center">Arahkan kotak pemindai ke QR Code Inspeksi Gabungan atau Safety Talk yang ditampilkan penyelenggara.</p>`,"Scan QR",balik||1);
+ shell("Scan QR Kehadiran",`<div class=fcard style="text-align:center"><div class=scan-wrap><video id=sc-v playsinline muted></video><div class=scan-frame><i></i></div><button type=button id=sc-torch class=scan-torch hidden onclick="toggleTorch()" aria-label="Senter">${ic("bolt")}</button></div><p id=sc-msg class=note style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px"><span class="spin"></span><span>Mengaktifkan kamera...</span></p><div id=sc-alt hidden style="margin-top:10px"><button type=button class=s onclick="$('#sc-file').click()">Foto QR Code</button><input type=file id=sc-file accept="image/*" capture="environment" hidden onchange="scanFile(this)"></div></div><p class=note style="text-align:center">Arahkan kamera ke QR Code Inspeksi Gabungan atau Safety Talk. Kehadiran tercatat otomatis.</p>`,
+ "Scan QR",balik||1);
  startScan();
 }
 async function toggleTorch(){
  if(!SCAN_TRACK)return;
- try{SCAN_TORCH=!SCAN_TORCH;await SCAN_TRACK.applyConstraints({advanced:[{torch:SCAN_TORCH}]});const b=$("#sc-torch");if(b)b.textContent=SCAN_TORCH?"Matikan Senter":"Nyalakan Senter"}
+ try{SCAN_TORCH=!SCAN_TORCH;await SCAN_TRACK.applyConstraints({advanced:[{torch:SCAN_TORCH}]});const b=$("#sc-torch");if(b)b.classList.toggle("on",SCAN_TORCH)}
  catch(e){SCAN_TORCH=false}
 }
 async function startScan(){
@@ -665,7 +694,7 @@ async function startScan(){
    SCAN_RAF=requestAnimationFrame(tick);
   };
   SCAN_RAF=requestAnimationFrame(tick);
- }catch(e){if(st)st.textContent="Kamera langsung tidak tersedia ("+(e.message||"izin ditolak")+"). Gunakan tombol 'Scan dari Foto / Galeri' di bawah."}
+ }catch(e){if(st)st.textContent="Kamera tidak tersedia ("+(e.message||"izin ditolak")+"). Izinkan akses kamera, atau foto QR Code di bawah.";const alt=$("#sc-alt");if(alt)alt.hidden=false}
 }
 async function scanFile(inp){
  const f=inp.files?.[0];if(!f)return;
