@@ -1601,9 +1601,12 @@ async function devRenderApr(){
    <form class=grid style="margin-top:10px" onsubmit="devSaveAprCfg(event)">
     <label>Status Sistem Approval<select id=apr-akt><option value="1" ${r2.aktif?"selected":""}>Aktif (Wajib Approval Pelapor)</option><option value="0" ${!r2.aktif?"selected":""}>Nonaktif (Langsung Closed)</option></select></label>
     <label>Cadangan bila pelapor belum punya akun: departemen penyetuju (email dari DATA EMAIL PIC, pisahkan koma jika >1)<input id=apr-pen value="${esc(r2.deptPenyetuju||"")}"></label>
-    <div class=w><label>PIC yang closing-nya wajib disetujui pelapor: nama perusahaan atau departemen (pisahkan koma)<textarea id=apr-waj oninput="aprChipSync()">${esc(r2.deptWajib||"")}</textarea></label>
+    <div class=w><label>PIC yang closing-nya wajib disetujui pelapor: nama perusahaan atau departemen (pisahkan koma)<textarea id=apr-waj oninput="chipSync('apr-chips','apr-waj')">${esc(r2.deptWajib||"")}</textarea></label>
      <small style="display:block;margin:6px 0 4px;color:var(--mut)">Ketuk untuk menambah/mencabut:</small>
      <div id=apr-chips class=apr-chips></div></div>
+    <div class=w><label>Pelapor yang menerima approval: departemen pelapor (pisahkan koma; <b>kosongkan = semua pelapor</b>)<textarea id=apr-pel oninput="chipSync('apr-chips2','apr-pel')" style="min-height:56px">${esc(r2.pelaporDept||"")}</textarea></label>
+     <small style="display:block;margin:6px 0 4px;color:var(--mut)">Pelapor di luar departemen terpilih, atau akun yang ditandai "tidak menerima approval" di tab Akun, tidak diminta approval: closing PIC langsung Closed.</small>
+     <div id=apr-chips2 class=apr-chips></div></div>
     <div class=w><button class="go sm-btn">Simpan Aturan Approval</button></div>
    </form>
   </div>
@@ -1637,29 +1640,33 @@ async function devRenderApr(){
   aprChipRender();
  }catch(e){B.innerHTML=`<p class=note>Gagal memuat data approval: ${esc(e.message)}</p>`}
 }
-function aprDaftar(){return ($("#apr-waj")?.value||"").split(",").map(s=>s.trim()).filter(Boolean)}
-function aprChipSync(){
- const cur=new Set(aprDaftar().map(s=>s.toUpperCase()));
- document.querySelectorAll("#apr-chips .apr-chip").forEach(c=>c.classList.toggle("on",cur.has(c.dataset.v.toUpperCase())));
+function chipList(ta){return ($("#"+ta)?.value||"").split(",").map(s=>s.trim()).filter(Boolean)}
+function chipSync(box,ta){
+ const cur=new Set(chipList(ta).map(s=>s.toUpperCase()));
+ document.querySelectorAll("#"+box+" .apr-chip").forEach(c=>c.classList.toggle("on",cur.has(c.dataset.v.toUpperCase())));
 }
-function aprChipToggle(v){
- const ta=$("#apr-waj"),L=aprDaftar(),i=L.findIndex(x=>x.toUpperCase()===v.toUpperCase());
+function chipToggle(box,ta,v){
+ const el=$("#"+ta),L=chipList(ta),i=L.findIndex(x=>x.toUpperCase()===v.toUpperCase());
  if(i>=0)L.splice(i,1);else L.push(v);
- ta.value=L.join(", ");aprChipSync();
+ el.value=L.join(", ");chipSync(box,ta);
+}
+function chipRender(box,ta,opsi){
+ const el=$("#"+box);if(!el)return;
+ const ada=new Set(opsi.map(x=>x[0].toUpperCase())),lain=chipList(ta).filter(x=>!ada.has(x.toUpperCase()));
+ const chip=(v,k)=>`<button type=button class="apr-chip" data-v="${esc(v)}" onclick="chipToggle('${box}','${ta}',this.dataset.v)" title="${k}">${esc(v)}</button>`;
+ el.innerHTML=[...opsi.map(x=>chip(x[0],x[1])),...lain.map(v=>chip(v,"Dari pengaturan"))].join("");
+ chipSync(box,ta);
 }
 function aprChipRender(){
- const box=$("#apr-chips");if(!box)return;
- const m=S.masters||{},kontraktor=(m.perusahaan||[]).filter(p=>!PIC_INT.test(p)),dep=[...(m.dept||[])].sort((a,b)=>a.localeCompare(b));
- const ada=new Set([...kontraktor,...dep].map(x=>x.toUpperCase())),lain=aprDaftar().filter(x=>!ada.has(x.toUpperCase()));
- const chip=(v,k)=>`<button type=button class="apr-chip" data-v="${esc(v)}" onclick="aprChipToggle(this.dataset.v)" title="${k}">${esc(v)}</button>`;
- box.innerHTML=[...kontraktor.map(v=>chip(v,"Perusahaan")),...dep.map(v=>chip(v,"Departemen")),...lain.map(v=>chip(v,"Dari pengaturan"))].join("");
- aprChipSync();
+ const m=S.masters||{},dep=[...(m.dept||[])].sort((a,b)=>a.localeCompare(b));
+ chipRender("apr-chips","apr-waj",[...(m.perusahaan||[]).filter(p=>!PIC_INT.test(p)).map(v=>[v,"Perusahaan"]),...dep.map(v=>[v,"Departemen"])]);
+ chipRender("apr-chips2","apr-pel",dep.map(v=>[v,"Departemen"]));
 }
 async function devSaveAprCfg(e){
  e.preventDefault();
  procShow("Menyimpan","Memperbarui aturan approval...","");
  try{
-  const r=await post({action:"devSaveApprovalConfig",token:S.token,aktif:$("#apr-akt").value==="1",deptPenyetuju:$("#apr-pen").value,deptWajib:$("#apr-waj").value});
+  const r=await post({action:"devSaveApprovalConfig",token:S.token,aktif:$("#apr-akt").value==="1",deptPenyetuju:$("#apr-pen").value,deptWajib:$("#apr-waj").value,pelaporDept:$("#apr-pel").value});
   procHide();if(!r.success)throw new Error(r.message);
   toast(r.message,"ok");
  }catch(err){procHide();toast("Gagal: "+err.message,"err")}
@@ -1719,12 +1726,13 @@ function devFilterAkun(){
   const ok=x.status==="Disetujui";
   return `<div class="dev-card" id="ak-c-${idx}" style="border-left:4px solid ${ok?"var(--grn)":"var(--amb)"}">
    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
-    <div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)} (${esc(x.jabatan)})</small><br><small>Email: ${x.email?esc(x.email)+(x.notif?"":" (notifikasi mati)"):"<i>belum diisi</i>"}</small></div>
+    <div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)} (${esc(x.jabatan)})</small><br><small>Email: ${x.email?esc(x.email)+(x.notif?"":" (notifikasi mati)"):"<i>belum diisi</i>"} · Approval closing: <b style="color:${x.apr===false?"var(--red,#C0392B)":"var(--grn)"}">${x.apr===false?"tidak menerima":"menerima"}</b></small></div>
     <span class="ev-pill ${ok?"ev-p-Selesai":"ev-p-Terjadwal"}">${esc(x.status||"-")}</span>
    </div>
    <div class=dev-acts>
     ${!ok?`<button type=button class="grnb sm-btn" onclick="devAkunActIdx(${idx},'status','Disetujui')">✔ Setujui Akun</button>`:`<button type=button class="warnb sm-btn" onclick="devAkunActIdx(${idx},'status','Nonaktif')">Nonaktifkan</button>`}
     <button type=button class="ghost sm-btn" onclick="devAkunActIdx(${idx},'email')">Ubah Email</button>
+    <button type=button class="ghost sm-btn" onclick="devAkunActIdx(${idx},'approval')">${x.apr===false?"Aktifkan Approval":"Matikan Approval"}</button>
     <button type=button class="ghost sm-btn" onclick="devAkunActIdx(${idx},'resetPin')">Reset PIN</button>
     <button type=button class="danb sm-btn" onclick="devAkunActIdx(${idx},'hapus')">Hapus</button>
    </div>
@@ -1744,14 +1752,14 @@ async function devAkunActIdx(idx,aksi,status){
  }else if(aksi==="hapus"){
   if(!confirm("Hapus akun "+item.nama+" ("+item.nik+") secara permanen?"))return;
  }
- const lbl=aksi==="email"?"Menyimpan email...":aksi==="hapus"?"Menghapus...":aksi==="resetPin"?"Mereset PIN...":status==="Disetujui"?"Menyetujui...":"Menonaktifkan...";
+ const lbl=aksi==="approval"?"Menyimpan pengaturan...":aksi==="email"?"Menyimpan email...":aksi==="hapus"?"Menghapus...":aksi==="resetPin"?"Mereset PIN...":status==="Disetujui"?"Menyetujui...":"Menonaktifkan...";
  const done=busy($("#ak-c-"+idx),lbl);
  try{
-  const r=await post({action:"devUpdateAkun",token:S.token,nik:item.nik,aksi,status,pinBaru,email:emailBaru,notif:item.notif!==false});
+  const r=await post({action:"devUpdateAkun",token:S.token,nik:item.nik,aksi,status,pinBaru,email:emailBaru,notif:item.notif!==false,terima:item.apr===false});
   if(!r.success)throw new Error(r.message);
   toast(r.message,"ok");
   if(r.hapus)DEV_AKUN.splice(idx,1);
-  else{if(r.status)item.status=r.status;if(aksi==="email"){item.email=r.email;item.notif=r.notif}DEV_AKUN_FLASH=idx}
+  else{if(r.status)item.status=r.status;if(aksi==="email"){item.email=r.email;item.notif=r.notif}if(aksi==="approval")item.apr=r.aprDEV_AKUN_FLASH=idx}
   devAkunSum();devFilterAkun();
  }catch(err){done();toast("Gagal: "+err.message,"err")}
 }
