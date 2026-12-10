@@ -1484,24 +1484,79 @@ async function devRenderPic(){
   </div>`;
  }catch(e){B.innerHTML=`<p class=note>Gagal memuat data Email PIC: ${esc(e.message)}</p>`}
 }
+const PIC_INT=/DIZAMATRA|PRIAMANAYA|ASTA MAHARANITA/i;
+function emOk(e){return /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(String(e||"").trim())}
 function devEditPic(idx){
  const item=idx>=0?DEV_PICS[idx]:{row:0,perusahaan:"",departemen:"",emails:[]};
+ const pers=[...new Set([...(S.masters.perusahaan||[]),item.perusahaan].filter(Boolean))];
+ const depts=[...(S.masters.dept||[])].sort((a,b)=>a.localeCompare(b));
+ if(item.departemen&&!depts.some(d=>d.toLowerCase()===item.departemen.toLowerCase()))depts.push(item.departemen);
  $("#dev-pic-form").innerHTML=`<form class=tm style="margin-top:12px" onsubmit="devSavePic(event,${item.row})">
   <b>${item.row?"Edit Penerima Email PIC":"Tambah Penerima Email PIC Baru"}</b>
   <div class=grid>
-   <label>Perusahaan<input id=dp-per required list=dl-per value="${esc(item.perusahaan)}"></label>
-   <label>Departemen (kosongkan jika untuk semua dept kontraktor)<input id=dp-dep value="${esc(item.departemen)}"></label>
+   <label>Perusahaan<select id=dp-per required onchange="devPicSync()"><option value="">Pilih perusahaan...</option>${pers.map(p=>`<option value="${esc(p)}" ${p===item.perusahaan?"selected":""}>${esc(p)}</option>`).join("")}</select></label>
+   <label>Departemen <small id=dp-dephint style="font-weight:500;color:var(--mut)"></small><select id=dp-dep onchange="devPicKar()"><option value="">(Kosong)</option>${depts.map(d=>`<option value="${esc(d)}" ${d.toLowerCase()===String(item.departemen).toLowerCase()?"selected":""}>${esc(d)}</option>`).join("")}</select></label>
+   <div id=dp-kar class=w></div>
    <div class=w><label>Daftar Email Penerima (pisahkan dengan koma)<input id=dp-em required value="${esc(item.emails.join(", "))}" placeholder="email1@perusahaan.com, email2@perusahaan.com"></label></div>
   </div>
-  <datalist id=dl-per>${(S.masters.perusahaan||[]).map(p=>`<option value="${esc(p)}">`).join("")}</datalist>
   <div class=dev-acts><button class="go sm-btn">Simpan Email PIC</button><button type=button class="ghost sm-btn" onclick="$('#dev-pic-form').innerHTML=''">Batal</button></div>
  </form>`;
+ devPicSync();
+}
+// Departemen hanya dipakai untuk Dizamatra/Asta/Priamanaya; kontraktor cukup nama perusahaan
+function devPicSync(){
+ const per=$("#dp-per")?.value||"",dep=$("#dp-dep"),hint=$("#dp-dephint"),int=PIC_INT.test(per);
+ if(!dep)return;
+ dep.disabled=!int;
+ if(!int){dep.value="";if(hint)hint.textContent=per?"(tidak dipakai untuk kontraktor)":""}
+ else if(hint)hint.textContent="(sesuai Data Karyawan)";
+ devPicKar();
+}
+function devPicList(){return ($("#dp-em")?.value||"").split(",").map(s=>s.trim()).filter(Boolean)}
+async function devPicKar(){
+ const box=$("#dp-kar"),dep=$("#dp-dep")?.value||"",per=$("#dp-per")?.value||"";
+ if(!box)return;
+ if(!PIC_INT.test(per)||!dep){box.innerHTML="";return}
+ box.innerHTML=`<small style="display:flex;align-items:center;gap:6px"><span class="spin" style="width:12px;height:12px"></span>Memuat karyawan departemen ${esc(dep)}...</small>`;
+ try{
+  const r=await post({action:"devEmailDept",token:S.token,dept:dep},{quiet:true});
+  if($("#dp-dep")?.value!==dep)return;
+  if(!r.success)throw new Error(r.message);
+  const pilih=new Set(devPicList().map(e=>e.toLowerCase()));
+  box.innerHTML=`<div class=dev-card style="margin:0"><b>Karyawan ${esc(dep)}</b><br><small>Centang untuk memasukkan email ke daftar penerima. Email akun bisa diubah di kolom masing-masing (tersimpan ke akun saat menekan Simpan).</small>
+  <div id=dp-krows style="margin-top:8px">${r.data.length?r.data.map((k,i)=>`<div class=dp-k data-nik="${esc(k.nik)}" data-orig="${esc(k.email)}" data-last="${esc(k.email)}" data-akun="${k.akun?1:""}" data-notif="${k.notif?1:""}" style="display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)">
+    <input type=checkbox class=dp-ck ${k.email&&pilih.has(k.email.toLowerCase())?"checked":""} ${k.akun?"":"disabled"} onchange="devPicSusun()" style="width:auto">
+    <div><b style="font-size:13px">${esc(k.nama)}</b> <small>${esc(k.jabatan)}${k.akun&&k.akun!=="Disetujui"?" · akun "+esc(k.akun):""}${k.akun?"":" · belum punya akun SAHABAT"}</small></div>
+    <span></span><input class=dp-ke type=email value="${esc(k.email)}" placeholder="${k.akun?"email belum diisi":"-"}" ${k.akun?"":"disabled"} oninput="devPicSusun()">
+   </div>`).join(""):"<p class=note>Belum ada karyawan dengan departemen ini di Data Karyawan.</p>"}</div>
+  <div class=dev-acts><button type=button class="ghost sm-btn" onclick="devPicSemua()">Centang semua yang punya email</button></div></div>`;
+ }catch(e){box.innerHTML=`<p class=note>Gagal memuat karyawan: ${esc(e.message)}</p>`}
+}
+function devPicRows(){return [...document.querySelectorAll("#dp-krows .dp-k")]}
+function devPicSemua(){devPicRows().forEach(r=>{const ck=r.querySelector(".dp-ck"),v=r.querySelector(".dp-ke").value.trim();if(!ck.disabled&&emOk(v))ck.checked=true});devPicSusun()}
+// Menyusun ulang kolom email penerima: email manual dipertahankan, email karyawan mengikuti centang
+function devPicSusun(){
+ const rows=devPicRows(),inp=$("#dp-em");if(!inp)return;
+ const milikKar=new Set();rows.forEach(r=>{[r.dataset.orig,r.dataset.last].forEach(e=>{if(e)milikKar.add(e.toLowerCase())})});
+ const hasil=devPicList().filter(e=>!milikKar.has(e.toLowerCase()));
+ rows.forEach(r=>{
+  const v=r.querySelector(".dp-ke").value.trim(),ck=r.querySelector(".dp-ck");
+  if(ck.checked&&emOk(v)&&!hasil.some(x=>x.toLowerCase()===v.toLowerCase()))hasil.push(v);
+  r.dataset.last=v;
+ });
+ inp.value=hasil.join(", ");
 }
 async function devSavePic(e,row){
  e.preventDefault();
- procShow("Menyimpan","Memperbarui data Email PIC...","");
+ const ubah=devPicRows().filter(r=>r.dataset.akun&&r.querySelector(".dp-ke").value.trim()!==r.dataset.orig);
+ for(const r of ubah){const v=r.querySelector(".dp-ke").value.trim();if(v&&!emOk(v))return toast("Format email tidak valid: "+v,"err")}
+ procShow("Menyimpan","Memperbarui data Email PIC...",ubah.length?"Termasuk "+ubah.length+" email akun karyawan":"");
  try{
-  const emails=$("#dp-em").value.split(",").map(s=>s.trim()).filter(Boolean);
+  for(const r of ubah){
+   const u=await post({action:"devUpdateAkun",token:S.token,nik:r.dataset.nik,aksi:"email",email:r.querySelector(".dp-ke").value.trim(),notif:!!r.dataset.notif});
+   if(!u.success)throw new Error(u.message);
+  }
+  const emails=devPicList();
   const r=await post({action:"devSaveEmailPic",token:S.token,row,perusahaan:$("#dp-per").value,departemen:$("#dp-dep").value,emails});
   procHide();if(!r.success)throw new Error(r.message);
   toast(r.message,"ok");devRenderPic();
