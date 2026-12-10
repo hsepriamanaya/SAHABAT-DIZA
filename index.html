@@ -50,6 +50,9 @@ a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{co
 @keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(18,183,106,.55)}70%{box-shadow:0 0 0 7px rgba(18,183,106,0)}100%{box-shadow:0 0 0 0 rgba(18,183,106,0)}}
 
 /* Indikator proses: kartu melayang di bawah (tanpa layar gelap/blur). Lapisan transparan hanya mencegah klik ganda. */
+.apr-chips{display:flex;flex-wrap:wrap;gap:6px}
+.apr-chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;width:auto;min-height:0}
+.apr-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .proc-ov{position:fixed;inset:0;z-index:9990;background:transparent;display:flex;align-items:flex-end;justify-content:center;padding:0 16px calc(84px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s var(--ease),visibility 0s .2s}
 .proc-ov.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .2s var(--ease),visibility 0s}
 .proc-box{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:16px;padding:14px 16px;box-shadow:0 10px 34px rgba(9,24,58,.22);display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center;text-align:left;transform:translateY(14px);transition:transform .24s var(--ease)}
@@ -1594,10 +1597,13 @@ async function devRenderApr(){
   DEV_APR_Q=r1.data||[];
   B.innerHTML=`<div class=fcard>
    <b>Pengaturan Alur Approval Closing</b>
+   <p class=note style="margin:6px 0 0">Saat PIC mengajukan closing, permintaan approval masuk langsung ke akun SAHABAT pelapor temuan (menu "Approval saya") dan diberitahukan ke emailnya bila sudah diisi. Email departemen penyetuju hanya dipakai bila pelapor belum punya akun.</p>
    <form class=grid style="margin-top:10px" onsubmit="devSaveAprCfg(event)">
     <label>Status Sistem Approval<select id=apr-akt><option value="1" ${r2.aktif?"selected":""}>Aktif (Wajib Approval Pelapor)</option><option value="0" ${!r2.aktif?"selected":""}>Nonaktif (Langsung Closed)</option></select></label>
-    <label>Departemen Pelapor Penyetuju (pisahkan koma jika >1)<input id=apr-pen value="${esc(r2.deptPenyetuju||"")}"></label>
-    <div class=w><label>Daftar Departemen PIC yang Wajib Approval (pisahkan koma)<textarea id=apr-waj>${esc(r2.deptWajib||"")}</textarea></label></div>
+    <label>Cadangan bila pelapor belum punya akun: departemen penyetuju (email dari DATA EMAIL PIC, pisahkan koma jika >1)<input id=apr-pen value="${esc(r2.deptPenyetuju||"")}"></label>
+    <div class=w><label>PIC yang closing-nya wajib disetujui pelapor: nama perusahaan atau departemen (pisahkan koma)<textarea id=apr-waj oninput="aprChipSync()">${esc(r2.deptWajib||"")}</textarea></label>
+     <small style="display:block;margin:6px 0 4px;color:var(--mut)">Ketuk untuk menambah/mencabut:</small>
+     <div id=apr-chips class=apr-chips></div></div>
     <div class=w><button class="go sm-btn">Simpan Aturan Approval</button></div>
    </form>
   </div>
@@ -1628,7 +1634,26 @@ async function devRenderApr(){
     </div>`;
    }).join(""):"<p class=note>Tidak ada temuan yang sedang tertahan di antrean approval maupun banding.</p>"}
   </div>`;
+  aprChipRender();
  }catch(e){B.innerHTML=`<p class=note>Gagal memuat data approval: ${esc(e.message)}</p>`}
+}
+function aprDaftar(){return ($("#apr-waj")?.value||"").split(",").map(s=>s.trim()).filter(Boolean)}
+function aprChipSync(){
+ const cur=new Set(aprDaftar().map(s=>s.toUpperCase()));
+ document.querySelectorAll("#apr-chips .apr-chip").forEach(c=>c.classList.toggle("on",cur.has(c.dataset.v.toUpperCase())));
+}
+function aprChipToggle(v){
+ const ta=$("#apr-waj"),L=aprDaftar(),i=L.findIndex(x=>x.toUpperCase()===v.toUpperCase());
+ if(i>=0)L.splice(i,1);else L.push(v);
+ ta.value=L.join(", ");aprChipSync();
+}
+function aprChipRender(){
+ const box=$("#apr-chips");if(!box)return;
+ const m=S.masters||{},kontraktor=(m.perusahaan||[]).filter(p=>!PIC_INT.test(p)),dep=[...(m.dept||[])].sort((a,b)=>a.localeCompare(b));
+ const ada=new Set([...kontraktor,...dep].map(x=>x.toUpperCase())),lain=aprDaftar().filter(x=>!ada.has(x.toUpperCase()));
+ const chip=(v,k)=>`<button type=button class="apr-chip" data-v="${esc(v)}" onclick="aprChipToggle(this.dataset.v)" title="${k}">${esc(v)}</button>`;
+ box.innerHTML=[...kontraktor.map(v=>chip(v,"Perusahaan")),...dep.map(v=>chip(v,"Departemen")),...lain.map(v=>chip(v,"Dari pengaturan"))].join("");
+ aprChipSync();
 }
 async function devSaveAprCfg(e){
  e.preventDefault();
