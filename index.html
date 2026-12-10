@@ -98,12 +98,22 @@ a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{co
 .tile.cp b{margin-top:0;font-size:14px;line-height:1.2;display:block}
 .tile.cp small{display:block;font-size:11.5px;line-height:1.25;margin-top:1px}
 .tile.cp>div{min-width:0}
-.tiles.cp{gap:10px}
+.tiles.cp{gap:10px;grid-auto-rows:1fr}
+.tile.cp{min-height:66px}
+.tile.cp b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile.cp small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .hero.cm{padding:14px 16px;border-radius:18px}.hero.cm h2{font-size:18px;margin:1px 0 0}.hero.cm p{font-size:12.5px;margin-top:1px}
 .nudge{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px;border-radius:12px;background:#FFF8E6;border:1px solid #F3DCA0;color:#7A4B00;font-size:12.5px;font-weight:600;cursor:pointer}
 .nudge svg{width:16px;height:16px;flex:none}
 .hm{display:grid;gap:12px;margin-top:14px}
 @media(min-width:900px){.tiles.cp{grid-template-columns:repeat(4,1fr)}.hm.two{grid-template-columns:1.1fr 1fr;align-items:start}.hm>.do{display:block}}
+/* Teks panjang (email, nama, URL) selalu membungkus di dalam bingkai */
+.page,.page *,.dev-card,.proc-box{overflow-wrap:anywhere}
+.page :where(div,span,small,b,a,p,label,h1,h2,h3){min-width:0}
+.dev-card,.fcard,.row,.tile,.tm,.sos-card{max-width:100%;overflow-wrap:anywhere}
+.ev-pill{white-space:nowrap;flex:none;max-width:100%}
+.dev-card>div:first-child{min-width:0}
+.page input,.page select,.page textarea{max-width:100%}
 .scan-torch{position:absolute;right:12px;top:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(9,24,58,.55);color:#fff;display:grid;place-items:center;padding:0;min-height:0}
 .scan-torch.on{background:#F5B83D;color:#3A2A00}.scan-torch svg{width:20px;height:20px}
 .ti{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--tl);color:#0B8F83}
@@ -293,7 +303,7 @@ function procShow(step,title,sub="",pct=null){
  else{bar.classList.remove("ind");fill.style.width=Math.max(5,Math.min(100,pct))+"%"}
  ov.classList.add("on");
  clearTimeout(_procSlowT);
- _procSlowT=setTimeout(()=>{const sb=$("#proc-sub");if(sb&&ov.classList.contains("on")&&!(box&&box.classList.contains("ok")))sb.textContent="Server sedang sibuk, mohon tunggu sebentar..."},8000);
+ _procSlowT=setTimeout(()=>{const sb=$("#proc-sub");if(sb&&ov.classList.contains("on")&&!(box&&box.classList.contains("ok")))sb.textContent="Masih berjalan: foto diunggah ke Drive dan data disimpan ke Sheets, biasanya 10-20 detik. Mohon tunggu..."},8000);
 }
 function procHide(){clearTimeout(_procSlowT);const ov=$("#proc-ov");if(ov)ov.classList.remove("on")}
 // Tanda centang animasi sebagai penutup proses yang berhasil
@@ -517,7 +527,7 @@ function menu(){const P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi
  const T=(k,i,t,sub,v)=>`<a class="tile cp ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
  shell("Beranda",`<section class="hero cm"><small>${sapa}</small><h2>${esc(P.nama)} ${DEV()?`<span class="dev-badge">DEVELOPER</span>`:""}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
 <div id=apr-alert></div>${P.email||S.emx?"":`<a class=nudge onclick="emailForm()">${ic("mail")}<span>Lengkapi email Anda agar temuan departemen langsung masuk ke email Anda</span></a>`}
-<h3 class=sec>Buat laporan</h3><div class="tiles cp">${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Pekerjaan","a3")}${T("safetytalk","users","Safety talk/P5M","Hadir & materi","a4")}</div>
+<h3 class=sec>Buat laporan</h3><div class="tiles cp">${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Pekerjaan","a3")}${T("safetytalk","users","Safety talk","P5M & materi","a4")}</div>
 <div class="hm ${HSE()?"":"two"}">${HSE()?"":`<div><h3 class=sec style="margin-top:0">Capaian SAP bulan ini</h3><div class=fcard id=cap-home>${skelCap()}</div></div>`}<div class=do><h3 class=sec style="margin-top:0">Status temuan departemen</h3><div class=fcard id=rs></div></div></div>
 <p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(!HSE())loadCapHome(false);
@@ -871,9 +881,10 @@ async function compressBatch(files,stepLabel,titleLabel,pStart,pEnd){
  const out=[],list=[...(files||[])].slice(0,3);
  for(let i=0;i<list.length;i++){
   const pct=pStart+Math.round(((i+0.5)/Math.max(1,list.length))*(pEnd-pStart));
-  procShow(stepLabel,titleLabel,`Mengompres foto ${i+1} dari ${list.length}...`,pct);
+  procShow(stepLabel,titleLabel,`Menyiapkan foto ${i+1} dari ${list.length}...`,pct);
   await tickUI();
-  out.push(await kecil(list[i]));
+  try{out.push(await kompresFile(list[i]))}
+  catch(e){procHide();throw new Error("Foto \""+list[i].name+"\" tidak terbaca: "+e.message+". Pilih ulang foto tersebut.")}
  }
  return out;
 }
@@ -1105,19 +1116,47 @@ function getEffectiveFields(formId){
 
 let cur;
 const newId=()=>String(Date.now())+(10+Math.floor(Math.random()*90));
-const kecil=f=>new Promise((ok,no)=>{
- const url=URL.createObjectURL(f),i=new Image();
- i.onload=()=>{
+// Foto dibaca ke memori SAAT DIPILIH (bukan saat kirim): file dari kamera/galeri Android bisa hilang atau tidak bisa dibuka lagi bila dibiarkan lama.
+const KOMP=new WeakMap();
+async function kecil(f){
+ let blob;
+ try{blob=new Blob([await f.arrayBuffer()],{type:f.type||"image/jpeg"})}
+ catch(e){throw new Error("file tidak bisa dibuka (mungkin sudah dipindah atau belum terunduh dari Google Foto)")}
+ if(!blob.size)throw new Error("file kosong");
+ let src,w,h,tutup=()=>{};
+ try{const bm=await createImageBitmap(blob);src=bm;w=bm.width;h=bm.height;tutup=()=>{try{bm.close()}catch(_){}}}
+ catch(_){
+  const url=URL.createObjectURL(blob);
   try{
-   const s=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");
-   c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);
-   c.getContext("2d").drawImage(i,0,0,c.width,c.height);
-   URL.revokeObjectURL(url);
-   ok(c.toDataURL("image/jpeg",.7));
-  }catch(err){URL.revokeObjectURL(url);no(err)}
- };
- i.onerror=()=>{URL.revokeObjectURL(url);no(new Error("File gambar tidak dapat dibaca"))};
- i.src=url;
+   const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error("format foto tidak didukung (mis. HEIC) atau file rusak"));i.src=url});
+   src=im;w=im.naturalWidth;h=im.naturalHeight;
+  }finally{URL.revokeObjectURL(url)}
+ }
+ const s=Math.min(1,1280/Math.max(w,h)),c=document.createElement("canvas");
+ c.width=Math.max(1,Math.round(w*s));c.height=Math.max(1,Math.round(h*s));
+ c.getContext("2d").drawImage(src,0,0,c.width,c.height);tutup();
+ const out=c.toDataURL("image/jpeg",.7);c.width=c.height=0;
+ if(out.length<200)throw new Error("hasil kompresi kosong");
+ return out;
+}
+function kompresFile(f){
+ if(!KOMP.has(f))KOMP.set(f,kecil(f).catch(e=>{KOMP.delete(f);throw e}));
+ return KOMP.get(f);
+}
+// Mulai mengompres begitu foto dipilih, sambil pengguna melengkapi form; tombol kirim tinggal mengirim.
+document.addEventListener("change",async ev=>{
+ const t=ev.target;
+ if(!t||t.type!=="file"||!/image/.test(t.accept||"")||t.id==="sc-file"||!t.closest("#app"))return;
+ const files=[...(t.files||[])].slice(0,3);
+ let st=t.parentElement.querySelector(".fstat");
+ if(!files.length){if(st)st.remove();return}
+ if(!st){st=document.createElement("small");st.className="fstat";st.style.cssText="display:block;margin-top:6px";t.insertAdjacentElement("afterend",st)}
+ st.style.color="var(--mut)";st.innerHTML=`<span class="spin" style="width:11px;height:11px;margin-right:6px"></span>Menyiapkan ${files.length} foto...`;
+ const hasil=await Promise.allSettled(files.map(kompresFile));
+ if(t.files[0]!==files[0])return;
+ const gagal=hasil.map((h,i)=>h.status==="rejected"?files[i].name+": "+h.reason.message:"").filter(Boolean);
+ if(gagal.length){st.style.color="var(--red)";st.textContent="Foto belum terbaca - "+gagal.join("; ")+". Pilih ulang atau ambil foto baru."}
+ else{st.style.color="#0E7A3E";st.textContent="✓ "+files.length+" foto siap dikirim"}
 });
 
 function fld(x){const t=x.t||"text",i=`id=f_${x.k}${x.o?"":" required"}`,d=new Date();let c="";
@@ -1798,15 +1837,28 @@ let DEV_KAR=[],DEV_KAR_MAX=60,DEV_KAR_FLASH="",KI_ROWS=[];
 function devSegarMasters(){
  post({action:"sahabatMasters",token:S.token},{quiet:true}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();if(m.profil)S.profil=Object.assign(S.profil||{},m.profil);save()}}).catch(()=>{});
 }
+// Format HR: NO, NIK, NAME, STATUS, POSITION GROUP, NO LVL, DEPARTMENT, JOB TITLE (baris judul boleh ikut disalin).
+// Format ringkas lama: NIK, Nama, Departemen, Jabatan. Jika ada baris judul, urutan kolom mengikuti judulnya.
 function parseKarText(txt){
- const rows=[],bad=[];
+ const rows=[],bad=[],HR={nik:1,nama:2,status:3,grup:4,lvl:5,dept:6,jabatan:7};
+ const KEY=[["nik",/^nik$/i],["nama",/^(name|nama)/i],["status",/^status/i],["grup",/(group|grup)/i],["lvl",/(lvl|level)/i],["dept",/^(department|departemen|dept)/i],["jabatan",/(job\s*title|jabatan)/i]];
+ let map=null;
  String(txt||"").split(/\r?\n/).forEach((ln,i)=>{
   if(!ln.trim())return;
   let c=ln.split("\t");if(c.length<3)c=ln.split(";");if(c.length<3)c=ln.split(",");
   c=c.map(x=>x.trim().replace(/^"|"$/g,""));
-  if(i===0&&/nik/i.test(c[0]))return;
-  const nik=c[0]||"",nama=c[1]||"",dept=c[2]||"",jabatan=c[3]||"";
-  if(nik.replace(/\D/g,"").length<8||!nama||!dept)bad.push(i+1);else rows.push({nik,nama,dept,jabatan});
+  if(c.some(x=>/^nik$/i.test(x))&&c.some(x=>/^(name|nama)/i.test(x))){
+   map={};c.forEach((h,j)=>{const k=KEY.find(k=>k[1].test(h));if(k&&map[k[0]]===undefined)map[k[0]]=j});
+   return;
+  }
+  let m=map;
+  if(!m){
+   const nikAwal=c[0].replace(/\D/g,"").length>=8&&!/^\d{1,4}$/.test(c[0]);
+   m=nikAwal?{nik:0,nama:1,dept:2,jabatan:3}:HR;
+  }
+  const g=k=>m[k]===undefined?"":(c[m[k]]||"");
+  const r={nik:g("nik"),nama:g("nama"),status:g("status"),grup:g("grup"),lvl:g("lvl"),dept:g("dept"),jabatan:g("jabatan")};
+  if(r.nik.replace(/\D/g,"").length<8||!r.nama||!r.dept)bad.push(i+1);else rows.push(r);
  });
  return{rows,bad};
 }
@@ -1849,23 +1901,28 @@ function devFilterKar(){
  box.innerHTML=(items.length?items.map(({x,idx})=>{
   const a=x.akun,pill=a==="Disetujui"?`<span class="ev-pill ev-p-Selesai">Akun aktif</span>`:a?`<span class="ev-pill ev-p-Terjadwal">Akun: ${esc(a)}</span>`:`<span class="ev-pill ev-p-Dibatalkan" style="background:#EEF1F6;color:var(--mut)">Belum punya akun</span>`;
   return `<div class="dev-card" id="kr-c-${idx}">
-   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)}${x.jabatan?" · "+esc(x.jabatan):""}</small></div>${pill}</div>
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)}${x.jabatan?" · "+esc(x.jabatan):""}${x.status?" · "+esc(x.status):""}${x.grup?" · "+esc(x.grup):""}${x.lvl?" · Lvl "+esc(x.lvl):""}</small></div>${pill}</div>
    <div class=dev-acts><button type=button class="ghost sm-btn" onclick="devKarForm(${idx})">Edit</button><button type=button class="danb sm-btn" onclick="devKarHapus(${idx})">Hapus</button></div>
   </div>`;
  }).join(""):"<p class=note>Tidak ada karyawan yang cocok dengan filter.</p>")+(all.length>items.length?`<button type=button class="ghost" style="width:100%;margin-top:10px" onclick="DEV_KAR_MAX+=60;devFilterKar()">Tampilkan lebih banyak (${all.length-items.length} lagi)</button>`:"");
  if(DEV_KAR_FLASH){const i=DEV_KAR.findIndex(x=>x.nik===DEV_KAR_FLASH),el=$("#kr-c-"+i);if(el){el.classList.add("flash");el.scrollIntoView({block:"center",behavior:"smooth"})}DEV_KAR_FLASH=""}
 }
 function devKarForm(idx){
- const x=idx>=0?DEV_KAR[idx]:{nik:"",nama:"",dept:"",jabatan:""},dps=[...new Set([...(S.masters?.dept||[]),...DEV_KAR.map(k=>k.dept)].filter(Boolean))].sort();
+ const x=idx>=0?DEV_KAR[idx]:{nik:"",nama:"",status:"",grup:"",lvl:"",dept:"",jabatan:""},dps=[...new Set([...(S.masters?.dept||[]),...DEV_KAR.map(k=>k.dept)].filter(Boolean))].sort();
  $("#kar-form").innerHTML=`<form class=tm style="margin-top:12px" onsubmit="devKarSimpan(event,${idx})">
   <b>${idx>=0?"Edit data karyawan":"Tambah karyawan baru"}</b>
   <div class=grid>
    <label>NIK<input id=kr-nik required value="${esc(x.nik)}" ${idx>=0?"readonly style=\"background:#F2F5FA\"":""} placeholder="002.24.01287"></label>
    <label>Nama lengkap<input id=kr-nama required value="${esc(x.nama)}"></label>
+   <label>Status<input id=kr-st list=dl-kst value="${esc(x.status)}" placeholder="Permanent / Contractual / Harian"></label>
+   <label>Position group<input id=kr-grup list=dl-kgr value="${esc(x.grup)}" placeholder="Pilih atau ketik"></label>
+   <label>No level<input id=kr-lvl inputmode=numeric value="${esc(x.lvl)}" placeholder="1 - 8"></label>
    <label>Departemen<input id=kr-dept required list=dl-kdept value="${esc(x.dept)}" placeholder="Pilih atau ketik departemen"></label>
-   <label>Jabatan<input id=kr-jab value="${esc(x.jabatan)}"></label>
+   <label>Job title (jabatan)<input id=kr-jab value="${esc(x.jabatan)}"></label>
   </div>
   <datalist id=dl-kdept>${dps.map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
+  <datalist id=dl-kst>${[...new Set(["Permanent","Contractual","Harian",...DEV_KAR.map(k=>k.status)].filter(Boolean))].map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
+  <datalist id=dl-kgr>${[...new Set(DEV_KAR.map(k=>k.grup).filter(Boolean))].sort().map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
   ${idx>=0?`<small>NIK tidak dapat diubah karena terhubung ke akun SAHABAT. Untuk salah NIK, hapus lalu tambahkan ulang.</small>`:""}
   <div class=dev-acts><button class="go sm-btn">Simpan</button><button type=button class="ghost sm-btn" onclick="$('#kar-form').innerHTML=''">Batal</button></div>
  </form>`;
@@ -1874,10 +1931,10 @@ function devKarForm(idx){
 async function devKarSimpan(e,idx){
  e.preventDefault();const tambah=idx<0,done=btnLoad(e.target.querySelector("button.go"),"Menyimpan...");
  try{
-  const r=await post({action:"devSaveKaryawan",token:S.token,mode:tambah?"tambah":"ubah",nik:$("#kr-nik").value,nama:$("#kr-nama").value,dept:$("#kr-dept").value,jabatan:$("#kr-jab").value});
+  const r=await post({action:"devSaveKaryawan",token:S.token,mode:tambah?"tambah":"ubah",nik:$("#kr-nik").value,nama:$("#kr-nama").value,status:$("#kr-st").value,grup:$("#kr-grup").value,lvl:$("#kr-lvl").value,dept:$("#kr-dept").value,jabatan:$("#kr-jab").value});
   if(!r.success){done();toast(r.message||"Gagal menyimpan","err");return}
   const it=Object.assign({akun:""},r.item);
-  if(tambah)DEV_KAR.push(it);else Object.assign(DEV_KAR[idx],{nama:it.nama,dept:it.dept,jabatan:it.jabatan});
+  if(tambah)DEV_KAR.push(it);else Object.assign(DEV_KAR[idx],{nama:it.nama,status:it.status,grup:it.grup,lvl:it.lvl,dept:it.dept,jabatan:it.jabatan});
   DEV_KAR_FLASH=it.nik;
   if(tambah&&$("#kar-q"))$("#kar-q").value=it.nik;
   $("#kar-form").innerHTML="";devKarSum();devFilterKar();toast(r.message,"ok");devSegarMasters();
@@ -1897,21 +1954,21 @@ function devKarImportForm(){
  KI_ROWS=[];
  $("#kar-form").innerHTML=`<div class=tm style="margin-top:12px">
   <b>Impor / pembaruan massal</b>
-  <small>Salin dari Excel dengan kolom berurutan <b>NIK, Nama, Departemen, Jabatan</b>, lalu tempel di bawah. NIK yang sudah ada akan diperbarui, NIK baru ditambahkan. Tidak ada data yang dihapus.</small>
-  <textarea id=ki-t rows=7 placeholder="002.24.01287&#9;Nama Karyawan&#9;HSE&#9;Officer"></textarea>
+  <small>Salin dari Excel/HR dengan urutan kolom <b>NO, NIK, NAME, STATUS, POSITION GROUP, NO LVL, DEPARTMENT, JOB TITLE</b>, lalu tempel di bawah (baris judul boleh ikut disalin). NIK yang sudah ada diperbarui, NIK baru ditambahkan, sel kosong tidak menimpa data lama. Kolom NO diabaikan (nomor urut diisi otomatis), baris tanpa NIK dilewati. Tidak ada data yang dihapus.</small>
+  <textarea id=ki-t rows=7 placeholder="NO&#9;NIK&#9;NAME&#9;STATUS&#9;POSITION GROUP&#9;NO LVL&#9;DEPARTMENT&#9;JOB TITLE&#10;1&#9;002.24.01287&#9;Nama Karyawan&#9;Permanent&#9;Supervisor / Foreman&#9;3&#9;HSE&#9;Foreman Safety"></textarea>
   <div class=dev-acts><button type=button class="ghost sm-btn" id=ki-cek onclick="devKarCek()">Periksa dulu</button><button type=button class="ghost sm-btn" onclick="$('#kar-form').innerHTML=''">Batal</button></div>
   <div id=ki-hasil></div>
  </div>`;
 }
 async function devKarCek(){
  const {rows,bad}=parseKarText($("#ki-t").value);
- if(!rows.length)return toast("Tidak ada baris valid. Pastikan tiap baris berisi NIK, Nama, Departemen, Jabatan.","warn");
+ if(!rows.length)return toast("Tidak ada baris valid. Pastikan kolom berurutan NO, NIK, NAME, STATUS, POSITION GROUP, NO LVL, DEPARTMENT, JOB TITLE.","warn");
  const done=btnLoad($("#ki-cek"),"Memeriksa...");
  try{
   const r=await post({action:"devImportKaryawan",token:S.token,cek:true,rows});
   done();if(!r.success)throw new Error(r.message);
   KI_ROWS=rows;const lewat=bad.length+(r.tidakValid||0);
-  $("#ki-hasil").innerHTML=`<p class=note style="margin:8px 0">Hasil pemeriksaan: <b>${r.baru}</b> karyawan baru, <b>${r.ubah}</b> diperbarui${lewat?`, <span style="color:var(--red)">${lewat} baris dilewati (NIK, nama, atau departemen tidak valid / NIK dobel)</span>`:""}.</p><button type=button class=go id=ki-ok onclick="devKarTerap()">Terapkan perubahan</button>`;
+  $("#ki-hasil").innerHTML=`<p class=note style="margin:8px 0">Hasil pemeriksaan: <b>${r.baru}</b> karyawan baru, <b>${r.ubah}</b> diperbarui${lewat?`, <span style="color:var(--red)">${lewat} baris dilewati (tanpa NIK, nama, atau departemen / NIK dobel)</span>`:""}.</p><button type=button class=go id=ki-ok onclick="devKarTerap()">Terapkan perubahan</button>`;
  }catch(err){done();toast("Gagal: "+err.message,"err")}
 }
 async function devKarTerap(){
