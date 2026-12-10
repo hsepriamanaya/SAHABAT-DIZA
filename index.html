@@ -165,6 +165,28 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
 .dev-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;box-shadow:var(--sh-sm);display:grid;gap:8px}
 .dev-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 
+/* Polesan animasi loading & umpan balik */
+.proc-tick{display:none;width:58px;height:58px;margin:0 auto}
+.proc-box.ok .spin{display:none}.proc-box.ok .proc-tick{display:block}
+.proc-tick circle{fill:none;stroke:var(--grn);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:tickC .45s var(--ease) forwards}
+.proc-tick path{fill:none;stroke:var(--grn);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:36;stroke-dashoffset:36;animation:tickP .3s .32s var(--ease) forwards}
+@keyframes tickC{to{stroke-dashoffset:0}}@keyframes tickP{to{stroke-dashoffset:0}}
+.proc-box.ok .proc-step{color:#0E7A3E;background:#E7F8EE}.proc-box.ok .proc-bar{display:none}
+.busy{position:relative;pointer-events:none}
+.busy>*:not(.busy-tag){opacity:.55;transition:opacity .2s}
+.busy::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,var(--teal),var(--blue),transparent);background-size:45% 100%;background-repeat:no-repeat;animation:busyBar 1s linear infinite}
+@keyframes busyBar{0%{background-position:-50% 0}100%{background-position:150% 0}}
+.busy-tag{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--blue);background:#E8EFFD;padding:3px 10px;border-radius:99px;z-index:2;opacity:1!important}
+.flash{animation:flashRow 1.5s var(--ease) 1}
+@keyframes flashRow{0%{box-shadow:0 0 0 0 rgba(18,181,166,.65);background:#E3F8F5}100%{box-shadow:0 0 0 12px rgba(18,181,166,0);background:#fff}}
+.leave{animation:leaveRow .32s var(--ease) forwards;pointer-events:none}
+@keyframes leaveRow{to{opacity:0;transform:translateX(26px) scale(.97)}}
+.apr-alert{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF4E5,#FFE9C7);border:1.5px solid #F7B86B;border-radius:16px;padding:12px 14px;margin-top:12px;cursor:pointer;animation:pgIn .3s var(--ease) both}
+.apr-alert b{color:#7A4B00}.apr-alert small{display:block;color:#8A5A10}
+.apr-ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}.apr-ph figure{margin:0}.apr-ph img,.apr-noimg{width:100%;height:150px;object-fit:cover;border-radius:10px;background:#E2E8F4;display:grid;place-items:center;color:var(--mut);font-size:12px}
+.apr-ph figcaption{font-size:11.5px;color:var(--mut);margin-top:3px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 @media(min-width:700px){
  .tiles,.cap-grid{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:1fr 1fr}.grid>.w{grid-column:1/-1}.fcard{padding:24px}.bar{margin:22px -24px -24px;padding:14px 24px}
  .ev-fgrid{grid-template-columns:2fr 1fr 1fr 1fr}.ev-fgrid .w{grid-column:auto}.st-fgrid,.st-agrid{grid-template-columns:1fr 1fr}
@@ -183,8 +205,8 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
 </style></head><body>
 <div id="top-prog" class="top-prog"><i></i></div>
 <div id="proc-ov" class="proc-ov" role="dialog" aria-modal="true" aria-live="polite">
- <div class="proc-box">
-  <span class="spin lg"></span>
+ <div class="proc-box" id="proc-box">
+  <span class="spin lg"></span><svg class="proc-tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-17"/></svg>
   <div><span id="proc-step" class="proc-step">Memproses</span></div>
   <div id="proc-title" class="proc-title">Mohon tunggu sebentar...</div>
   <div id="proc-sub" class="proc-sub"></div>
@@ -238,8 +260,11 @@ function progEnd(){
  }
 }
 
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let _procSlowT=null;
 function procShow(step,title,sub="",pct=null){
  const ov=$("#proc-ov");if(!ov)return;
+ const box=$("#proc-box");if(box)box.classList.remove("ok");
  $("#proc-step").textContent=step||"Memproses";
  $("#proc-title").textContent=title||"Mohon tunggu...";
  $("#proc-sub").textContent=sub||"";
@@ -247,8 +272,29 @@ function procShow(step,title,sub="",pct=null){
  if(pct===null){bar.classList.add("ind");fill.style.width="45%"}
  else{bar.classList.remove("ind");fill.style.width=Math.max(5,Math.min(100,pct))+"%"}
  ov.classList.add("on");
+ clearTimeout(_procSlowT);
+ _procSlowT=setTimeout(()=>{const sb=$("#proc-sub");if(sb&&ov.classList.contains("on")&&!(box&&box.classList.contains("ok")))sb.textContent="Server sedang sibuk, mohon tunggu sebentar..."},8000);
 }
-function procHide(){const ov=$("#proc-ov");if(ov)ov.classList.remove("on")}
+function procHide(){clearTimeout(_procSlowT);const ov=$("#proc-ov");if(ov)ov.classList.remove("on")}
+// Tanda centang animasi sebagai penutup proses yang berhasil
+function procDone(title,sub=""){
+ const ov=$("#proc-ov"),box=$("#proc-box");
+ if(!ov||!box||!ov.classList.contains("on")){toast(title,"ok");return Promise.resolve()}
+ clearTimeout(_procSlowT);
+ box.classList.add("ok");
+ $("#proc-step").textContent="Selesai";$("#proc-title").textContent=title;$("#proc-sub").textContent=sub;
+ return sleep(900).then(procHide);
+}
+// Tandai satu kartu sedang diproses (tanpa menutup layar). Mengembalikan fungsi pemulih.
+function busy(el,label){
+ if(!el)return()=>{};
+ el.classList.add("busy");
+ const bs=[...el.querySelectorAll("button")],old=bs.map(b=>b.disabled);
+ bs.forEach(b=>b.disabled=true);
+ let tag=null;
+ if(label){tag=document.createElement("div");tag.className="busy-tag";tag.innerHTML=`<span class="spin"></span><span>${esc(label)}</span>`;el.appendChild(tag)}
+ return()=>{el.classList.remove("busy");bs.forEach((b,i)=>b.disabled=old[i]);if(tag)tag.remove()};
+}
 
 function toast(text,type="info",dur=3200){
  const box=$("#toasts");if(!box)return;
@@ -273,8 +319,10 @@ const skelStat=()=>`<div class="st-agrid">${Array.from({length:2},()=>`<div clas
 
 async function post(b,opts={}){
  if(!opts.quiet)progStart();
- try{return await fetch(API,{method:"POST",body:JSON.stringify(b)}).then(r=>r.json())}
- finally{if(!opts.quiet)progEnd()}
+ const ctl=typeof AbortController!=="undefined"?new AbortController():null,tm=ctl?setTimeout(()=>ctl.abort(),opts.timeout||90000):0;
+ try{return await fetch(API,{method:"POST",body:JSON.stringify(b),signal:ctl?ctl.signal:undefined}).then(r=>r.json())}
+ catch(e){if(e&&e.name==="AbortError")throw new Error("Server terlalu lama merespons. Coba lagi.");throw e}
+ finally{clearTimeout(tm);if(!opts.quiet)progEnd()}
 }
 
 const LOADS={};
@@ -291,7 +339,7 @@ function loadScript(url){
  return LOADS[url];
 }
 
-const IC={home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6",scan:"M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M7 12h10",wa:"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",dev:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"};
+const IC={check:"M20 6 9 17l-5-5",home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6",scan:"M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M7 12h10",wa:"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",dev:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"};
 const ic=n=>`<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="${IC[n]}"/></svg>`;
 
 let SCAN_STREAM=null,SCAN_RAF=0,SCAN_TRACK=null,SCAN_TORCH=false;
@@ -305,13 +353,13 @@ function shell(judul,isi,aktif,balik){
  stopScan();
  if(window.evT){clearInterval(window.evT);window.evT=null}
  const P=S.profil||{},c=(S.masters||{}).cfg||{},f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;
- const curBadge=$(".tb")?.textContent||"";
+ const curBadge=$(".tb:not(.tb2)")?.textContent||"",curBadge2=$(".tb2")?.textContent||"";
  const G=[
-  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["scan","Scan QR","bukaScan()"],["inbox","Temuan departemen","temuan()"],["bar","Statistik","statistik()"],...(HSE()?[]:[["chart","Capaian SAP saya","capaian()"]])]],
+  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["scan","Scan QR","bukaScan()"],["inbox","Temuan departemen","temuan()"],["check","Approval saya","approvalSaya()"],["clip","Monitoring PICA","picaMon()"],["bar","Statistik","statistik()"],...(HSE()?[]:[["chart","Capaian SAP saya","capaian()"]])]],
   ...(DEV()?[["Administrasi Sistem",[["dev","Mode Developer","bukaDev()"]]]]:[]),
   ["Tautan",[["link","Follow up","",f]]]
  ];
- const it=n=>`<a class="${n[1]==aktif?"on":""}" data-nav="${n[1]}" ${n[3]?`href="${esc(n[3])}" target=_blank rel=noopener`:`onclick="${n[2]}"`}>${ic(n[0])}${n[1]}${n[0]=="inbox"?`<i class=tb>${esc(curBadge)}</i>`:""}</a>`;
+ const it=n=>`<a class="${n[1]==aktif?"on":""}" data-nav="${n[1]}" ${n[3]?`href="${esc(n[3])}" target=_blank rel=noopener`:`onclick="${n[2]}"`}>${ic(n[0])}${n[1]}${n[0]=="inbox"?`<i class=tb>${esc(curBadge)}</i>`:""}${n[0]=="check"?`<i class="tb tb2">${esc(curBadge2)}</i>`:""}</a>`;
  const tabs=[["home","Beranda","Beranda","menu()"],["scan","Scan QR","Scan QR","bukaScan()"],["inbox","Temuan departemen","Temuan","temuan()"],["phone","Emergency call","Darurat","kontak()","st"]];
  const existingApp=$("#app .app");
  if(existingApp){
@@ -332,7 +380,7 @@ function shell(judul,isi,aktif,balik){
  }
  scrollTo(0,0);
 }
-const badge=n=>document.querySelectorAll(".tb").forEach(b=>b.textContent=n?n:"");
+const badge=n=>document.querySelectorAll(".tb:not(.tb2)").forEach(b=>b.textContent=n?n:""),badge2=n=>document.querySelectorAll(".tb2").forEach(b=>b.textContent=n?n:"");
 
 // ==================== AUTENTIKASI & CAPAIAN SAP ====================
 function login(){stopScan();$("#app").innerHTML=`<div class=lg><section class=lh><span class=logo>S</span><h1>SAHABAT</h1><p>Sistem Akuntabilitas Hazard dan Inspeksi Berkelanjutan Terpadu</p><small>Priamanaya Group</small></section><section class=lf><div class=lc><h2>Masuk</h2><p class=sub>Gunakan NIK dan PIN Anda.</p>
@@ -349,10 +397,15 @@ async function auth(a){
   if(!r.success){done();if(other)other.disabled=false;return msg(r.message)}
   if(isReg){done();if(other)other.disabled=false;return msg(r.autoApprove?"Akun Developer aktif! Silakan langsung klik Masuk.":"Pendaftaran terkirim. Tunggu persetujuan admin HSE.")}
   S.token=r.token;S.profil=r.profil;
-  btn.innerHTML=`<span class="spin"></span><span>Memuat data master...</span>`;
-  msg("Langkah 2/2: Mengunduh data master perusahaan & area...");
-  const m=await post({action:"sahabatMasters",token:S.token});
-  S.masters=m.data;S.mt=Date.now();save();
+  let md=r.masters;
+  if(!md){
+   btn.innerHTML=`<span class="spin"></span><span>Memuat data master...</span>`;
+   msg("Langkah 2/2: Mengunduh data master perusahaan & area...");
+   const m=await post({action:"sahabatMasters",token:S.token});
+   if(!m.success)throw new Error(m.message||"Gagal memuat data master");
+   md=m.data;
+  }
+  S.masters=md;S.mt=Date.now();S.apr=0;S.at=0;save();
   toast("Selamat datang, "+(S.profil.nama||"Pengguna")+"!","ok");
   menu();kirimAntrian();cekHadir();
  }catch(e){done();if(other)other.disabled=false;msg("Tidak ada koneksi. Coba lagi.")}
@@ -444,18 +497,18 @@ function menu(){const c=S.masters.cfg||{},f=/^https:/.test(c.FOLLOWUP_URL||"")?c
  const T=(k,i,t,s,v)=>`<a class="tile ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`,
  R=(i,t,s,x)=>`<a class=row ${x}><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${s}</small></div></a>`;
  shell("Beranda",`<section class=hero><small>${sapa}</small><h2>${esc(P.nama)} ${DEV()?`<span class="dev-badge">DEVELOPER</span>`:""}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
-${DEV()?`<div class=mo style="margin-top:12px">${R("dev","Mode Developer","Form Builder, Email PIC, Approval & Akun Pengawas",'onclick="bukaDev()" style="border-color:#818CF8;background:linear-gradient(135deg,#EEF2FF,#F0F9FF)"')}</div>`:""}
-<div class=mo style="margin-top:12px">${R("qr","Kegiatan QR","Jadwal inspeksi gabungan & safety talk QR",'onclick="kegiatan()"')}</div>
+${DEV()?`<div class=mo style="margin-top:12px">${R("dev","Mode Developer","Form Builder, Email PIC, Approval, Akun & Data Karyawan",'onclick="bukaDev()" style="border-color:#818CF8;background:linear-gradient(135deg,#EEF2FF,#F0F9FF)"')}</div>`:""}
+<div id=apr-alert></div><div class="mo list" style="margin-top:12px">${R("qr","Kegiatan QR","Jadwal inspeksi gabungan & safety talk QR",'onclick="kegiatan()"')}${R("check","Approval saya","Setujui atau tolak closing temuan yang Anda laporkan",'onclick="approvalSaya()"')}${R("clip","Monitoring PICA","Pantau tindak lanjut temuan inspeksi gabungan",'onclick="picaMon()"')}</div>
 ${HSE()?"":`<h3 class=sec>Capaian SAP bulan ini</h3><div class=fcard id=cap-home>${skelCap()}</div>`}
 <h3 class=sec>Buat laporan</h3><div class=tiles>${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Observasi pekerjaan","a3")}${T("safetytalk","users","Safety talk/P5M","Kehadiran dan materi","a4")}</div>
 <div class=mo><h3 class=sec>Pantau & Tautan</h3><div class=list>${HSE()?"":R("chart","Capaian SAP saya","Cek capaian berdasarkan tanggal yang ditentukan",'onclick="capaian()"')}${R("bar","Statistik","Dashboard statistik SAP & Hazard Report",'onclick="statistik()"')}${R("link","Follow up Hazard Tracker","Buka portal seluruh temuan",`href="${esc(f)}" target=_blank rel=noopener`)}</div></div>
 <div class=do><h3 class=sec>Status temuan departemen</h3><div class=fcard id=rs></div></div>
 <p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(!HSE())loadCapHome(false);
- ringkas();
+ ringkas();aprPoll();
  if(S.ts)badge(S.tot??S.ts.length);
  Date.now()-(S.tt||0)>3e5&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""},{quiet:true}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
- Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token},{quiet:true}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();save()}}).catch(()=>{})}
+ Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token},{quiet:true}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();if(m.profil)S.profil=Object.assign(S.profil||{},m.profil);save()}}).catch(()=>{})}
 
 function waNum(s){let d=String(s||"").replace(/[^0-9]/g,"");if(d.length<8)return"";return d.startsWith("0")?"62"+d.slice(1):d.startsWith("8")?"62"+d:d}
 async function refreshKontak(){
@@ -620,13 +673,13 @@ async function cekHadir(){
 
 // ==================== KEGIATAN QR & GENERATOR PICA OTOMATIS (.XLSX) ====================
 const AK="Kegiatan QR",EV_BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],EV_HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
-let TP="gab",EV_DATA=[],EV_BUAT=false,EV_CUR=null;
+let TP="gab",EV_DATA=[],EV_BUAT=false,EV_CUR=null,EV_NEW="";
 const TN=()=>TP=="st"?"Safety talk QR":"Inspeksi gabungan";
 const gabungan=()=>{TP="gab";evtList()},stQr=()=>{TP="st";evtList()},evtBack=()=>TP=="st"?stQr():gabungan();
 
 function kegiatan(){
  const T=(i,t,s,fn,v)=>`<a class="tile ${v}" onclick="${fn}"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`;
- shell(AK,`<h3 class=sec style="margin-top:0">Pilih jenis kegiatan</h3><div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${T("clip","Inspeksi gabungan",HSE()?"Jadwalkan inspeksi, tampilkan QR & unduh PICA otomatis":"Lihat jadwal & status inspeksi","gabungan()","a2")}${T("users","Safety talk QR","Buat sesi safety talk, tampilkan QR & rekap SAP","stQr()","a4")}${T("scan","Scan QR Kehadiran","Pindai QR peserta langsung dari kamera aplikasi","bukaScan('kegiatan()')","a3")}</div><p class=note>Pilih jenis kegiatan terlebih dahulu. Pada <b>Inspeksi gabungan</b>, file Excel <b>PICA lengkap dengan daftar hadir QR</b> otomatis terunduh saat sesi ditutup.</p>`,AK,1);
+ shell(AK,`<h3 class=sec style="margin-top:0">Pilih jenis kegiatan</h3><div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${T("clip","Inspeksi gabungan",HSE()?"Jadwalkan inspeksi, tampilkan QR & unduh PICA otomatis":"Lihat jadwal & status inspeksi","gabungan()","a2")}${T("users","Safety talk QR","Buat sesi safety talk, tampilkan QR & rekap SAP","stQr()","a4")}${T("scan","Scan QR Kehadiran","Pindai QR peserta langsung dari kamera aplikasi","bukaScan('kegiatan()')","a3")}${T("clip","Monitoring PICA","Pantau tindak lanjut perbaikan temuan inspeksi gabungan","picaMon()","a1")}</div><p class=note>Pilih jenis kegiatan terlebih dahulu. Pada <b>Inspeksi gabungan</b>, file Excel <b>PICA lengkap dengan daftar hadir QR</b> otomatis terunduh saat sesi ditutup.</p>`,AK,1);
 }
 
 function fmtTglIndo(iso){
@@ -649,24 +702,28 @@ function evtRender(){
  if(info)info.innerHTML=`Menampilkan <b>${filtered.length}</b> dari ${EV_DATA.length} jadwal${hasF?` · <a class=lnk style="margin:0" onclick="evResetFilter()">Reset filter</a>`:""}`;
  box.innerHTML=filtered.length?filtered.map(e=>{
   const pCls="ev-p-"+String(e.status).split(" ")[0],isCancel=e.status==="Dibatalkan";
-  return `<a class="cd ${W[e.status]||""}" ${isCancel?`style="background:#FFF8F8;opacity:.88"`:""} ${e.kelola?`onclick="evtKelola('${esc(e.id)}')"`:""}><div><span class="ev-pill ${pCls}">${esc(e.status)}</span><b>${esc(e.judul)}</b></div><span>${esc(e.mulai)} s/d ${esc(e.selesai.slice(11))} · ${esc(e.area)} / ${esc(e.lokasi)}</span><small>${e.hadir} hadir${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh):""}${e.saya?" · Anda sudah hadir ✓":""}${e.kelola?" · Ketuk untuk kelola":""}</small>${isCancel&&e.catatan?`<small style="color:var(--red);font-weight:600">${esc(e.catatan)}</small>`:""}</a>`;
+  return `<a id="evc-${esc(e.id)}" class="cd ${W[e.status]||""}" ${isCancel?`style="background:#FFF8F8;opacity:.88"`:""} ${e.kelola?`onclick="evtKelola('${esc(e.id)}')"`:""}><div><span class="ev-pill ${pCls}">${esc(e.status)}</span><b>${esc(e.judul)}</b></div><span>${esc(e.mulai)} s/d ${esc(e.selesai.slice(11))} · ${esc(e.area)} / ${esc(e.lokasi)}</span><small>${e.hadir} hadir${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh):""}${e.saya?" · Anda sudah hadir ✓":""}${e.kelola?" · Ketuk untuk kelola":""}</small>${isCancel&&e.catatan?`<small style="color:var(--red);font-weight:600">${esc(e.catatan)}</small>`:""}</a>`;
  }).join(""):"<p class=note style=margin-top:12px>Tidak ada jadwal yang sesuai dengan filter.</p>";
+ if(EV_NEW){const el=document.getElementById("evc-"+EV_NEW);if(el){el.classList.add("flash");el.scrollIntoView({block:"center",behavior:"smooth"})}EV_NEW=""}
 }
 
-async function evtList(){
+async function evtList(local){
  const st=TP=="st";
- shell(TN(),`<div class=seg><a class="${st?"":"on"}" onclick="gabungan()">Inspeksi gabungan</a><a class="${st?"on":""}" onclick="stQr()">Safety talk</a></div><div id=m0>${skelList(4)}</div>`,AK,"kegiatan()");
- try{
-  const r=await post({action:"sahabatEvtDaftar",token:S.token,tipe:TP});if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
-  EV_DATA=r.data||[];EV_BUAT=!!r.buat;
-  const areas=[...new Set(EV_DATA.map(x=>x.area).filter(Boolean))].sort();
-  const months=[...new Set(EV_DATA.map(x=>x.mulai.slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
-  shell(TN(),`<div class=seg><a class="${st?"":"on"}" onclick="gabungan()">Inspeksi gabungan</a><a class="${st?"on":""}" onclick="stQr()">Safety talk</a></div>
+ const seg=`<div class=seg><a class="${st?"":"on"}" onclick="gabungan()">Inspeksi gabungan</a><a class="${st?"on":""}" onclick="stQr()">Safety talk</a></div>`;
+ if(!local){
+  shell(TN(),`${seg}<div id=m0>${skelList(4)}</div>`,AK,"kegiatan()");
+  try{
+   const r=await post({action:"sahabatEvtDaftar",token:S.token,tipe:TP});if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
+   EV_DATA=r.data||[];EV_BUAT=!!r.buat;
+  }catch(e){const m=$("#m0");if(m)m.innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)}</p>`;return}
+ }
+ const areas=[...new Set(EV_DATA.map(x=>x.area).filter(Boolean))].sort();
+ const months=[...new Set(EV_DATA.map(x=>x.mulai.slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
+ shell(TN(),`${seg}
 <div style="display:grid;gap:8px;grid-template-columns:${EV_BUAT?"1fr 1fr":"1fr"}">${EV_BUAT?`<button class=go onclick=evtBaru()>+ ${st?"Buat sesi":"Jadwalkan"}</button>`:""}<button class="${EV_BUAT?"ghost":"go"}" onclick="bukaScan('evtBack()')">Scan QR Kehadiran</button></div>
-${st?`<p class=note style="margin-top:10px">Pemateri membuat sesi, menampilkan QR, lalu peserta scan menggunakan aplikasi. Kehadiran dan capaian SAP tercatat otomatis saat sesi ditutup.</p>`:""}
+${st?`<p class=note style="margin-top:10px">Pemateri membuat sesi, menampilkan QR, lalu peserta scan menggunakan aplikasi. Kehadiran dan capaian SAP tercatat otomatis saat sesi ditutup.</p>`:`<button class=ghost style="width:100%;margin-top:8px" onclick="picaMon()">Monitoring tindak lanjut PICA</button>`}
 <div class=ev-fbox><div class=ev-fgrid><input id=ev-q class=w placeholder="Cari judul, area, lokasi, atau pemateri..." oninput="evtRender()"><select id=ev-st onchange="evtRender()"><option value="">Semua status</option><option value="_aktif">Aktif (Terjadwal & Berlangsung)</option><option value="Terjadwal">Terjadwal</option><option value="Berlangsung">Berlangsung</option><option value="Menunggu penutupan">Menunggu penutupan</option><option value="Selesai">Selesai</option><option value="Dibatalkan">Dibatalkan</option></select><select id=ev-ar onchange="evtRender()"><option value="">Semua area</option>${areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("")}</select><select id=ev-bln onchange="evtRender()"><option value="">Semua periode</option><option value="_today">Hari ini</option>${months.map(m=>`<option value="${esc(m)}">${esc(EV_BLN[parseInt(m.split("-")[1])-1]+" "+m.split("-")[0])}</option>`).join("")}</select></div><div class=ev-fbar><span id=ev-count></span><a class=lnk style="margin:0" onclick="evtList()">Segarkan</a></div></div>
 <div id=ev-list></div>`,AK,"kegiatan()");evtRender();
- }catch(e){$("#m0").innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)}</p>`}
 }
 
 function evtBaru(){const st=TP=="st",n=new Date(),t=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes());
@@ -674,13 +731,15 @@ function evtBaru(){const st=TP=="st",n=new Date(),t=d=>d.getFullYear()+"-"+p2(d.
 
 async function evtSimpan(e){
  e.preventDefault();const b=$("button.go"),done=btnLoad(b,"Menyimpan jadwal...");msg("");
+ procShow("Menyimpan jadwal","Mencatat "+TN().toLowerCase()+" baru...","Menyimpan ke Google Sheets",55);
  try{
   const r=await post({action:"sahabatEvtBuat",token:S.token,tipe:TP,f:{judul:$("#ej").value,mulai:$("#em").value.replace("T"," "),selesai:$("#es").value.replace("T"," "),area:$("#ea").value,lokasi:$("#el").value,catatan:$("#ec")?$("#ec").value:""}});
-  if(r.auth===false)return login();
-  if(!r.success){msg(r.message);done();return}
-  toast("Jadwal kegiatan berhasil disimpan","ok");
-  evtList();
- }catch(x){msg("Tidak ada koneksi.");done()}
+  if(r.auth===false){procHide();return login()}
+  if(!r.success){procHide();msg(r.message);done();return}
+  if(r.ev){EV_DATA.unshift(r.ev);EV_NEW=r.ev.id}
+  await procDone("Jadwal tersimpan","Menampilkan daftar jadwal...");
+  evtList(!!r.ev);
+ }catch(x){procHide();msg(x.message||"Tidak ada koneksi.");done()}
 }
 
 async function evtKelola(id){
@@ -717,11 +776,12 @@ async function evtBatal(id){
  procShow("Membatalkan Jadwal","Menandai status jadwal menjadi Dibatalkan...","");
  try{
   const r=await post({action:"sahabatEvtBatal",token:S.token,id,alasan});
-  procHide();
-  if(r.auth===false)return login();
-  if(!r.success)return alert(r.message||"Gagal membatalkan jadwal.");
-  toast("Jadwal berhasil dibatalkan","warn");
-  evtList();
+  if(r.auth===false){procHide();return login()}
+  if(!r.success){procHide();return alert(r.message||"Gagal membatalkan jadwal.")}
+  const e0=EV_DATA.find(x=>x.id===id);
+  if(e0){e0.status="Dibatalkan";e0.st="Dibatalkan";e0.catatan=(e0.catatan?e0.catatan+" | ":"")+"Dibatalkan oleh "+(S.profil.nama||"")+(alasan?": "+alasan:"");EV_NEW=id}
+  await procDone("Jadwal dibatalkan");
+  evtList(!!e0);
  }catch(e){procHide();alert("Gagal: "+e.message)}
 }
 async function evtHapus(id){
@@ -729,11 +789,11 @@ async function evtHapus(id){
  procShow("Menghapus Jadwal","Menghapus jadwal dan data scan kehadiran...","");
  try{
   const r=await post({action:"sahabatEvtHapus",token:S.token,id});
-  procHide();
-  if(r.auth===false)return login();
-  if(!r.success)return alert(r.message||"Fitur hapus permanen belum aktif di server. Gunakan 'Batalkan jadwal'.");
-  toast("Jadwal berhasil dihapus permanen","ok");
-  evtList();
+  if(r.auth===false){procHide();return login()}
+  if(!r.success){procHide();return alert(r.message||"Fitur hapus permanen belum aktif di server. Gunakan 'Batalkan jadwal'.")}
+  const n0=EV_DATA.length;EV_DATA=EV_DATA.filter(x=>x.id!==id);
+  await procDone("Jadwal dihapus");
+  evtList(n0!==EV_DATA.length);
  }catch(e){procHide();alert("Gagal: "+e.message)}
 }
 
@@ -793,7 +853,7 @@ async function evtKirim(e,id){
    });
   }
   procShow(`Langkah ${TP=="gab"?3:2} dari ${totalSteps}`,"Mengunci kehadiran & menyimpan data...","Mengirim laporan ke server",72);
-  const r=await post({action:"sahabatEvtTutup",token:S.token,id,fotos,fotos2,temuan:temuan.map(({foto,...rest})=>rest)});
+  const r=await post({action:"sahabatEvtTutup",token:S.token,id,fotos,fotos2,temuan});
   if(r.auth===false){procHide();return login()}
   if(!r.success){procHide();msg(r.message||"Gagal menutup.");done();return}
 
@@ -816,16 +876,24 @@ async function evtKirim(e,id){
 
 async function evtUnduhPica(id){
  const done=btnLoad($("#btn-pica-dl"),"Menyiapkan Excel...");
- procShow("Membuat Dokumen PICA","Menyiapkan pustaka Excel & daftar hadir...","",45);
+ procShow("Membuat Dokumen PICA","Mengambil data temuan terbaru dari server...","",35);
  try{
-  const cur=(EV_CUR&&EV_CUR.e&&EV_CUR.e.id===id)?EV_CUR:await post({action:"sahabatEvtQr",token:S.token,id});
-  if(!cur||!cur.success)throw new Error("Data kegiatan tidak ditemukan.");
-  procShow("Membuat Dokumen PICA","Menyusun lembar kerja PICA (.xlsx)...","",85);await tickUI();
+  const cur=await post({action:"sahabatEvtQr",token:S.token,id},{quiet:true});
+  if(!cur||!cur.success)throw new Error((cur&&cur.message)||"Data kegiatan tidak ditemukan.");
+  procShow("Membuat Dokumen PICA","Menyusun lembar kerja PICA (.xlsx)...","Memuat foto temuan & daftar hadir",75);await tickUI();
   const saved=(S.picaLast&&S.picaLast.id===id)?S.picaLast.data:null;
-  await buatPicaXlsx({e:cur.e,shift:saved?.shift||"1 (Siang)",site:saved?.site||"Lahat",pj:saved?.pj||"",temuan:saved?.temuan||[],hadir:cur.hadir||[]});
-  toast("File Excel PICA & Daftar Hadir berhasil diunduh","ok");
- }catch(e){toast("Gagal membuat file PICA: "+e.message,"err")}
- finally{procHide();done()}
+  const srv=(cur.temuan||[]).map(x=>({l:x.l,d:x.d,t:x.t,p:x.p,dp:x.dp,tr:x.tr,s:x.s,ta:x.ta,fu:x.foto,foto:""}));
+  await buatPicaXlsx({e:cur.e,shift:saved?.shift||"1 (Siang)",site:saved?.site||"Lahat",pj:saved?.pj||"",temuan:srv.length?srv:(saved?.temuan||[]),hadir:cur.hadir||[]});
+  await procDone("File PICA berhasil diunduh","Status & tanggal aktual sesuai data monitoring terbaru");
+ }catch(e){procHide();toast("Gagal membuat file PICA: "+e.message,"err")}
+ finally{done()}
+}
+
+async function urlKeDataUri(u){
+ try{
+  const r=await fetch(u);if(!r.ok)return"";const b=await r.blob();
+  return await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result));fr.onerror=()=>ok("");fr.readAsDataURL(b)});
+ }catch(e){return""}
 }
 
 async function buatPicaXlsx(cfg){
@@ -870,11 +938,12 @@ async function buatPicaXlsx(cfg){
  for(let r=8;r<=9;r++)for(let c=2;c<=9;c++)ws.getCell(r,c).border=bdr;
 
  const list=cfg.temuan&&cfg.temuan.length?cfg.temuan:[{l:e.lokasi||e.area||"-",d:"Nihil / Tidak ditemukan temuan penyimpangan",t:"-",p:"-",dp:"",tr:"",s:"",foto:""}];
+ for(const it of list){if(!it.foto&&it.fu)it.foto=await urlKeDataUri(it.fu)}
  let curR=10;
  list.forEach((item,idx)=>{
   const picTxt=[item.p,item.dp].filter(Boolean).join(" - ")||"-";
   const tglRenc=item.tr?fmtTglIndo(item.tr):"-";
-  const tglAkt=item.s==="Closed"?fmtTglIndo(ymd(new Date())):"";
+  const tglAkt=item.s==="Closed"?fmtTglIndo(item.ta||ymd(new Date())):"";
   const vals=[[2,idx+1,"center"],[3,item.l||e.lokasi||"-","left"],[4,"","center"],[5,item.d||"-","left"],[6,item.t||"-","left"],[7,picTxt,"center"],[8,tglRenc,"center"],[9,tglAkt,"center"]];
   vals.forEach(([c,val,al])=>{
    const cell=ws.getCell(curR,c);cell.value=val;cell.font=fReg;cell.border=bdr;
@@ -1071,8 +1140,160 @@ async function kirimF(e,n){
  }catch(x){procHide();msg("Gagal: "+x.message);done()}
 }
 
+// ==================== APPROVAL SAYA (temuan yang saya laporkan) ====================
+let APR_DATA=[];
+function aprAlert(n){
+ const el=$("#apr-alert");if(!el)return;
+ el.innerHTML=n>0?`<a class=apr-alert onclick="approvalSaya()"><span class=ti style="background:#fff;color:#B26A00">${ic("check")}</span><div><b>${n} temuan menunggu approval Anda</b><small>Anda pelapor temuan ini. Ketuk untuk memeriksa bukti closing dari kontraktor.</small></div></a>`:"";
+}
+async function aprPoll(force){
+ if(!force&&Date.now()-(S.at||0)<12e4){badge2(S.apr||0);aprAlert(S.apr||0);return}
+ try{
+  const r=await post({action:"sahabatApprovalSaya",token:S.token,hitung:true},{quiet:true});
+  if(r.success){S.apr=r.jumlah||0;S.at=Date.now();save();badge2(S.apr);aprAlert(S.apr)}
+ }catch(e){}
+}
+function aprCard(x,i){
+ const R=/high/i.test(x.risiko)?"h":/med/i.test(x.risiko)?"m":"l";
+ const img=(u,cap)=>u?`<figure><a href="${esc(u)}" target=_blank rel=noopener><img src="${esc(u)}" loading=lazy alt="${cap}"></a><figcaption>${cap}</figcaption></figure>`:`<figure><div class=apr-noimg>Tidak ada foto</div><figcaption>${cap}</figcaption></figure>`;
+ return `<div class=fcard id=apr-${i} style="margin-top:12px">
+ <div class="r r${R}" style="text-align:left;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${esc(x.risiko||"-")} · ID ${esc(x.id)}</span><span>${esc(x.perusahaan)}</span></div>
+ <small style="display:block;margin-top:8px">${esc(x.tgl)} · ${esc(x.area)} / ${esc(x.lokasi)}${x.deptPic?" · "+esc(x.deptPic):""}${x.diajukan?" · Diajukan "+esc(x.diajukan):""}</small>
+ <p style="margin-top:8px"><b>Bahaya:</b> ${esc(x.bahaya)}</p>
+ <p style="margin-top:6px"><b>Tindak lanjut PIC:</b> ${esc(x.tindakan||"-")}</p>
+ ${x.jmlReject?`<small style="display:block;margin-top:6px;color:var(--red)">Sudah ditolak ${x.jmlReject}x. Alasan terakhir: ${esc(x.alasanReject)}</small>`:""}
+ <div class=apr-ph style="margin-top:10px">${img((x.fotoAwal||[])[0],"Temuan awal")}${img(x.fotoClosing,"Bukti closing")}</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class=grnb onclick="aprPutus(${i},'approve')">Setujui</button><button class=danb onclick="aprTolakForm(${i})">Tolak</button></div>
+ <div id=apr-rj-${i}></div></div>`;
+}
+function aprHtml(){
+ const intro=`<p class=note style="margin-top:0">Temuan di bawah ini Anda laporkan ke kontraktor dan PIC-nya sudah mengajukan closing. Periksa bukti perbaikannya, lalu setujui atau tolak.</p>`;
+ if(!APR_DATA.length)return `${intro}<div class=fcard><p class=note style="margin:0">Tidak ada temuan yang menunggu approval Anda.</p></div>`;
+ return intro+APR_DATA.map(aprCard).join("");
+}
+async function approvalSaya(){
+ shell("Approval saya",`<div id=m0>${skelList(3)}</div>`,"Approval saya",1);
+ try{
+  const r=await post({action:"sahabatApprovalSaya",token:S.token});
+  if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
+  APR_DATA=r.data||[];S.apr=r.jumlah??APR_DATA.length;S.at=Date.now();save();badge2(S.apr);
+  shell("Approval saya",aprHtml(),"Approval saya",1);
+ }catch(e){const m=$("#m0");if(m)m.innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)}</p>`}
+}
+function aprTolakForm(i){
+ const b=$("#apr-rj-"+i);if(!b)return;
+ if(b.innerHTML){b.innerHTML="";return}
+ b.innerHTML=`<div class=tm style="margin-top:10px"><label>Alasan penolakan (dikirim ke PIC kontraktor)<textarea id=apr-al-${i} placeholder="Contoh: Foto closing belum menunjukkan perbaikan di lokasi yang sama."></textarea></label><button type=button class=danb onclick="aprPutus(${i},'reject')">Kirim penolakan</button></div>`;
+ const t=$("#apr-al-"+i);if(t)t.focus();
+}
+async function aprPutus(i,k){
+ const x=APR_DATA[i];if(!x)return;
+ let alasan="";
+ if(k==="reject"){alasan=($("#apr-al-"+i)?.value||"").trim();if(!alasan){toast("Alasan penolakan wajib diisi","warn");return}}
+ else if(!confirm("Setujui closing temuan "+x.id+"? Status akan menjadi Closed."))return;
+ const card=$("#apr-"+i),done=busy(card,k==="approve"?"Menyetujui...":"Mengirim penolakan...");
+ try{
+  const r=await post({action:"sahabatApprovalPutus",token:S.token,id:x.id,keputusan:k,alasan});
+  if(r.auth===false)return login();
+  if(!r.success){done();toast(r.message||"Gagal menyimpan keputusan","err");return}
+  toast(r.message,r.emailTerkirim===false?"warn":"ok",4200);
+  if(card){card.classList.remove("busy");card.classList.add("leave");await sleep(330)}
+  APR_DATA=APR_DATA.filter(y=>y.id!==x.id);S.apr=APR_DATA.length;S.at=Date.now();save();badge2(S.apr);
+  const pg=$("main.page");if(pg&&/Approval saya/.test($("header.top h1")?.textContent||""))pg.innerHTML=aprHtml();
+ }catch(e){done();toast("Gagal: "+e.message,"err")}
+}
+
+// ==================== MONITORING TINDAK LANJUT PICA (INSPEKSI GABUNGAN) ====================
+let PICA=[],PICA_HSE=false;
+const PICA_PILL={Open:"ev-p-Terjadwal",Progress:"ev-p-Berlangsung",Closed:"ev-p-Selesai"};
+async function picaMon(){
+ shell("Monitoring PICA",`<div id=m0><div class="skel" style="height:96px;width:100%;margin-bottom:10px"></div>${skelList(4)}</div>`,"Monitoring PICA","kegiatan()");
+ try{
+  const r=await post({action:"sahabatPicaMonitor",token:S.token});
+  if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
+  PICA=r.data||[];PICA_HSE=!!r.hse;
+  const evs=[...new Map(PICA.map(x=>[x.ev,x])).values()],dps=[...new Set(PICA.map(x=>x.dp).filter(Boolean))].sort();
+  shell("Monitoring PICA",`<p class=note style="margin-top:0">${PICA_HSE?"Menampilkan seluruh temuan PICA dari inspeksi gabungan.":"Menampilkan temuan PICA untuk departemen / PIC Anda ("+esc(r.deptSaya||"-")+")."}</p>
+<div id=pica-sum></div>
+<div class=ev-fbox><div class=ev-fgrid><input id=pk-q class=w placeholder="Cari temuan, PIC, atau lokasi..." oninput="picaRender()"><select id=pk-st onchange="picaRender()"><option value="">Semua status</option><option value="_buka">Belum Closed</option><option>Open</option><option>Progress</option><option>Closed</option><option value="_telat">Terlambat</option></select><select id=pk-dp onchange="picaRender()"><option value="">Semua departemen PIC</option>${dps.map(d=>`<option>${esc(d)}</option>`).join("")}</select><select id=pk-ev onchange="picaRender()"><option value="">Semua kegiatan</option>${evs.map(x=>`<option value="${esc(x.ev)}">${esc((x.evTgl||"")+" · "+x.evJudul)}</option>`).join("")}</select></div>
+<div class=ev-fbar><span id=pk-count></span><span style="display:flex;gap:14px"><a class=lnk style="margin:0" onclick="picaExport()">Unduh Excel</a><a class=lnk style="margin:0" onclick="picaMon()">Segarkan</a></span></div></div>
+<div id=pica-list></div>`,"Monitoring PICA","kegiatan()");
+  picaRender();
+ }catch(e){const m=$("#m0");if(m)m.innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)}</p>`}
+}
+function picaFiltered(){
+ const q=($("#pk-q")?.value||"").trim().toLowerCase(),st=$("#pk-st")?.value||"",dp=$("#pk-dp")?.value||"",ev=$("#pk-ev")?.value||"";
+ return PICA.filter(x=>{
+  if(q&&!(x.d+" "+x.t+" "+x.p+" "+x.dp+" "+x.l+" "+x.evJudul).toLowerCase().includes(q))return false;
+  if(st==="_buka"&&x.s==="Closed")return false;
+  if(st==="_telat"&&!x.telat)return false;
+  if(st&&st[0]!=="_"&&x.s!==st)return false;
+  if(dp&&x.dp!==dp)return false;
+  if(ev&&x.ev!==ev)return false;
+  return true;
+ });
+}
+function picaRender(){
+ const L=picaFiltered(),n=s=>L.filter(x=>x.s===s).length,tl=L.filter(x=>x.telat).length,pct=L.length?Math.round(n("Closed")*100/L.length):0;
+ const sum=$("#pica-sum");if(sum)sum.innerHTML=`<div class=fcard style="margin-top:12px"><div class=cap-head><div><small>Tingkat penyelesaian</small><div class=big>${pct}%</div></div><small>${n("Closed")} dari ${L.length} temuan sudah Closed</small></div><div class=pb><i style="width:${pct}%;background:var(--grn)"></i></div><div class=st-tiles><div class=st-tile><b>${L.length}</b><span>Total</span></div><div class=st-tile><b style="color:var(--amb)">${n("Open")}</b><span>Open</span></div><div class=st-tile><b style="color:var(--blue)">${n("Progress")}</b><span>Progress</span></div><div class=st-tile><b style="color:var(--grn)">${n("Closed")}</b><span>Closed</span></div><div class=st-tile><b style="color:var(--red)">${tl}</b><span>Terlambat</span></div></div></div>`;
+ const cnt=$("#pk-count");if(cnt)cnt.innerHTML=`Menampilkan <b>${L.length}</b> dari ${PICA.length} temuan`;
+ const box=$("#pica-list");if(!box)return;
+ box.innerHTML=L.length?L.map(x=>{
+  const i=PICA.indexOf(x);
+  return `<div class="cd ${x.telat?"h":x.s=="Progress"?"b":x.s=="Open"?"m":""}" id=pk-${i}>
+  <div><span class="ev-pill ${PICA_PILL[x.s]||""}">${esc(x.s)}</span>${x.telat?`<span class="ev-pill ev-p-Dibatalkan">Terlambat ${x.telat} hari</span>`:""}<b>${esc(x.evJudul)}</b></div>
+  <span>${esc(x.d)}</span>
+  <small>Tindakan: ${esc(x.t||"-")}</small>
+  <small>PIC: ${esc(x.p||"-")}${x.dp?" · "+esc(x.dp):""} · Lokasi: ${esc(x.l||"-")}</small>
+  <small>Kegiatan ${esc(x.evTgl?fmtTglIndo(x.evTgl):"-")} · Rencana: ${esc(x.tr?fmtTglIndo(x.tr):"-")}${x.ta?" · Aktual: "+esc(fmtTglIndo(x.ta)):""}</small>
+  ${x.tu?`<small>Update terakhir: ${esc(x.tu)} oleh ${esc(x.oleh)}${x.cat?" · "+esc(x.cat):""}</small>`:""}
+  <div style="display:flex;gap:14px;flex-wrap:wrap">${x.foto?`<a class=lnk style="margin:0" href="${esc(x.foto)}" target=_blank rel=noopener>Foto temuan</a>`:""}${x.fp?`<a class=lnk style="margin:0" href="${esc(x.fp)}" target=_blank rel=noopener>Bukti perbaikan</a>`:""}${x.bisa&&(x.s!=="Closed"||PICA_HSE)?`<a class=lnk style="margin:0" onclick="picaEdit(${i})">Update status</a>`:""}</div>
+  <div id=pk-f-${i}></div></div>`;
+ }).join(""):"<p class=note style=margin-top:12px>Tidak ada temuan yang sesuai dengan filter.</p>";
+}
+function picaEdit(i){
+ const x=PICA[i],b=$("#pk-f-"+i);if(!x||!b)return;
+ if(b.innerHTML){b.innerHTML="";return}
+ b.innerHTML=`<form class=tm style="margin-top:8px" onsubmit="picaSimpan(event,${i})">
+ <label>Status<select id=pf-s-${i} required>${["Open","Progress","Closed"].map(s=>`<option${s===x.s?" selected":""}>${s}</option>`).join("")}</select></label>
+ <label>Catatan progres<textarea id=pf-c-${i} placeholder="Apa yang sudah dikerjakan?">${esc(x.cat||"")}</textarea></label>
+ <label>Foto bukti perbaikan (wajib bila Closed)<input type=file id=pf-f-${i} accept="image/*"></label>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="go sm-btn">Simpan</button><button type=button class="ghost sm-btn" onclick="document.getElementById('pk-f-${i}').innerHTML=''">Batal</button></div></form>`;
+}
+async function picaSimpan(e,i){
+ e.preventDefault();const x=PICA[i],s=$("#pf-s-"+i).value,f=$("#pf-f-"+i).files[0];
+ if(s==="Closed"&&!f)return toast("Foto bukti perbaikan wajib untuk status Closed","warn");
+ const card=$("#pk-"+i),done=busy(card,"Menyimpan...");
+ try{
+  const foto=f?await kecil(f):"";
+  const r=await post({action:"sahabatPicaUpdate",token:S.token,ev:x.ev,no:x.no,status:s,catatan:$("#pf-c-"+i).value,foto});
+  if(r.auth===false)return login();
+  if(!r.success){done();toast(r.message||"Gagal menyimpan","err");return}
+  PICA[i]=r.item;toast(r.message,"ok");picaRender();
+  const c2=$("#pk-"+i);if(c2)c2.classList.add("flash");
+ }catch(err){done();toast("Gagal: "+err.message,"err")}
+}
+async function picaExport(){
+ const L=picaFiltered();if(!L.length)return toast("Tidak ada data untuk diunduh","warn");
+ procShow("Membuat Excel","Menyusun rekap monitoring PICA...","",50);
+ try{
+  await loadScript(CDN.xlsx);
+  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet("Monitoring PICA");
+  ws.columns=[{header:"No",key:"no",width:5},{header:"Kegiatan",key:"ev",width:30},{header:"Tgl Kegiatan",key:"tg",width:13},{header:"Lokasi",key:"l",width:24},{header:"Temuan",key:"d",width:42},{header:"Tindakan Perbaikan",key:"t",width:42},{header:"PIC",key:"p",width:20},{header:"Departemen PIC",key:"dp",width:22},{header:"Rencana",key:"tr",width:12},{header:"Aktual",key:"ta",width:12},{header:"Status",key:"s",width:11},{header:"Terlambat (hari)",key:"tl",width:10},{header:"Catatan Progres",key:"c",width:34},{header:"Update Terakhir",key:"tu",width:20}];
+  L.forEach((x,i)=>ws.addRow({no:i+1,ev:x.evJudul,tg:x.evTgl,l:x.l,d:x.d,t:x.t,p:x.p,dp:x.dp,tr:x.tr,ta:x.ta,s:x.s,tl:x.telat||"",c:x.cat,tu:x.tu}));
+  const hd=ws.getRow(1);hd.font={bold:true,color:{argb:"FFFFFFFF"}};hd.alignment={vertical:"middle",horizontal:"center",wrapText:true};hd.height=30;
+  hd.eachCell(c=>{c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF0B2559"}}});
+  ws.eachRow((r,n)=>{r.eachCell(c=>{c.border={top:{style:"thin"},left:{style:"thin"},bottom:{style:"thin"},right:{style:"thin"}};if(n>1)c.alignment={vertical:"top",wrapText:true}})});
+  ws.views=[{state:"frozen",ySplit:1}];ws.autoFilter={from:"A1",to:"N1"};
+  const buf=await wb.xlsx.writeBuffer(),a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+  a.download="Monitoring_PICA_"+ymd(new Date())+".xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  await procDone("Excel berhasil dibuat",L.length+" temuan diekspor");
+ }catch(e){procHide();toast("Gagal membuat Excel: "+e.message,"err")}
+}
+
 // ==================== MODE DEVELOPER (KHUSUS NIK 002.24.01287) ====================
-let DEV_TAB="fb",DEV_FB_FORM="hazard",DEV_FB_LIST=[],DEV_PICS=[],DEV_ANTREAN=[],DEV_APR_Q=[],DEV_AKUN=[];
+let DEV_TAB="fb",DEV_FB_FORM="hazard",DEV_FB_LIST=[],DEV_PICS=[],DEV_ANTREAN=[],DEV_APR_Q=[],DEV_AKUN=[],DEV_AKUN_FLASH=-1;
 function bukaDev(tab){
  if(!DEV())return menu();
  DEV_TAB=tab||DEV_TAB||"fb";
@@ -1081,11 +1302,13 @@ function bukaDev(tab){
   <a class="${DEV_TAB=="pic"?"on":""}" onclick="bukaDev('pic')">2. Email PIC & Log</a>
   <a class="${DEV_TAB=="apr"?"on":""}" onclick="bukaDev('apr')">3. Approval</a>
   <a class="${DEV_TAB=="akun"?"on":""}" onclick="bukaDev('akun')">4. Akun Pengawas</a>
+  <a class="${DEV_TAB=="kar"?"on":""}" onclick="bukaDev('kar')">5. Data Karyawan</a>
  </div>`;
  shell("Mode Developer",`${seg}<div id=dev-body>${skelList(4)}</div>`,"Mode Developer",1);
  if(DEV_TAB=="fb")devRenderFb();
  else if(DEV_TAB=="pic")devRenderPic();
  else if(DEV_TAB=="apr")devRenderApr();
+ else if(DEV_TAB=="kar")devRenderKar();
  else devRenderAkun();
 }
 
@@ -1283,6 +1506,7 @@ async function devResendEmailIdx(idx){
 }
 
 // --- TAB 3: PUSAT KONTROL APPROVAL TEMUAN ---
+const aprPenerimaTxt=t=>{const m=String(t||"").match(/^AKUN:\d+ \| (.*)$/);return m?"Akun SAHABAT "+m[1]:(t||"-")};
 async function devRenderApr(){
  const B=$("#dev-body");if(!B)return;
  B.innerHTML=skelList(4);
@@ -1312,7 +1536,7 @@ async function devRenderApr(){
       <span class="ev-pill ${isBanding?"ev-p-Berlangsung":"ev-p-Terjadwal"}">${esc(isBanding?"BANDING PENDING":x.statusApproval||x.statusPortal)}</span>
      </div>
      <span>${esc(x.bahaya)}</span>
-     <small>Pelapor: ${esc(x.pelapor)} (${esc(x.deptPelapor)}) · Email Approval: ${esc(x.penerimaEmail||"-")}</small>
+     <small>Pelapor: ${esc(x.pelapor)} (${esc(x.deptPelapor)}) · Penerima approval: ${esc(aprPenerimaTxt(x.penerimaEmail))}</small>
      ${isBanding?`<small style="color:var(--blue);font-weight:600">Alasan Banding: ${esc(x.bandingAlasan)}</small>`:""}
      <div style="display:flex;gap:8px;flex-wrap:wrap">
       ${x.fotoAwal?`<a href="${esc(x.fotoAwal)}" target=_blank class=lnk style="margin:0">Lihat Foto Awal</a>`:""}
@@ -1353,18 +1577,23 @@ async function devActAprIdx(idx,keputusan,tipe){
 }
 
 // --- TAB 4: KELOLA AKUN PENGAWAS ---
-async function devRenderAkun(){
+function devAkunSum(){
+ const e=$("#ak-sum");if(e)e.innerHTML=`Menunggu konfirmasi: <b>${DEV_AKUN.filter(x=>x.status!=="Disetujui").length}</b> akun`;
+ const t=$("#ak-tot");if(t)t.textContent=DEV_AKUN.length;
+}
+async function devRenderAkun(soft){
  const B=$("#dev-body");if(!B)return;
- B.innerHTML=skelList(5);
+ const lunak=!!soft&&DEV_AKUN.length>0;
+ if(lunak)B.classList.add("busy");else B.innerHTML=skelList(5);
  try{
   const r=await post({action:"devGetAkunList",token:S.token});
+  B.classList.remove("busy");
   if(!r.success)throw new Error(r.message);
   DEV_AKUN=r.data||[];
-  const tunggu=DEV_AKUN.filter(x=>x.status!=="Disetujui").length;
   B.innerHTML=`<div class=fcard>
    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-    <div><b>Manajemen Akun Pengawas (${DEV_AKUN.length} Akun)</b><br><small>Menunggu konfirmasi: <b>${tunggu}</b> akun</small></div>
-    <button type=button class="ghost sm-btn" onclick="devRenderAkun()">Segarkan</button>
+    <div><b>Manajemen Akun Pengawas (<span id=ak-tot></span> Akun)</b><br><small id=ak-sum></small></div>
+    <button type=button class="ghost sm-btn" onclick="devRenderAkun(true)">Segarkan</button>
    </div>
    <div class=grid style="margin-top:12px">
     <input id=ak-q placeholder="Cari nama, NIK, departemen, atau jabatan..." oninput="devFilterAkun()">
@@ -1372,8 +1601,8 @@ async function devRenderAkun(){
    </div>
    <div id=ak-list></div>
   </div>`;
-  devFilterAkun();
- }catch(e){B.innerHTML=`<p class=note>Gagal memuat daftar akun: ${esc(e.message)}</p>`}
+  devAkunSum();devFilterAkun();
+ }catch(e){B.classList.remove("busy");B.innerHTML=`<p class=note>Gagal memuat daftar akun: ${esc(e.message)}</p>`}
 }
 function devFilterAkun(){
  const box=$("#ak-list");if(!box)return;
@@ -1385,7 +1614,7 @@ function devFilterAkun(){
  });
  box.innerHTML=items.length?items.map(({x,idx})=>{
   const ok=x.status==="Disetujui";
-  return `<div class="dev-card" style="border-left:4px solid ${ok?"var(--grn)":"var(--amb)"}">
+  return `<div class="dev-card" id="ak-c-${idx}" style="border-left:4px solid ${ok?"var(--grn)":"var(--amb)"}">
    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
     <div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)} (${esc(x.jabatan)})</small></div>
     <span class="ev-pill ${ok?"ev-p-Selesai":"ev-p-Terjadwal"}">${esc(x.status||"-")}</span>
@@ -1397,6 +1626,7 @@ function devFilterAkun(){
    </div>
   </div>`;
  }).join(""):"<p class=note>Tidak ada akun yang cocok dengan filter.</p>";
+ if(DEV_AKUN_FLASH>=0){const el=$("#ak-c-"+DEV_AKUN_FLASH);if(el)el.classList.add("flash");DEV_AKUN_FLASH=-1}
 }
 async function devAkunActIdx(idx,aksi,status){
  const item=DEV_AKUN[idx];if(!item)return;
@@ -1407,11 +1637,148 @@ async function devAkunActIdx(idx,aksi,status){
  }else if(aksi==="hapus"){
   if(!confirm("Hapus akun "+item.nama+" ("+item.nik+") secara permanen?"))return;
  }
- procShow("Memperbarui Akun","Memproses perubahan akun "+item.nik+"...","");
+ const lbl=aksi==="hapus"?"Menghapus...":aksi==="resetPin"?"Mereset PIN...":status==="Disetujui"?"Menyetujui...":"Menonaktifkan...";
+ const done=busy($("#ak-c-"+idx),lbl);
  try{
   const r=await post({action:"devUpdateAkun",token:S.token,nik:item.nik,aksi,status,pinBaru});
-  procHide();if(!r.success)throw new Error(r.message);
-  toast(r.message,"ok");devRenderAkun();
+  if(!r.success)throw new Error(r.message);
+  toast(r.message,"ok");
+  if(r.hapus)DEV_AKUN.splice(idx,1);
+  else{if(r.status)item.status=r.status;DEV_AKUN_FLASH=idx}
+  devAkunSum();devFilterAkun();
+ }catch(err){done();toast("Gagal: "+err.message,"err")}
+}
+
+// --- TAB 5: DATA KARYAWAN ---
+let DEV_KAR=[],DEV_KAR_MAX=60,DEV_KAR_FLASH="",KI_ROWS=[];
+function devSegarMasters(){
+ post({action:"sahabatMasters",token:S.token},{quiet:true}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();if(m.profil)S.profil=Object.assign(S.profil||{},m.profil);save()}}).catch(()=>{});
+}
+function parseKarText(txt){
+ const rows=[],bad=[];
+ String(txt||"").split(/\r?\n/).forEach((ln,i)=>{
+  if(!ln.trim())return;
+  let c=ln.split("\t");if(c.length<3)c=ln.split(";");if(c.length<3)c=ln.split(",");
+  c=c.map(x=>x.trim().replace(/^"|"$/g,""));
+  if(i===0&&/nik/i.test(c[0]))return;
+  const nik=c[0]||"",nama=c[1]||"",dept=c[2]||"",jabatan=c[3]||"";
+  if(nik.replace(/\D/g,"").length<8||!nama||!dept)bad.push(i+1);else rows.push({nik,nama,dept,jabatan});
+ });
+ return{rows,bad};
+}
+function devKarSum(){const e=$("#kar-n");if(e)e.textContent=DEV_KAR.length}
+async function devRenderKar(soft){
+ const B=$("#dev-body");if(!B)return;
+ const lunak=!!soft&&DEV_KAR.length>0;
+ if(lunak)B.classList.add("busy");else B.innerHTML=skelList(5);
+ try{
+  const r=await post({action:"devGetKaryawan",token:S.token});
+  B.classList.remove("busy");
+  if(!r.success)throw new Error(r.message);
+  DEV_KAR=r.data||[];DEV_KAR_MAX=60;
+  const dps=[...new Set(DEV_KAR.map(x=>x.dept).filter(Boolean))].sort();
+  B.innerHTML=`<div class=fcard>
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+    <div><b>Data Karyawan (<span id=kar-n></span>)</b><br><small>Sumber login, profil, dan daftar departemen. Perubahan langsung berlaku di seluruh aplikasi.</small></div>
+    <button type=button class="ghost sm-btn" onclick="devRenderKar(true)">Segarkan</button>
+   </div>
+   <div class=dev-acts><button type=button class="go sm-btn" onclick="devKarForm(-1)">+ Tambah karyawan</button><button type=button class="ghost sm-btn" onclick="devKarImportForm()">Impor dari Excel</button></div>
+   <div id=kar-form></div>
+   <div class=grid style="margin-top:12px">
+    <input id=kar-q placeholder="Cari nama, NIK, departemen, atau jabatan..." oninput="DEV_KAR_MAX=60;devFilterKar()">
+    <select id=kar-dp onchange="DEV_KAR_MAX=60;devFilterKar()"><option value="">Semua departemen</option>${dps.map(d=>`<option>${esc(d)}</option>`).join("")}</select>
+   </div>
+   <div id=kar-list></div>
+  </div>`;
+  devKarSum();devFilterKar();
+ }catch(e){B.classList.remove("busy");B.innerHTML=`<p class=note>Gagal memuat data karyawan: ${esc(e.message)}</p>`}
+}
+function devFilterKar(){
+ const box=$("#kar-list");if(!box)return;
+ const q=($("#kar-q")?.value||"").toLowerCase(),dp=$("#kar-dp")?.value||"";
+ const all=DEV_KAR.map((x,idx)=>({x,idx})).filter(({x})=>{
+  if(q&&!(x.nama+" "+x.nik+" "+x.dept+" "+x.jabatan).toLowerCase().includes(q))return false;
+  if(dp&&x.dept!==dp)return false;
+  return true;
+ });
+ const items=all.slice(0,DEV_KAR_MAX);
+ box.innerHTML=(items.length?items.map(({x,idx})=>{
+  const a=x.akun,pill=a==="Disetujui"?`<span class="ev-pill ev-p-Selesai">Akun aktif</span>`:a?`<span class="ev-pill ev-p-Terjadwal">Akun: ${esc(a)}</span>`:`<span class="ev-pill ev-p-Dibatalkan" style="background:#EEF1F6;color:var(--mut)">Belum punya akun</span>`;
+  return `<div class="dev-card" id="kr-c-${idx}">
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)}${x.jabatan?" · "+esc(x.jabatan):""}</small></div>${pill}</div>
+   <div class=dev-acts><button type=button class="ghost sm-btn" onclick="devKarForm(${idx})">Edit</button><button type=button class="danb sm-btn" onclick="devKarHapus(${idx})">Hapus</button></div>
+  </div>`;
+ }).join(""):"<p class=note>Tidak ada karyawan yang cocok dengan filter.</p>")+(all.length>items.length?`<button type=button class="ghost" style="width:100%;margin-top:10px" onclick="DEV_KAR_MAX+=60;devFilterKar()">Tampilkan lebih banyak (${all.length-items.length} lagi)</button>`:"");
+ if(DEV_KAR_FLASH){const i=DEV_KAR.findIndex(x=>x.nik===DEV_KAR_FLASH),el=$("#kr-c-"+i);if(el){el.classList.add("flash");el.scrollIntoView({block:"center",behavior:"smooth"})}DEV_KAR_FLASH=""}
+}
+function devKarForm(idx){
+ const x=idx>=0?DEV_KAR[idx]:{nik:"",nama:"",dept:"",jabatan:""},dps=[...new Set([...(S.masters?.dept||[]),...DEV_KAR.map(k=>k.dept)].filter(Boolean))].sort();
+ $("#kar-form").innerHTML=`<form class=tm style="margin-top:12px" onsubmit="devKarSimpan(event,${idx})">
+  <b>${idx>=0?"Edit data karyawan":"Tambah karyawan baru"}</b>
+  <div class=grid>
+   <label>NIK<input id=kr-nik required value="${esc(x.nik)}" ${idx>=0?"readonly style=\"background:#F2F5FA\"":""} placeholder="002.24.01287"></label>
+   <label>Nama lengkap<input id=kr-nama required value="${esc(x.nama)}"></label>
+   <label>Departemen<input id=kr-dept required list=dl-kdept value="${esc(x.dept)}" placeholder="Pilih atau ketik departemen"></label>
+   <label>Jabatan<input id=kr-jab value="${esc(x.jabatan)}"></label>
+  </div>
+  <datalist id=dl-kdept>${dps.map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
+  ${idx>=0?`<small>NIK tidak dapat diubah karena terhubung ke akun SAHABAT. Untuk salah NIK, hapus lalu tambahkan ulang.</small>`:""}
+  <div class=dev-acts><button class="go sm-btn">Simpan</button><button type=button class="ghost sm-btn" onclick="$('#kar-form').innerHTML=''">Batal</button></div>
+ </form>`;
+ $("#kr-nama").focus();
+}
+async function devKarSimpan(e,idx){
+ e.preventDefault();const tambah=idx<0,done=btnLoad(e.target.querySelector("button.go"),"Menyimpan...");
+ try{
+  const r=await post({action:"devSaveKaryawan",token:S.token,mode:tambah?"tambah":"ubah",nik:$("#kr-nik").value,nama:$("#kr-nama").value,dept:$("#kr-dept").value,jabatan:$("#kr-jab").value});
+  if(!r.success){done();toast(r.message||"Gagal menyimpan","err");return}
+  const it=Object.assign({akun:""},r.item);
+  if(tambah)DEV_KAR.push(it);else Object.assign(DEV_KAR[idx],{nama:it.nama,dept:it.dept,jabatan:it.jabatan});
+  DEV_KAR_FLASH=it.nik;
+  if(tambah&&$("#kar-q"))$("#kar-q").value=it.nik;
+  $("#kar-form").innerHTML="";devKarSum();devFilterKar();toast(r.message,"ok");devSegarMasters();
+ }catch(err){done();toast("Gagal: "+err.message,"err")}
+}
+async function devKarHapus(idx){
+ const x=DEV_KAR[idx];if(!x)return;
+ if(!confirm("Hapus "+x.nama+" ("+x.nik+") dari Data Karyawan?\n\nYang bersangkutan langsung tidak bisa masuk ke aplikasi. Riwayat laporannya tidak ikut terhapus."))return;
+ const done=busy($("#kr-c-"+idx),"Menghapus...");
+ try{
+  const r=await post({action:"devHapusKaryawan",token:S.token,nik:x.nik});
+  if(!r.success)throw new Error(r.message);
+  DEV_KAR.splice(idx,1);toast(r.message,"ok");devKarSum();devFilterKar();devSegarMasters();
+ }catch(err){done();toast("Gagal: "+err.message,"err")}
+}
+function devKarImportForm(){
+ KI_ROWS=[];
+ $("#kar-form").innerHTML=`<div class=tm style="margin-top:12px">
+  <b>Impor / pembaruan massal</b>
+  <small>Salin dari Excel dengan kolom berurutan <b>NIK, Nama, Departemen, Jabatan</b>, lalu tempel di bawah. NIK yang sudah ada akan diperbarui, NIK baru ditambahkan. Tidak ada data yang dihapus.</small>
+  <textarea id=ki-t rows=7 placeholder="002.24.01287&#9;Nama Karyawan&#9;HSE&#9;Officer"></textarea>
+  <div class=dev-acts><button type=button class="ghost sm-btn" id=ki-cek onclick="devKarCek()">Periksa dulu</button><button type=button class="ghost sm-btn" onclick="$('#kar-form').innerHTML=''">Batal</button></div>
+  <div id=ki-hasil></div>
+ </div>`;
+}
+async function devKarCek(){
+ const {rows,bad}=parseKarText($("#ki-t").value);
+ if(!rows.length)return toast("Tidak ada baris valid. Pastikan tiap baris berisi NIK, Nama, Departemen, Jabatan.","warn");
+ const done=btnLoad($("#ki-cek"),"Memeriksa...");
+ try{
+  const r=await post({action:"devImportKaryawan",token:S.token,cek:true,rows});
+  done();if(!r.success)throw new Error(r.message);
+  KI_ROWS=rows;const lewat=bad.length+(r.tidakValid||0);
+  $("#ki-hasil").innerHTML=`<p class=note style="margin:8px 0">Hasil pemeriksaan: <b>${r.baru}</b> karyawan baru, <b>${r.ubah}</b> diperbarui${lewat?`, <span style="color:var(--red)">${lewat} baris dilewati (NIK, nama, atau departemen tidak valid / NIK dobel)</span>`:""}.</p><button type=button class=go id=ki-ok onclick="devKarTerap()">Terapkan perubahan</button>`;
+ }catch(err){done();toast("Gagal: "+err.message,"err")}
+}
+async function devKarTerap(){
+ if(!KI_ROWS.length)return;
+ if(!confirm("Terapkan "+KI_ROWS.length+" baris ke Data Karyawan?"))return;
+ procShow("Mengimpor Data Karyawan","Menulis ke spreadsheet karyawan...","Mohon tunggu, jangan tutup halaman",60);
+ try{
+  const r=await post({action:"devImportKaryawan",token:S.token,rows:KI_ROWS});
+  if(!r.success)throw new Error(r.message);
+  await procDone("Impor selesai",r.message);
+  KI_ROWS=[];devRenderKar(true);devSegarMasters();
  }catch(err){procHide();toast("Gagal: "+err.message,"err")}
 }
 
