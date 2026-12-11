@@ -113,6 +113,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{co
 @media(min-width:900px){.tiles.cp{grid-template-columns:repeat(4,1fr)}.hm.two{grid-template-columns:1.1fr 1fr;align-items:start}.hm>.do{display:block}}
 /* Teks panjang (email, nama, URL) selalu membungkus di dalam bingkai */
 .page,.page *,.dev-card,.proc-box{overflow-wrap:anywhere}
+.page .seg a{flex:0 0 auto;min-width:max-content;overflow-wrap:normal;word-break:normal}
 .page :where(div,span,small,b,a,p,label,h1,h2,h3){min-width:0}
 .dev-card,.fcard,.row,.tile,.tm,.sos-card{max-width:100%;overflow-wrap:anywhere}
 .ev-pill{white-space:nowrap;flex:none;max-width:100%}
@@ -167,7 +168,7 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
 .lh h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.lh small{display:block;margin-top:14px;color:#9FB6E3}
 .lf{display:grid;place-items:start center;padding:0 16px 32px;margin-top:-34px;position:relative}
 .lc{width:100%;max-width:400px;display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--sh-lg);animation:pgIn .32s var(--ease) both}.lc h2{font-size:22px}.alt{text-align:center;margin:-4px 0 0;font-size:14px}.alt2{text-align:center;margin:0;font-size:14px;color:var(--mut)}.lc .alt a,.lc .alt2 a{color:var(--blue);font-weight:700;cursor:pointer}.sub{color:var(--mut);margin-top:-8px}
-.do{display:none}.seg{display:flex;background:#E6ECF6;border-radius:12px;padding:4px;margin-bottom:14px;overflow-x:auto;gap:4px}.seg a{flex:1;text-align:center;padding:9px 8px;border-radius:9px;font-weight:600;font-size:13px;color:var(--mut);white-space:nowrap;transition:all .18s var(--ease)}.seg a.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(15,27,51,.1)}
+.do{display:none}.seg{display:flex;background:#E6ECF6;border-radius:12px;padding:4px;margin-bottom:14px;overflow-x:auto;gap:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.seg::-webkit-scrollbar{display:none}.seg a{flex:1 0 auto;text-align:center;padding:9px 14px;border-radius:9px;font-weight:600;font-size:13px;color:var(--mut);white-space:nowrap;transition:all .18s var(--ease)}.seg a.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(15,27,51,.1)}
 .ev-fbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px;display:grid;gap:10px;box-shadow:var(--sh-sm)}
 .ev-fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ev-fgrid .w{grid-column:1/-1}
 .ev-fbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut)}
@@ -430,7 +431,7 @@ masuk:`<h2>Masuk</h2><p class=sub>Gunakan NIK dan PIN Anda.</p>
 <p id=msg></p><p class=alt2>Belum punya akun? <a onclick="login('daftar')">Daftar akun baru</a></p>`,
 daftar:`<h2>Daftar akun baru</h2><p class=sub>Gunakan NIK karyawan. Akun aktif setelah disetujui admin HSE.</p>
 <label>NIK<input id=nik autocomplete=username placeholder="002.24.01287"></label>
-<label>Email<input id=em type=email autocomplete=email placeholder="nama@perusahaan.com"></label>
+<label>Email <small style="font-weight:400;color:var(--mut)">(opsional, dipakai untuk notifikasi dan lupa PIN)</small><input id=em type=email autocomplete=email placeholder="nama@perusahaan.com"></label>
 <label>PIN<input id=pin type=password inputmode=numeric maxlength=6 autocomplete=new-password placeholder="4-6 angka"></label>
 <label>Ulangi PIN<input id=pin2 type=password inputmode=numeric maxlength=6 autocomplete=new-password placeholder="Ketik ulang PIN" onkeydown="if(event.key=='Enter')auth('sahabatDaftar')"></label>
 <button id=btn-reg class=go onclick="auth('sahabatDaftar')">Daftar</button>
@@ -456,7 +457,7 @@ async function auth(a){
  if(isReg){
   if(!/^\d{4,6}$/.test(pin))return msg("PIN harus 4-6 angka.");
   if(pin!==($("#pin2")?.value||""))return msg("PIN dan ulangi PIN tidak sama.");
-  if(!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em))return msg("Isi email yang valid.");
+  if(em&&!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(em))return msg("Format email tidak valid.");
  }
  const done=btnLoad(btn,isReg?"Mendaftarkan...":"Memverifikasi...");
  msg(isReg?"Mengirim permohonan pendaftaran akun...":"Langkah 1/2: Memverifikasi NIK & PIN...");
@@ -1478,6 +1479,7 @@ function bukaDev(tab){
   <a class="${DEV_TAB=="kar"?"on":""}" onclick="bukaDev('kar')">5. Data Karyawan</a>
  </div>`;
  shell("Mode Developer",`${seg}<div id=dev-body>${skelList(4)}</div>`,"Mode Developer",1);
+ document.querySelector(".seg a.on")?.scrollIntoView({inline:"center",block:"nearest"});
  if(DEV_TAB=="fb")devRenderFb();
  else if(DEV_TAB=="pic")devRenderPic();
  else if(DEV_TAB=="apr")devRenderApr();
