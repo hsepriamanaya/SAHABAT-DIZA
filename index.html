@@ -98,6 +98,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{co
 .tile:hover,.row:hover{transform:translateY(-2px);box-shadow:var(--sh-md);border-color:#C4D2EA}
 .tile:active,.row:active,.cd:active{transform:scale(.985)}
 .tile b{margin-top:8px;font-size:15px}
+.rej-box{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FDECEA;border-left:4px solid #D9534F;color:#7A1F17}.rej-box b{display:block}.rej-box span{display:block;margin-top:6px;font-size:12.5px;color:#9B3A32}.rej-box p{margin:2px 0 0;font-weight:600;white-space:pre-wrap}.rej-box small{display:block;margin-top:6px;color:#9B3A32}em.tolak{font-style:normal;font-size:11px;font-weight:700;background:#D9534F;color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 .tile.has{border-color:#F7B86B;background:linear-gradient(135deg,#fff,#FFF6E6)}.tile.has .tb2{position:absolute;top:-7px;right:-4px;margin:0;box-shadow:0 2px 6px rgba(217,45,32,.4)}.tile{position:relative}
 .tile.cp{flex-direction:row;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;min-width:0}
 .tile.cp .ti{width:38px;height:38px;border-radius:12px;flex:none}
@@ -687,7 +688,7 @@ async function temuan(d){
   shell("Temuan departemen",`<small>Departemen Anda di Data Karyawan: ${esc(r.deptSaya||"-")}</small>
 <label style="margin-top:10px">Departemen PIC<select onchange="temuan(this.value)"><option value="">Pilih departemen</option>${K.map(x=>`<option value="${esc(x)}"${x==r.dept?" selected":""}>${esc(x)} (${r.ringkas[x]})</option>`).join("")}</select></label>
 <input id=cari placeholder="Cari ID, lokasi, atau uraian bahaya" oninput=saring() style="margin-top:12px">
-<div id=tm-list>${r.data.length?r.data.map((t,i)=>`<a class="cd ${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":""}" onclick="detail(${i})"><b>${esc(t.risiko||"-")} · ${esc(t.status)}</b><span>${esc(t.bahaya)}</span><small>${esc(t.tgl)} · ${esc(t.perusahaan)} · ${esc(t.area)} / ${esc(t.lokasi)}</small><small>Pelapor: ${esc(t.pelapor)} · ID ${esc(t.id)} · Ketuk untuk membuka dan menutup temuan</small></a>`).join(""):"<p class=note>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}</div><p id=tm-empty class=note hidden>Tidak ada temuan yang cocok dengan kata kunci pencarian.</p>`,"Temuan departemen",1);badge(S.tot);
+<div id=tm-list>${r.data.length?r.data.map((t,i)=>`<a class="cd ${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":""}" onclick="detail(${i})"><b>${esc(t.risiko||"-")} · ${esc(t.status)}${t.tolak?` <em class=tolak>Ditolak - revisi</em>`:""}</b><span>${esc(t.bahaya)}</span><small>${esc(t.tgl)} · ${esc(t.perusahaan)} · ${esc(t.area)} / ${esc(t.lokasi)}</small><small>Pelapor: ${esc(t.pelapor)} · ID ${esc(t.id)} · Ketuk untuk membuka dan menutup temuan</small></a>`).join(""):"<p class=note>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}</div><p id=tm-empty class=note hidden>Tidak ada temuan yang cocok dengan kata kunci pencarian.</p>`,"Temuan departemen",1);badge(S.tot);
  }catch(e){$("#m0").innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)}</p>`}
 }
 
@@ -697,7 +698,7 @@ function saring(){
  const em=$("#tm-empty");if(em)em.hidden=vis>0||!document.querySelectorAll("#tm-list .cd").length;
 }
 function detail(i){const t=(S.ts||[])[i];if(!t)return temuan();const w=/approval/i.test(t.status),P=S.profil,R=(a,b)=>b?`<div><small>${a}</small><div>${esc(b)}</div></div>`:"";
- shell("Detail temuan",`<div class=fcard><div class="r r${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":"l"}">${esc(t.risiko||"-")} · ${esc(t.status)}</div><div class=grid style="margin-top:14px">
+ shell("Detail temuan",`<div class=fcard><div class="r r${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":"l"}">${esc(t.risiko||"-")} · ${esc(t.status)}</div>${t.tolak?`<div class=rej-box><b>Closing ditolak pelapor${t.tolak.jml>1?" ("+t.tolak.jml+"x)":""}</b><span>Alasan / revisi:</span><p>${esc(t.tolak.alasan)}</p><small>${esc(t.tolak.info)}</small></div>`:""}<div class=grid style="margin-top:14px">
 ${R("Perusahaan",t.perusahaan)}${R("Tanggal kejadian",t.tgl)}${R("Area / lokasi",t.area+" / "+t.lokasi)}${R("Pelapor",t.pelapor+(t.deptPelapor?" ("+t.deptPelapor+")":""))}${R("Kategori",t.kategori)}${R("Detail",t.detail)}
 <div class=w><small>Bahaya yang dilaporkan</small><div>${esc(t.bahaya)}</div></div><div class=w><small>Tindakan perbaikan sementara</small><div>${esc(t.tindakan||"-")}</div></div>
 ${(t.fotos&&t.fotos.length?t.fotos:t.foto?[t.foto]:[]).length?`<div class=w><small>Foto temuan</small>${(t.fotos&&t.fotos.length?t.fotos:[t.foto]).map(u=>`<a href="${esc(u)}" target=_blank rel=noopener><img src="${esc(u)}" alt="Foto temuan" loading=lazy style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:6px;background:#E2E8F4"></a>`).join("")}</div>`:""}</div></div>
@@ -713,7 +714,7 @@ async function tutup(e,i){
   let foto64="";
   if(f){
    procShow("Langkah 1 dari 2","Mengompres foto closing...",f.name,40);await tickUI();
-   foto64=await kecil(f);
+   try{foto64=await kompresFile(f)}catch(x){procHide();msg('Foto belum terbaca: '+x.message+'. Pilih ulang foto.');done();return}
   }
   procShow(f?"Langkah 2 dari 2":"Memproses","Menyimpan pembaruan status temuan...","Mengirim data ke server",80);
   const r=await post({action:"sahabatClosing",token:S.token,id:t.id,status:s,foto:foto64});
@@ -722,7 +723,7 @@ async function tutup(e,i){
   if(!r.success){msg(r.message||"Gagal menyimpan.");done();return}
   toast(r.message||"Status temuan berhasil diperbarui","ok");
   temuan();
- }catch(x){procHide();msg("Tidak ada koneksi. Coba lagi.");done()}
+ }catch(x){procHide();msg("Gagal mengirim: "+(x&&x.message&&x.message!=="Failed to fetch"?x.message:"koneksi terputus")+". Coba lagi.");done()}
 }
 
 function keluar(){stopScan();localStorage.removeItem("sahabat");Object.keys(S).forEach(k=>delete S[k]);login()}
@@ -991,7 +992,7 @@ async function evtKirim(e,id){
    if(fInp&&fInp.files&&fInp.files[0]){
     procShow(`Langkah 2 dari ${totalSteps}`,"Memproses foto temuan PICA...",`Temuan #${idx+1} dari ${tmEls.length}`,45+Math.round((idx/tmEls.length)*15));
     await tickUI();
-    fotoB64=await kecil(fInp.files[0]);
+    fotoB64=await kompresFile(fInp.files[0]);
    }
    temuan.push({
     l:m.querySelector(".l")?.value||"",
@@ -1445,7 +1446,7 @@ async function picaSimpan(e,i){
  if(s==="Closed"&&!f)return toast("Foto bukti perbaikan wajib untuk status Closed","warn");
  const card=$("#pk-"+i),done=busy(card,"Menyimpan...");
  try{
-  const foto=f?await kecil(f):"";
+  const foto=f?await kompresFile(f):"";
   const r=await post({action:"sahabatPicaUpdate",token:S.token,ev:x.ev,no:x.no,status:s,catatan:$("#pf-c-"+i).value,foto});
   if(r.auth===false)return login();
   if(!r.success){done();toast(r.message||"Gagal menyimpan","err");return}
