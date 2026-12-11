@@ -84,7 +84,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{co
 .bk{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--bg);transition:background .15s,transform .12s}.bk:active{transform:scale(.93)}
 .outm{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#FEECEA;color:var(--red);transition:transform .12s}.outm:active{transform:scale(.93)}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:flex-end;background:radial-gradient(circle 37px at 50% 0,transparent 36px,#fff 37.5px);filter:drop-shadow(0 -3px 10px rgba(11,37,89,.10));border-radius:22px 22px 0 0;padding:8px 4px calc(7px + env(safe-area-inset-bottom))}
-.tabs a.qr{overflow:visible;padding-top:0}.tabs .fab{display:grid;place-items:center;width:58px;height:58px;margin-top:-34px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#0B2559,#1747A8);border:3px solid #1FC2B3;box-shadow:0 8px 18px -4px rgba(11,37,89,.45);transition:transform .15s}.tabs a.qr:active .fab{transform:scale(.92)}.tabs .fab svg{width:26px;height:26px}.tabs a.qr.on .fab{box-shadow:0 0 0 4px rgba(31,194,179,.28),0 8px 18px -4px rgba(11,37,89,.45)}.tabs a.qr span:last-child{margin-top:3px}
+.tabs a.qr{overflow:visible;padding-top:0}.tabs .fab{display:grid;place-items:center;width:58px;height:58px;margin-top:-34px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#0B2559,#1747A8);border:3px solid #1FC2B3;box-shadow:0 8px 18px -4px rgba(11,37,89,.45);transition:transform .15s}.tabs a.qr:active .fab{transform:scale(.92)}.tabs .fab svg{width:30px;height:30px;stroke-width:1.7}.tabs a.qr.on .fab{box-shadow:0 0 0 4px rgba(31,194,179,.28),0 8px 18px -4px rgba(11,37,89,.45)}.tabs a.qr span:last-child{margin-top:3px}
 .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:4px;position:relative;transition:color .18s,transform .12s}
 .tabs a:active{transform:scale(.94)}
 .tabs a.on{color:var(--blue);font-weight:700}.tabs a.st{color:var(--red)}
@@ -376,7 +376,7 @@ function loadScript(url){
  return LOADS[url];
 }
 
-const IC={grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",menu:"M4 6h16M4 12h16M4 18h16",bolt:"M13 2 3 14h9l-1 8 10-12h-9l1-8z",mail:"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",check:"M20 6 9 17l-5-5",home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6",scan:"M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3M7 12h10",wa:"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",dev:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"};
+const IC={grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",menu:"M4 6h16M4 12h16M4 18h16",bolt:"M13 2 3 14h9l-1 8 10-12h-9l1-8z",mail:"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",check:"M20 6 9 17l-5-5",home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6",scan:"M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7.5 7.5h3v3h-3zM13.5 7.5h3v3h-3zM7.5 13.5h3v3h-3zM14 14h.01M16.5 14h.01M14 16.5h.01M16.5 16.5h.01",wa:"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",dev:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"};
 const ic=n=>`<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="${IC[n]}"/></svg>`;
 
 let SCAN_STREAM=null,SCAN_RAF=0,SCAN_TRACK=null,SCAN_TORCH=false;
@@ -830,7 +830,7 @@ const gabungan=()=>{TP="gab";evtList()},stQr=()=>{TP="st";evtList()},evtBack=()=
 
 function kegiatan(){
  const T=(i,t,s,fn,v)=>`<a class="tile ${v}" onclick="${fn}"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`;
- shell(AK,`<h3 class=sec style="margin-top:0">Pilih jenis kegiatan</h3><div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${T("clip","Inspeksi gabungan",HSE()?"Jadwalkan inspeksi, tampilkan QR & unduh PICA otomatis":"Lihat jadwal & status inspeksi","gabungan()","a2")}${T("users","Safety talk QR","Buat sesi safety talk, tampilkan QR & rekap SAP","stQr()","a4")}${T("scan","Scan QR Kehadiran","Pindai QR peserta langsung dari kamera aplikasi","bukaScan('kegiatan()')","a3")}${T("clip","Monitoring PICA","Pantau tindak lanjut perbaikan temuan inspeksi gabungan","picaMon()","a1")}</div><p class=note>Pilih jenis kegiatan terlebih dahulu. Pada <b>Inspeksi gabungan</b>, file Excel <b>PICA lengkap dengan daftar hadir QR</b> otomatis terunduh saat sesi ditutup.</p>`,AK,1);
+ shell(AK,`<h3 class=sec style="margin-top:0">Pilih jenis kegiatan</h3><div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${T("clip","Inspeksi gabungan",HSE()?"Jadwalkan inspeksi, tampilkan QR & unduh PICA otomatis":"Lihat jadwal & status inspeksi","gabungan()","a2")}${T("users","Safety talk QR","Buat sesi safety talk, tampilkan QR & rekap SAP","stQr()","a4")}</div><p class=note>Pilih jenis kegiatan terlebih dahulu. Pada <b>Inspeksi gabungan</b>, file Excel <b>PICA lengkap dengan daftar hadir QR</b> otomatis terunduh saat sesi ditutup.</p>`,AK,1);
 }
 
 function fmtTglIndo(iso){
@@ -1473,129 +1473,25 @@ async function picaExport(){
 }
 
 // ==================== MODE DEVELOPER (KHUSUS NIK 002.24.01287) ====================
-let DEV_TAB="fb",DEV_FB_FORM="hazard",DEV_FB_LIST=[],DEV_PICS=[],DEV_ANTREAN=[],DEV_APR_Q=[],DEV_AKUN=[],DEV_AKUN_FLASH=-1;
+let DEV_TAB="akun",DEV_PICS=[],DEV_ANTREAN=[],DEV_APR_Q=[],DEV_AKUN=[],DEV_AKUN_FLASH=-1;
 function bukaDev(tab){
  if(!DEV())return menu();
- DEV_TAB=tab||DEV_TAB||"fb";
- const seg=`<div class=seg>
-  <a class="${DEV_TAB=="fb"?"on":""}" onclick="bukaDev('fb')">1. Form Builder</a>
-  <a class="${DEV_TAB=="pic"?"on":""}" onclick="bukaDev('pic')">2. Email PIC & Log</a>
-  <a class="${DEV_TAB=="apr"?"on":""}" onclick="bukaDev('apr')">3. Approval</a>
-  <a class="${DEV_TAB=="akun"?"on":""}" onclick="bukaDev('akun')">4. Akun Pengawas</a>
-  <a class="${DEV_TAB=="kar"?"on":""}" onclick="bukaDev('kar')">5. Data Karyawan</a>
- </div>`;
- shell("Mode Developer",`${seg}<div id=dev-body>${skelList(4)}</div>`,"Mode Developer",1);
- document.querySelector(".seg a.on")?.scrollIntoView({inline:"center",block:"nearest"});
- if(DEV_TAB=="fb")devRenderFb();
- else if(DEV_TAB=="pic")devRenderPic();
+ if(!tab){
+  const T=(i,t,sub,k)=>`<a class="tile cp" onclick="bukaDev('${k}')"><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
+  return shell("Mode Developer",`<h3 class=sec style="margin-top:0">Pengaturan sistem</h3><div class="tiles cp">
+  ${T("users","Akun Pengawas","Setujui, email, PIN, approval","akun")}
+  ${T("clip","Data Karyawan","Tambah, ubah, impor dari HR","kar")}
+  ${T("check","Approval","Aturan approval closing","apr")}
+  ${T("mail","Email PIC & Log","Email departemen dan antrean","pic")}
+  </div>`,"Mode Developer",1);
+ }
+ DEV_TAB=tab;
+ const J={akun:"Akun Pengawas",kar:"Data Karyawan",apr:"Approval",pic:"Email PIC & Log"}[tab]||"Mode Developer";
+ shell(J,`<div id=dev-body>${skelList(4)}</div>`,"Mode Developer","bukaDev()");
+ if(DEV_TAB=="pic")devRenderPic();
  else if(DEV_TAB=="apr")devRenderApr();
  else if(DEV_TAB=="kar")devRenderKar();
  else devRenderAkun();
-}
-
-// --- TAB 1: FORM BUILDER DINAMIS ---
-function devBuildFbState(formId){
- DEV_FB_FORM=formId;
- const base=FORMS[formId].f;
- const saved=((S.masters||{}).schemas||{})[formId];
- const baseMap=new Map(base.map(x=>[x.k,x]));
- const used=new Set(),out=[];
- if(Array.isArray(saved)&&saved.length){
-  saved.forEach(item=>{
-   if(item.k&&baseMap.has(item.k)){
-    used.add(item.k);
-    const orig=baseMap.get(item.k);
-    out.push({k:orig.k,l:item.l||orig.l,t:orig.t||"text",req:item.req===undefined?!orig.o:!!item.req,hidden:!!item.hidden,custom:false,core:["dept","tanggal","ttd","temuan","risk"].includes(orig.k)});
-   }else if(item.custom){
-    out.push({k:item.k,l:item.l||"Kolom Baru",t:item.t||"text",op:item.op||[],req:!!item.req,hidden:!!item.hidden,custom:true,ph:item.ph||""});
-   }
-  });
- }
- base.forEach(orig=>{
-  if(!used.has(orig.k)){
-   out.push({k:orig.k,l:orig.l||orig.k.toUpperCase(),t:orig.t||"text",req:!orig.o,hidden:false,custom:false,core:["dept","tanggal","ttd","temuan","risk"].includes(orig.k)});
-  }
- });
- DEV_FB_LIST=out;
-}
-
-function devRenderFb(keepState){
- if(!keepState)devBuildFbState(DEV_FB_FORM);
- const B=$("#dev-body");if(!B)return;
- const typeLbl={text:"Teks Singkat",ta:"Paragraf",sel:"Dropdown Pilihan",date:"Tanggal",time:"Waktu",number:"Angka",file:"Upload Foto",chk:"Checklist",ttd:"Tanda Tangan",temuan:"Daftar Temuan",risk:"Kalkulator Risiko",emp:"Autocomplete Karyawan"};
- B.innerHTML=`<div class=fcard>
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
-   <div><b>Form Builder Dinamis (Ala Jotform)</b><br><small>Atur urutan, label, wajib/opsional, atau tambah pertanyaan baru. Kolom baru otomatis dibuat di Google Sheets.</small></div>
-   <select style="max-width:220px" onchange="DEV_FB_FORM=this.value;devRenderFb(false)">
-    <option value="hazard" ${DEV_FB_FORM=="hazard"?"selected":""}>Form: Hazard Report</option>
-    <option value="inspeksi" ${DEV_FB_FORM=="inspeksi"?"selected":""}>Form: Inspeksi</option>
-    <option value="observasi" ${DEV_FB_FORM=="observasi"?"selected":""}>Form: Observasi</option>
-    <option value="safetytalk" ${DEV_FB_FORM=="safetytalk"?"selected":""}>Form: Safety Talk / P5M</option>
-   </select>
-  </div>
-  <div id=fb-list>${DEV_FB_LIST.map((f,i)=>{
-   const noLbl=["chk","risk","temuan"].includes(f.t);
-   return `<div class="fb-row ${f.hidden?"off":""}">
-   <div class=fb-head>
-    <div><span class="ev-pill ${f.custom?"ev-p-Berlangsung":"ev-p-Selesai"}">${f.custom?"KOLOM KUSTOM":"BAWAAN"} · ${esc(typeLbl[f.t]||f.t)}</span><b>#${i+1}</b></div>
-    <div class=fb-acts>
-     ${i>0?`<button type=button class="ghost sm-btn" onclick="devFbMove(${i},-1)">↑</button>`:""}
-     ${i<DEV_FB_LIST.length-1?`<button type=button class="ghost sm-btn" onclick="devFbMove(${i},1)">↓</button>`:""}
-     ${!f.core?`<button type=button class="warnb sm-btn" onclick="DEV_FB_LIST[${i}].hidden=!DEV_FB_LIST[${i}].hidden;devRenderFb(true)">${f.hidden?"Tampilkan":"Sembunyikan"}</button>`:""}
-     ${f.custom?`<button type=button class="danb sm-btn" onclick="DEV_FB_LIST.splice(${i},1);devRenderFb(true)">Hapus</button>`:""}
-    </div>
-   </div>
-   <div class=grid>
-    <label>Label Pertanyaan<input value="${esc(f.l)}" ${noLbl?"disabled":""} onchange="DEV_FB_LIST[${i}].l=this.value"></label>
-    ${f.custom&&f.t=="sel"?`<label>Opsi Pilihan (pisahkan dengan koma)<input value="${esc((f.op||[]).join(", "))}" onchange="DEV_FB_LIST[${i}].op=this.value.split(',').map(s=>s.trim()).filter(Boolean)"></label>`:`<label>Status Isian<select onchange="DEV_FB_LIST[${i}].req=this.value=='1'" ${f.core?"disabled":""}><option value="1" ${f.req?"selected":""}>Wajib Diisi (Required)</option><option value="0" ${!f.req?"selected":""}>Opsional</option></select></label>`}
-   </div>
-  </div>`;
-  }).join("")}</div>
-  <div style="display:grid;gap:8px;grid-template-columns:1fr 1fr;margin-top:12px">
-   <button type=button class=ghost onclick="devFbAdd()">+ Tambah Pertanyaan Baru</button>
-   <button type=button id=btn-fb-save class=go onclick="devFbSave()">Simpan & Terapkan Form</button>
-  </div>
-  <div style="text-align:center;margin-top:10px"><a class=lnk style="margin:0;color:var(--red)" onclick="devFbReset()">Reset ke Susunan Default</a></div>
- </div>`;
-}
-function devFbMove(i,dir){const j=i+dir;if(j<0||j>=DEV_FB_LIST.length)return;const tmp=DEV_FB_LIST[i];DEV_FB_LIST[i]=DEV_FB_LIST[j];DEV_FB_LIST[j]=tmp;devRenderFb(true)}
-function devFbAdd(){
- const label=prompt("Masukkan nama / label pertanyaan baru:","");
- if(!label||!label.trim())return;
- const jenis=prompt("Pilih jenis input (ketik salah satu):\ntext = Teks Singkat\nta = Paragraf\nsel = Dropdown Pilihan\ndate = Tanggal\ntime = Waktu\nnumber = Angka","text");
- const t=["text","ta","sel","date","time","number"].includes(String(jenis||"").trim())?String(jenis).trim():"text";
- let op=[];
- if(t==="sel"){
-  const rawOp=prompt("Masukkan opsi dropdown dipisahkan koma (contoh: Ya, Tidak, Perlu Perbaikan):","Ya, Tidak");
-  op=String(rawOp||"").split(",").map(s=>s.trim()).filter(Boolean);
- }
- DEV_FB_LIST.splice(Math.max(0,DEV_FB_LIST.length-1),0,{k:"cst_"+Date.now().toString(36),l:label.trim(),t,op,req:false,hidden:false,custom:true});
- devRenderFb(true);
-}
-async function devFbSave(){
- const done=btnLoad($("#btn-fb-save"),"Menyimpan...");
- try{
-  const schema=DEV_FB_LIST.map(x=>({k:x.k,l:x.l,t:x.t,op:x.op||[],req:!!x.req,hidden:!!x.hidden,custom:!!x.custom}));
-  const r=await post({action:"devSaveFormSchema",token:S.token,formId:DEV_FB_FORM,schema});
-  if(!r.success)throw new Error(r.message);
-  S.masters.schemas=S.masters.schemas||{};
-  S.masters.schemas[DEV_FB_FORM]=schema;
-  save();
-  toast(r.message,"ok");
- }catch(e){toast("Gagal menyimpan form: "+e.message,"err")}
- finally{done()}
-}
-async function devFbReset(){
- if(!confirm("Kembalikan formulir ini ke susunan bawaan awal?"))return;
- const done=btnLoad($("#btn-fb-save"),"Mereset...");
- try{
-  const r=await post({action:"devSaveFormSchema",token:S.token,formId:DEV_FB_FORM,schema:[]});
-  if(!r.success)throw new Error(r.message);
-  if(S.masters.schemas)delete S.masters.schemas[DEV_FB_FORM];
-  save();devRenderFb(false);
-  toast("Formulir dikembalikan ke bawaan awal","ok");
- }catch(e){toast("Gagal mereset: "+e.message,"err")}
- finally{done()}
 }
 
 // --- TAB 2: EMAIL PIC & ANTRIAN HAZARD ---
