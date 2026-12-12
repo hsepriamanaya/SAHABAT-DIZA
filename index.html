@@ -2335,15 +2335,23 @@ async function kirimAntrian(quiet){
  if(sending)return;sending=1;galat="";let q=Q();
  if(q.length&&!quiet)progStart();
  try{
-  while(q.length){
-   const r=await post({...q[0],token:S.token},{quiet:true});
-   if(r.auth===false){login();return false}
-   if(!r.success){galat=r.message||"server menolak";break}
-   q.shift();setQ(q);AK_DATA=null;
+  // Satu laporan bermasalah tidak boleh menahan laporan lain di belakangnya
+  const tahan=[];let i=0;
+  while(i<q.length){
+   const it=q[i];
+   if(it.action!=="sahabatForm"){   // sisa format aplikasi lama: disisihkan, tidak dibuang
+    try{localStorage.antrianLama=JSON.stringify([...JSON.parse(localStorage.antrianLama||"[]"),it])}catch(e){}
+    i++;setQ([...tahan,...q.slice(i)]);continue;
+   }
+   const r=await post({...it,token:S.token},{quiet:true});
+   if(r.auth===false){setQ([...tahan,...q.slice(i)]);login();return false}
+   if(r.success){i++;setQ([...tahan,...q.slice(i)]);AK_DATA=null}
+   else{galat=r.message||"server menolak";tahan.push(it);i++;setQ([...tahan,...q.slice(i)])}
   }
  }catch(e){galat="tidak ada koneksi"}
  finally{sending=0;if(!quiet)progEnd()}
- if($("#q"))$("#q").textContent=q.length?(galat?"Belum terkirim: "+galat:"Tersimpan di HP ("+q.length+")."):"";
+ const n=Q().length;
+ if($("#q"))$("#q").textContent=n?(galat?"Belum terkirim: "+galat:"Tersimpan di HP ("+n+")."):"";
  return true;
 }
 
