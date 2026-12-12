@@ -907,9 +907,8 @@ function evtRender(){
 
 async function evtList(local){
  const st=TP=="st";
- const seg=`<div class=seg><a class="${st?"":"on"}" onclick="gabungan()">Inspeksi gabungan</a><a class="${st?"on":""}" onclick="stQr()">Safety talk</a></div>`;
  if(!local){
-  shell(TN(),`${seg}<div id=m0>${skelList(4)}</div>`,AK,"kegiatan()");
+  shell(TN(),`<div id=m0>${skelList(4)}</div>`,AK,"kegiatan()");
   try{
    const r=await post({action:"sahabatEvtDaftar",token:S.token,tipe:TP});if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
    EV_DATA=r.data||[];EV_BUAT=!!r.buat;
@@ -917,9 +916,8 @@ async function evtList(local){
  }
  const areas=[...new Set(EV_DATA.map(x=>x.area).filter(Boolean))].sort();
  const months=[...new Set(EV_DATA.map(x=>x.mulai.slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
- shell(TN(),`${seg}
-<div style="display:grid;gap:8px;grid-template-columns:${EV_BUAT?"1fr 1fr":"1fr"}">${EV_BUAT?`<button class=go onclick=evtBaru()>+ ${st?"Buat sesi":"Jadwalkan"}</button>`:""}<button class="${EV_BUAT?"ghost":"go"}" onclick="bukaScan('evtBack()')">Scan QR Kehadiran</button></div>
-${st?`<p class=note style="margin-top:10px">Pemateri membuat sesi, menampilkan QR, lalu peserta scan menggunakan aplikasi. Kehadiran dan capaian SAP tercatat otomatis saat sesi ditutup.</p>`:`<button class=ghost style="width:100%;margin-top:8px" onclick="picaMon()">Monitoring tindak lanjut PICA</button>`}
+ shell(TN(),`${EV_BUAT?`<button class=go style="width:100%" onclick=evtBaru()>+ ${st?"Buat sesi":"Jadwalkan"}</button>`:""}
+${st?`<p class=note style="margin-top:10px">Pemateri membuat sesi, menampilkan QR, lalu peserta scan menggunakan aplikasi. Kehadiran dan capaian SAP tercatat otomatis saat sesi ditutup.</p>`:""}
 <div class=ev-fbox><div class=ev-fgrid><input id=ev-q class=w placeholder="Cari judul, area, lokasi, atau pemateri..." oninput="evtRender()"><select id=ev-st onchange="evtRender()"><option value="">Semua status</option><option value="_aktif">Aktif (Terjadwal & Berlangsung)</option><option value="Terjadwal">Terjadwal</option><option value="Berlangsung">Berlangsung</option><option value="Menunggu penutupan">Menunggu penutupan</option><option value="Selesai">Selesai</option><option value="Dibatalkan">Dibatalkan</option></select><select id=ev-ar onchange="evtRender()"><option value="">Semua area</option>${areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("")}</select><select id=ev-bln onchange="evtRender()"><option value="">Semua periode</option><option value="_today">Hari ini</option>${months.map(m=>`<option value="${esc(m)}">${esc(EV_BLN[parseInt(m.split("-")[1])-1]+" "+m.split("-")[0])}</option>`).join("")}</select></div><div class=ev-fbar><span id=ev-count></span><a class=lnk style="margin:0" onclick="evtList()">Segarkan</a></div></div>
 <div id=ev-list></div>`,AK,"kegiatan()");evtRender();
 }
