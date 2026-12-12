@@ -371,7 +371,17 @@ const skelStat=()=>`<div class="st-agrid">${Array.from({length:2},()=>`<div clas
 async function post(b,opts={}){
  if(!opts.quiet)progStart();
  const ctl=typeof AbortController!=="undefined"?new AbortController():null,tm=ctl?setTimeout(()=>ctl.abort(),opts.timeout||90000):0;
- try{return await fetch(API,{method:"POST",body:JSON.stringify(b),signal:ctl?ctl.signal:undefined}).then(r=>r.json())}
+ const tulis=/^(sahabatForm|sahabatClosing|sahabatBanding|sahabatApprovalPutus|sahabatPicaUpdate|sahabatEvt)/.test(b.action||""),idem=b.action==="sahabatForm";
+ try{
+  for(let n=0;;n++){
+   let r=null,galatJson=false;
+   try{r=await fetch(API,{method:"POST",body:JSON.stringify(b),signal:ctl?ctl.signal:undefined}).then(x=>x.json())}
+   catch(e){if(e&&e.name==="AbortError")throw e;if(!(e instanceof SyntaxError))throw e;galatJson=true}   // balasan bukan JSON = server kewalahan
+   const sibuk=galatJson?idem:(r&&r.success===false&&/sibuk|terlalu banyak|too many|simultaneous/i.test(r.message||""));
+   if(!tulis||!sibuk||n>=3){if(galatJson)throw new Error("Server sedang sibuk. Coba lagi sebentar.");return r}
+   await new Promise(ok=>setTimeout(ok,2000+Math.random()*4000*(n+1)));   // jeda acak agar perangkat tidak menyerbu bersamaan
+  }
+ }
  catch(e){if(e&&e.name==="AbortError")throw new Error("Server terlalu lama merespons. Coba lagi.");throw e}
  finally{clearTimeout(tm);if(!opts.quiet)progEnd()}
 }
@@ -2435,6 +2445,8 @@ async function kirimAntrian(quiet){
  }catch(e){galat="tidak ada koneksi"}
  finally{sending=0;if(!quiet)progEnd()}
  const n=Q().length;
+ if(n&&galat&&navigator.onLine&&S.token&&(window.__aRt=(window.__aRt||0)+1)<=6)setTimeout(()=>kirimAntrian(true),6000+Math.random()*12000);
+ else if(!galat)window.__aRt=0;
  if($("#q"))$("#q").textContent=n?(galat?"Belum terkirim: "+galat:"Tersimpan di HP ("+n+")."):"";
  return true;
 }
