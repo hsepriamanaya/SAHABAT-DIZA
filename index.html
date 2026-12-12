@@ -1003,7 +1003,7 @@ ${st?"":`<div class=w><h3 class=sec style="margin-top:0">Informasi Header PICA</
 <label>Shift<select id=p_shift><option ${defShift=="1 (Siang)"?"selected":""}>1 (Siang)</option><option ${defShift=="2 (Malam)"?"selected":""}>2 (Malam)</option></select></label>
 <label>Site<input id=p_site value="Lahat"></label>
 <div class=w><label>Penanggung jawab lokasi yang diinspeksi (opsional)<input id=p_pj placeholder="Contoh: Ass. Mgr Angkutan & Stasiun"></label></div>
-<div class=w><h3 class=sec style="margin-top:4px">Daftar Temuan PICA (kosongkan bila nihil)</h3><div id=tm></div><button type=button class=s onclick="tmb(true)">+ Tambah temuan PICA</button></div>`}
+<div class=w><h3 class=sec style="margin-top:4px">Daftar Temuan PICA (kosongkan bila nihil)</h3><div id=tm></div><datalist id=dlpic>${(S.masters.pengawas||[]).map(e=>`<option value="${esc(e[0])}" label="${esc(e[1]+" · "+e[2])}">`).join("")}</datalist><button type=button class=s onclick="tmb(true)">+ Tambah temuan PICA</button></div>`}
 <div class=w><label>Dokumentasi pelaksanaan (maks. 3 foto)<input type=file id=gf accept="image/*" multiple required></label></div>
 ${st?"":`<div class=w><label>Bukti checklist inspeksi<input type=file id=gc accept="image/*" multiple></label></div>`}
 </div><div class=bar><button class=go>${st?"Tutup dan catat kehadiran":"Tutup & Unduh PICA (.xlsx)"}</button><p id=msg></p></div></form>`,AK,"evtKelola('"+id+"')");
@@ -1305,6 +1305,11 @@ function upd(){getEffectiveFields(cur).forEach(x=>{const w=document.querySelecto
  if(x.t=="risk"){const n=v("prob")*v("sev"),l=n>=15?"HIGH":n>=5?"MEDIUM":"LOW";w.innerHTML=n?`<div class="r r${l[0].toLowerCase()}">Nilai risiko ${n}: ${l}</div>`:""}})}
 
 function emp(el){const e=(S.masters.emp||[]).find(x=>x[0]==el.value);if(e&&$("#f_jabatan"))$("#f_jabatan").value=e[1]}
+function picPilih(el){
+ const L=S.masters.pengawas||[],e=L.find(x=>x[0]===el.value),m=el.closest(".tm"),h=m&&m.querySelector(".pichint");
+ if(e){const dp=m.querySelector(".dp");if(dp&&[...dp.options].some(o=>o.value===e[1]))dp.value=e[1];if(h){h.textContent="✓ "+e[0]+" punya akun SAHABAT, dapat menutup temuan ini sendiri.";h.style.color="var(--grn)"}}
+ else if(h){h.textContent="Pilih dari daftar agar PIC bisa menutup sendiri di Monitoring PICA. Kontraktor/lainnya ketik manual.";h.style.color="var(--mut)"}
+}
 function tmb(isPica){
  if($("#tm").children.length>=15)return;
  const d=document.createElement("div");d.className="tm";
@@ -1314,7 +1319,7 @@ function tmb(isPica){
 ${isPica?`<label>Lokasi temuan<input class=l required value="${defLoc}" placeholder="Contoh: Workshop CY Sukacinta"></label><label>Foto temuan (masuk ke Excel PICA)<input type=file class=ft accept="image/*"></label>`:""}
 <label>Deskripsi temuan<textarea class=d required></textarea></label>
 <label>Tindakan yang dilakukan<textarea class=t required></textarea></label>
-<label>Person in charge (PIC)<input class=p required></label>
+<label>Person in charge (PIC)<input class=p required ${isPica&&(S.masters.pengawas||[]).length?`list=dlpic autocomplete=off oninput="picPilih(this)" placeholder="Pilih pengawas ber-akun atau ketik nama"`:""}></label>${isPica&&(S.masters.pengawas||[]).length?`<small class=pichint style="display:block;margin:-6px 0 8px;color:var(--mut)">Pilih dari daftar agar PIC bisa menutup sendiri di Monitoring PICA. Kontraktor/lainnya ketik manual.</small>`:""}
 <label>Departemen PIC<select class=dp required>${opt(D11)}</select></label>
 ${isPica?`<label>Target penyelesaian (Rencana)<input type=date class=tr value="${defDue}"></label>`:""}
 <label>Status temuan<select class=s2 required>${opt(ST)}</select></label>`;
