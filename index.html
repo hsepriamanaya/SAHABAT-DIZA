@@ -98,7 +98,12 @@ a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{co
 .tile:hover,.row:hover{transform:translateY(-2px);box-shadow:var(--sh-md);border-color:#C4D2EA}
 .tile:active,.row:active,.cd:active{transform:scale(.985)}
 .tile b{margin-top:8px;font-size:15px}
+.pwa{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 12px;border-radius:16px;background:linear-gradient(135deg,#E8F7F4,#E6EEFB);border:1px solid #BFE3DC}.pwa b{display:block;font-size:14px}.pwa small{display:block;color:var(--mut);font-size:12.5px;line-height:1.35}.pwa button{flex:none;border:0;border-radius:10px;background:linear-gradient(135deg,var(--blue),#0E8A95);color:#fff;font-weight:700;padding:9px 14px}.pwa .x{flex:none;color:var(--mut);font-size:22px;line-height:1;padding:2px 4px;cursor:pointer}.pwa .ti{flex:none;width:38px;height:38px;border-radius:12px}
+.pwa-m{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;background:rgba(11,37,89,.45);padding:16px}.pwa-m>div{width:min(440px,100%);background:#fff;border-radius:20px;padding:18px 18px 16px;box-shadow:0 20px 50px rgba(0,0,0,.3)}.pwa-m h3{margin:0 0 8px}.pwa-m ol{margin:8px 0 14px;padding-left:20px;line-height:1.6}.pwa-m button{width:100%}
 .rej-box{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FDECEA;border-left:4px solid #D9534F;color:#7A1F17}.rej-box b{display:block}.rej-box span{display:block;margin-top:6px;font-size:12.5px;color:#9B3A32}.rej-box p{margin:2px 0 0;font-weight:600;white-space:pre-wrap}.rej-box small{display:block;margin-top:6px;color:#9B3A32}em.tolak{font-style:normal;font-size:11px;font-weight:700;background:#D9534F;color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.seg a i{font-style:normal;font-size:11px;font-weight:700;background:#DDE6F7;color:var(--blue);border-radius:99px;padding:0 7px;margin-left:6px}.seg a.on i{background:var(--blue);color:#fff}
+.ak-i .r{font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;line-height:1.5}.seg.aks{gap:2px}.seg.aks a{padding:8px 6px;font-size:12px;flex:1 1 auto}.seg.aks a i{margin-left:3px;padding:0 6px}
+.ak-i{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--sh-sm)}.ak-i b{display:block}.ak-i small{display:block;color:var(--mut);margin-top:2px}.ak-h{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.ak-id{font-size:11px;opacity:.8}.ak-st{font-style:normal;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap;background:#E7EEFB;color:var(--blue)}.ak-st.s-c{background:#E3F6EA;color:#12713A}.ak-st.s-o{background:#FFF0DC;color:#9A5B00}.ak-i.wait{border-style:dashed;border-color:#F0B35C;background:#FFFBF2}
 .tile.has{border-color:#F7B86B;background:linear-gradient(135deg,#fff,#FFF6E6)}.tile.has .tb2{position:absolute;top:-7px;right:-4px;margin:0;box-shadow:0 2px 6px rgba(217,45,32,.4)}.tile{position:relative}
 .tile.cp{flex-direction:row;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;min-width:0}
 .tile.cp .ti{width:38px;height:38px;border-radius:12px;flex:none}
@@ -377,7 +382,7 @@ function loadScript(url){
  return LOADS[url];
 }
 
-const IC={grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",menu:"M4 6h16M4 12h16M4 18h16",bolt:"M13 2 3 14h9l-1 8 10-12h-9l1-8z",mail:"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",check:"M20 6 9 17l-5-5",home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6",scan:"M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7.5 7.5h3v3h-3zM13.5 7.5h3v3h-3zM7.5 13.5h3v3h-3zM14 14h.01M16.5 14h.01M14 16.5h.01M16.5 16.5h.01",wa:"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",dev:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"};
+const IC={list:"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",menu:"M4 6h16M4 12h16M4 18h16",bolt:"M13 2 3 14h9l-1 8 10-12h-9l1-8z",mail:"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM22 6l-10 7L2 6",check:"M20 6 9 17l-5-5",home:"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10",alert:"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01",clip:"M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zM9 14l2 2 4-4",eye:"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",inbox:"M22 12h-6l-2 3h-4l-2-3H2M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.2a2 2 0 0 0-1.7 1.1z",phone:"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",chart:"M18 20V10M12 20V4M6 20v-6",link:"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",back:"M15 18l-6-6 6-6",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v3M14 20h3M20 20h.01",bar:"M3 3v18h18M7 14l4-4 4 4 5-6",scan:"M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7.5 7.5h3v3h-3zM13.5 7.5h3v3h-3zM7.5 13.5h3v3h-3zM14 14h.01M16.5 14h.01M14 16.5h.01M16.5 16.5h.01",wa:"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z",dev:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"};
 const ic=n=>`<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="${IC[n]}"/></svg>`;
 
 let SCAN_STREAM=null,SCAN_RAF=0,SCAN_TRACK=null,SCAN_TORCH=false;
@@ -388,12 +393,13 @@ function stopScan(){
 }
 
 function shell(judul,isi,aktif,balik){
- stopScan();
+ stopScan();window.__bk=balik||0;window.__akt=aktif;
+ if(S.token&&!window.__hp){window.__hp=1;history.replaceState({r:1},"");history.pushState({a:1},"")}
  if(window.evT){clearInterval(window.evT);window.evT=null}
  const P=S.profil||{},c=(S.masters||{}).cfg||{},f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;
  const curBadge=$(".tb:not(.tb2)")?.textContent||"",curBadge2=$(".tb2")?.textContent||"";
  const G=[
-  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["scan","Scan QR","bukaScan()"],["inbox","Temuan departemen","temuan()"],["check","Approval saya","approvalSaya()"],["clip","Monitoring PICA","picaMon()"],["bar","Statistik","statistik()"],...(HSE()?[]:[["chart","Capaian SAP saya","capaian()"]])]],
+  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["scan","Scan QR","bukaScan()"],["inbox","Temuan departemen","temuan()"],["list","Aktivitas saya","aktivitas()"],["check","Approval saya","approvalSaya()"],["clip","Monitoring PICA","picaMon()"],["bar","Statistik","statistik()"],...(HSE()?[]:[["chart","Capaian SAP saya","capaian()"]])]],
   ...(DEV()?[["Administrasi Sistem",[["dev","Mode Developer","bukaDev()"]]]]:[]),
   ["Lainnya",[["link","Follow up","",f],["mail","Email notifikasi","emailForm()"]]]
  ];
@@ -426,13 +432,14 @@ const LG={"full": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAg
 const logoMark=()=>`<img class=logo alt="SAHABAT" src="${LG.mark}">`;
 const grupLogos=k=>`<div class="grp${k?" k":""}" aria-label="Priamanaya Group"><img alt="Priamanaya Group" src="${LG.pg}"><img alt="Dizamatra Powerindo" src="${LG.dp}"><img alt="Priamanaya Energi" src="${LG.pe}"><img alt="Asta Maharanita" src="${LG.am}"></div>`;
 function login(mode){stopScan();mode=mode||"masuk";
+if(mode!=="masuk"){if(window.__lg)history.replaceState({l:1},"");else{window.__lg=1;history.pushState({l:1},"")}}
 const F={
 masuk:`<h2>Masuk</h2><p class=sub>Gunakan NIK dan PIN Anda.</p>
 <label>NIK<input id=nik autocomplete=username inputmode=text placeholder="002.24.01287"></label>
 <label>PIN<input id=pin type=password inputmode=numeric maxlength=6 autocomplete=current-password placeholder="4-6 angka" onkeydown="if(event.key=='Enter')auth('sahabatLogin')"></label>
 <button id=btn-login class=go onclick="auth('sahabatLogin')">Masuk</button>
 <p class=alt><a onclick="login('lupa')">Lupa PIN?</a></p>
-<p id=msg></p><p class=alt2>Belum punya akun? <a onclick="login('daftar')">Daftar akun baru</a></p>`,
+<p id=msg></p><p class=alt2>Belum punya akun? <a onclick="login('daftar')">Daftar akun baru</a></p><p class=alt2 id=pwa-login style="margin-top:10px"></p>`,
 daftar:`<h2>Daftar akun baru</h2><p class=sub>Gunakan NIK karyawan. Akun aktif setelah disetujui admin HSE.</p>
 <label>NIK<input id=nik autocomplete=username placeholder="002.24.01287"></label>
 <label>Email <small style="font-weight:400;color:var(--mut)">(opsional, dipakai untuk notifikasi dan lupa PIN)</small><input id=em type=email autocomplete=email placeholder="nama@perusahaan.com"></label>
@@ -451,7 +458,7 @@ kode:`<h2>Buat PIN baru</h2><p class=sub id=lp-info>Masukkan kode dari email dan
 <button id=btn-rs class=go onclick="lupaReset()">Simpan PIN baru</button>
 <p id=msg></p><p class=alt2><a onclick="login('lupa')">Minta kode baru</a> &middot; <a onclick="login('masuk')">Kembali ke Masuk</a></p>`};
 $("#app").innerHTML=`<div class=lg><section class=lh><div class=lgc><img alt="SAHABAT" src="${LG.full}"></div><h1>SAHABAT</h1><p class=tg>Sistem Akuntabilitas Hazard dan Inspeksi Berkelanjutan Terpadu</p>${grupLogos()}</section><section class=lf><div class=lc>${F[mode]}</div></section></div>`;
-const n=$("#nik");if(n&&window._lpNik)n.value=window._lpNik;
+const n=$("#nik");if(n&&window._lpNik)n.value=window._lpNik;pwaRender();
 if(mode==="kode"&&window._lpMail)$("#lp-info").textContent="Kode dikirim ke "+window._lpMail+". Berlaku 15 menit.";
 }
 async function auth(a){
@@ -609,12 +616,12 @@ function ringkas(){
 function menu(){const P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
  const T=(k,i,t,sub,v)=>`<a class="tile cp ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
  shell("Beranda",`<section class="hero cm"><small>${sapa}</small><h2>${esc(P.nama)} ${DEV()?`<span class="dev-badge">DEVELOPER</span>`:""}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
-<div id=apr-alert></div>${P.email||S.emx?"":`<a class=nudge onclick="emailForm()">${ic("mail")}<span>Lengkapi email Anda agar temuan departemen langsung masuk ke email Anda</span></a>`}
+<div id=apr-alert></div><div id=pwa-slot></div>${P.email||S.emx?"":`<a class=nudge onclick="emailForm()">${ic("mail")}<span>Lengkapi email Anda agar temuan departemen langsung masuk ke email Anda</span></a>`}
 <h3 class=sec>Buat laporan</h3><div class="tiles cp">${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Pekerjaan","a3")}${T("safetytalk","users","Safety talk","P5M & materi","a4")}</div>
 <div class="hm ${HSE()?"":"two"}">${HSE()?"":`<div><h3 class=sec style="margin-top:0">Capaian SAP bulan ini</h3><div class=fcard id=cap-home>${skelCap()}</div></div>`}<div class=do><h3 class=sec style="margin-top:0">Status temuan departemen</h3><div class=fcard id=rs></div></div></div>
 <p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(!HSE())loadCapHome(false);
- ringkas();aprPoll();
+ ringkas();aprPoll();pwaRender();
  if(S.ts)badge(S.tot??S.ts.length);
  Date.now()-(S.tt||0)>3e5&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""},{quiet:true}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
  Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token},{quiet:true}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();if(m.profil)S.profil=Object.assign(S.profil||{},m.profil);save()}}).catch(()=>{})}
@@ -629,6 +636,7 @@ function lainnya(){
  ${I("clip","Monitoring PICA","Tindak lanjut temuan",'onclick="picaMon()"')}
  </div>
  <h3 class=sec>Kegiatan & laporan</h3><div class="tiles cp">
+ ${I("list","Aktivitas saya","Laporan yang sudah Anda kirim",'onclick="aktivitas()"')}
  ${I("qr","Kegiatan QR","Inspeksi gabungan & safety talk",'onclick="kegiatan()"')}
  ${I("bar","Statistik","SAP & Hazard Report",'onclick="statistik()"')}
  ${HSE()?"":I("chart","Capaian SAP saya","Pilih periode",'onclick="capaian()"')}
@@ -637,6 +645,7 @@ function lainnya(){
  <h3 class=sec>Akun</h3><div class="tiles cp">
  ${I("mail","Email notifikasi",P.email?esc(P.email):"Belum diisi",'onclick="emailForm()"')}
  ${I("dev","Ganti PIN","Ubah PIN akun",'onclick="pinForm()"')}
+ ${pwaOk()?I("grid","Pasang aplikasi","Tambah ke layar utama",'onclick="pwaPasang()"'):""}
  ${DEV()?I("dev","Mode Developer","Pengaturan sistem",'onclick="bukaDev()"'):""}
  ${I("out","Keluar","Akhiri sesi",`onclick="if(confirm('Keluar dari akun?'))keluar()"`)}
  </div>${grupLogos(1)}`,"Menu");
@@ -696,6 +705,30 @@ function saring(){
  const q=$("#cari").value.toLowerCase();let vis=0;
  document.querySelectorAll("#tm-list .cd").forEach(c=>{const ok=c.textContent.toLowerCase().includes(q);c.hidden=!ok;if(ok)vis++});
  const em=$("#tm-empty");if(em)em.hidden=vis>0||!document.querySelectorAll("#tm-list .cd").length;
+}
+let AK_DATA=null,AK_TAB="hazard";
+const AK_T={hazard:"Hazard report",inspeksi:"Inspeksi",safetytalk:"Safety talk",observasi:"Observasi"},AK_TS={hazard:"Hazard",inspeksi:"Inspeksi",safetytalk:"Safety talk",observasi:"Observasi"};
+async function aktivitas(tab){
+ if(tab)AK_TAB=tab;
+ shell("Aktivitas saya",`<div id=ak-body>${skelList(5)}</div>`,"Aktivitas saya","menu()");
+ try{
+  if(!AK_DATA||Date.now()-(AK_DATA.t||0)>6e4){
+   const r=await post({action:"sahabatAktivitas",token:S.token});
+   if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"server menolak");
+   AK_DATA={t:Date.now(),data:r.data,total:r.total};
+  }
+  akRender();
+ }catch(e){const b=$("#ak-body");if(b)b.innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)} <a class=lnk onclick="AK_DATA=null;aktivitas()">Coba lagi</a></p>`}
+}
+function akRender(){
+ const b=$("#ak-body");if(!b||!AK_DATA)return;
+ const q=Q().filter(x=>x.action==="sahabatForm"&&x.form===AK_TAB),T=AK_DATA.total||{};
+ const tabs=Object.keys(AK_T).map(k=>`<a class="${k==AK_TAB?"on":""}" onclick="aktivitas('${k}')">${AK_TS[k]}<i>${T[k]||0}</i></a>`).join("");
+ const risk=r=>/high/i.test(r)?"h":/med/i.test(r)?"m":"l";
+ const fmt=t=>{const m=String(t||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}-${m[2]}-${m[1]}`:esc(t||"")};
+ const pend=q.map(x=>`<div class="ak-i wait"><b>${esc((x.f&&(x.f.bahaya||x.f.judul||x.f.materi||x.f.deskripsi))||AK_T[AK_TAB])}</b><small>${fmt(x.f&&x.f.tanggal)} · ${esc((x.f&&x.f.area)||"")}</small><em class=ak-st>Menunggu terkirim</em></div>`).join("");
+ const list=(AK_DATA.data[AK_TAB]||[]).map(x=>`<div class="ak-i"><div class=ak-h><b>${esc(x.judul||"-")}</b>${x.status?`<em class="ak-st s-${/closed/i.test(x.status)?"c":"o"}">${esc(x.status)}</em>`:""}</div><small>${fmt(x.tgl)} · ${esc(x.sub)}</small>${x.info?`<small>${esc(x.info)}</small>`:""}${x.risiko?`<span class="r r${risk(x.risiko)}" style="margin-top:6px;display:inline-block">${esc(x.risiko)}</span>`:""}<small class=ak-id>ID ${esc(x.id)}</small></div>`).join("");
+ b.innerHTML=`<div class="seg aks" style="margin-bottom:12px">${tabs}</div>${pend}${list||(pend?"":`<p class=note>Belum ada ${AK_T[AK_TAB].toLowerCase()} yang Anda laporkan.</p>`)}${(T[AK_TAB]||0)>60?`<p class=note>Menampilkan 60 laporan terbaru.</p>`:""}<p class=note style="margin-top:14px"><a class=lnk onclick="AK_DATA=null;aktivitas()">Segarkan</a></p>`;
 }
 function detail(i){const t=(S.ts||[])[i];if(!t)return temuan();const w=/approval/i.test(t.status),P=S.profil,R=(a,b)=>b?`<div><small>${a}</small><div>${esc(b)}</div></div>`:"";
  shell("Detail temuan",`<div class=fcard><div class="r r${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":"l"}">${esc(t.risiko||"-")} · ${esc(t.status)}</div>${t.tolak?`<div class=rej-box><b>Closing ditolak pelapor${t.tolak.jml>1?" ("+t.tolak.jml+"x)":""}</b><span>Alasan / revisi:</span><p>${esc(t.tolak.alasan)}</p><small>${esc(t.tolak.info)}</small></div>`:""}<div class=grid style="margin-top:14px">
@@ -2258,6 +2291,31 @@ async function stDownloadPpt(){
  finally{procHide();done()}
 }
 
+// ==================== PASANG KE LAYAR UTAMA (PWA) ====================
+let PWA_EV=null;
+const pwaStandalone=()=>{try{return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){return false}};
+const pwaIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const pwaMobile=()=>pwaIOS()||/android/i.test(navigator.userAgent);
+function pwaOk(){if(pwaStandalone()||!pwaMobile())return false;try{if(localStorage.pwaDone)return false}catch(e){}return true}
+function pwaBanner(){try{if(Date.now()-Number(localStorage.pwaX||0)<12096e5)return false}catch(e){}return pwaOk()}
+function pwaRender(){
+ const el=$("#pwa-slot");
+ if(el)el.innerHTML=pwaBanner()?`<div class=pwa><span class=ti>${ic("grid")}</span><div><b>Pasang SAHABAT di HP Anda</b><small>Buka lebih cepat dari layar utama, tanpa mengetik alamat web.</small></div><button onclick="pwaPasang()">Pasang</button><a class=x onclick="pwaTutup()" aria-label="Tutup">&times;</a></div>`:"";
+ const lk=$("#pwa-login");if(lk)lk.innerHTML=pwaOk()?`<a onclick="pwaPasang()">Pasang aplikasi di layar utama</a>`:"";
+}
+function pwaTutup(){try{localStorage.pwaX=Date.now()}catch(e){}pwaRender()}
+async function pwaPasang(){
+ if(PWA_EV){
+  try{PWA_EV.prompt();const c=await PWA_EV.userChoice;PWA_EV=null;if(c&&c.outcome==="accepted"){try{localStorage.pwaDone=1}catch(e){}toast("SAHABAT sedang dipasang","ok")}}catch(e){}
+  return pwaRender();
+ }
+ const ios=pwaIOS(),m=document.createElement("div");m.className="pwa-m";
+ m.innerHTML=`<div><h3>Pasang SAHABAT di layar utama</h3><ol>${ios?"<li>Buka halaman ini di <b>Safari</b>.</li><li>Ketuk ikon <b>Bagikan</b> (kotak dengan panah ke atas) di bagian bawah.</li><li>Pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.</li>":"<li>Ketuk menu <b>&#8942;</b> (titik tiga) di pojok kanan atas Chrome.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li><li>Ketuk <b>Instal</b>.</li>"}</ol><button class=go onclick="this.closest('.pwa-m').remove()">Mengerti</button></div>`;
+ m.onclick=e=>{if(e.target===m)m.remove()};document.body.appendChild(m);
+}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();PWA_EV=e;pwaRender()});
+addEventListener("appinstalled",()=>{PWA_EV=null;try{localStorage.pwaDone=1}catch(e){}pwaRender()});
+
 // ==================== ANTRIAN OFFLINE & STARTUP ====================
 let sending=0,galat="";
 async function kirimAntrian(quiet){
@@ -2268,7 +2326,7 @@ async function kirimAntrian(quiet){
    const r=await post({...q[0],token:S.token},{quiet:true});
    if(r.auth===false){login();return false}
    if(!r.success){galat=r.message||"server menolak";break}
-   q.shift();setQ(q);
+   q.shift();setQ(q);AK_DATA=null;
   }
  }catch(e){galat="tidak ada koneksi"}
  finally{sending=0;if(!quiet)progEnd()}
@@ -2277,6 +2335,18 @@ async function kirimAntrian(quiet){
 }
 
 addEventListener("online",()=>kirimAntrian());
+// Tombol Kembali di HP: mundur satu halaman, di Beranda minta konfirmasi dulu supaya aplikasi tidak langsung tertutup
+let _exitT=0;
+addEventListener("popstate",()=>{
+ if(!S.token){if(window.__lg){window.__lg=0;login("masuk")}return}
+ if(!window.__hp)return;
+ if(window.__procOn&&window.__procOn()){history.pushState({a:1},"");return}
+ const bk=window.__bk;
+ if(bk){history.pushState({a:1},"");stopScan();if(bk===1)menu();else try{new Function(bk)()}catch(e){menu()}return}
+ if(window.__akt&&window.__akt!=="Beranda"){history.pushState({a:1},"");menu();return}
+ if(Date.now()-_exitT<2000){history.back();return}   // kedua kali dalam 2 detik: keluar
+ _exitT=Date.now();history.pushState({a:1},"");toast("Tekan Kembali sekali lagi untuk keluar","ok");
+});
 const qh=new URLSearchParams(location.search).get("hadir");if(qh){sessionStorage.hadir=qh;history.replaceState(null,"",location.pathname)}
 if(S.token&&S.masters){menu();kirimAntrian();cekHadir()}else login();
 </script></body></html>
