@@ -757,7 +757,34 @@ ${R("Perusahaan",t.perusahaan)}${R("Tanggal kejadian",t.tgl)}${R("Area / lokasi"
 ${(t.fotos&&t.fotos.length?t.fotos:t.foto?[t.foto]:[]).length?`<div class=w><small>Foto temuan</small>${(t.fotos&&t.fotos.length?t.fotos:[t.foto]).map(u=>`<a href="${esc(u)}" target=_blank rel=noopener><img src="${esc(u)}" alt="Foto temuan" loading=lazy style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;margin-top:6px;background:#E2E8F4"></a>`).join("")}</div>`:""}</div></div>
 ${w?`<p class=note>Temuan ini menunggu approval pelapor, sehingga belum bisa diubah.</p>`:`<form class=fcard style="margin-top:14px" onsubmit="tutup(event,${i})"><h3 class=sec style="margin-top:0">Update status temuan</h3><div class=grid>
 <label>Status<select id=cs required><option value="">Pilih</option><option>Progress</option><option>Closed</option></select></label><label>Di closing oleh<input value="${esc(P.nama)}" readonly></label>
-<div class=w><label>Foto closing (wajib bila Closed)<input type=file id=cf accept="image/*"></label></div></div><div class=bar><button class=go>Simpan</button><p id=msg></p></div></form>`}`,"Temuan departemen","temuan()")}
+<div class=w><label>Foto closing (wajib bila Closed)<input type=file id=cf accept="image/*"></label></div></div><div class=bar><button class=go>Simpan</button><p id=msg></p></div></form>`}${bdBox(t,i)}`,"Temuan departemen","temuan()")}
+const BD_T={KLARIFIKASI:"Klarifikasi umum",UBAH_PIC:"Ubah PIC / departemen",HAPUS:"Hapus temuan (tidak valid)"};
+function bdBox(t,i){
+ const b=t.banding,st=b&&String(b.status).toLowerCase(),pend=st==="pending",info=b?`<div class=fcard style="margin-top:14px;background:#F4F8FB"><b>Pengajuan terakhir: ${esc(BD_T[b.info.tipe]||"Klarifikasi umum")} · <span style="color:${pend?"#B26A00":st==="disetujui"?"#067647":"#B42318"}">${pend?"Menunggu keputusan HSE":esc(b.status)}</span></b>${b.info.target?`<small style="display:block">Usulan: ${esc(b.info.target)}</small>`:""}<small style="display:block">${esc(b.info.pesan)}</small></div>`:"";
+ if(pend)return info;
+ return info+`<form class=fcard style="margin-top:14px" onsubmit="kirimBd(event,${i})"><h3 class=sec style="margin-top:0">Klarifikasi / banding temuan</h3>
+<p class=note style="margin-top:0">Ajukan bila temuan ini bukan untuk departemen Anda, tidak valid, atau perlu penjelasan. Keputusan ada di HSE.</p>
+<label>Jenis pengajuan<select id=bdt onchange="bdJenis()"><option value=KLARIFIKASI>Klarifikasi umum (sanggahan / penjelasan)</option><option value=UBAH_PIC>Ubah PIC / departemen</option><option value=HAPUS>Hapus temuan (tidak valid)</option></select></label>
+<div id=bdtw hidden style="margin-top:10px"><label>Usulan PIC / departemen baru<input id=bdtg maxlength=120 placeholder="Contoh: Plant Maintenance"></label></div>
+<div id=bdwarn hidden class=note style="color:#B42318;margin-top:10px">Bila disetujui HSE, temuan ini akan dihapus permanen dari sistem.</div>
+<label style="margin-top:10px">Alasan (minimal 10 karakter)<textarea id=bdp rows=4 maxlength=1500 placeholder="Jelaskan alasan Anda"></textarea></label>
+<div class=bar><button class=go id=bdb>Kirim ke HSE</button><p id=msg></p></div></form>`;
+}
+function bdJenis(){const v=$("#bdt").value;$("#bdtw").hidden=v!=="UBAH_PIC";$("#bdwarn").hidden=v!=="HAPUS"}
+async function kirimBd(e,i){
+ e.preventDefault();const t=S.ts[i],b=$("#bdb"),tipe=$("#bdt").value,pesan=$("#bdp").value.trim(),target=($("#bdtg")||{value:""}).value.trim();
+ if(pesan.length<10)return msg("Alasan wajib diisi (minimal 10 karakter).");
+ if(tipe==="UBAH_PIC"&&!target)return msg("Usulan PIC / departemen baru wajib diisi.");
+ if(tipe==="HAPUS"&&!confirm("Ajukan penghapusan temuan "+t.id+"? Bila disetujui HSE, temuan dihapus permanen."))return;
+ if(!navigator.onLine)return msg("Tidak ada koneksi. Pengajuan hanya bisa dikirim saat online.");
+ const done=btnLoad(b,"Mengirim...");msg("");
+ try{
+  const r=await post({action:"sahabatBanding",token:S.token,id:t.id,tipe,pesan,target});
+  if(r.auth===false)return login();
+  if(!r.success){msg(r.message||"Gagal mengirim.");done();return}
+  toast(r.message||"Pengajuan terkirim","ok");S.tt=0;temuan();
+ }catch(x){msg("Gagal mengirim: "+(x&&x.message&&x.message!=="Failed to fetch"?x.message:"koneksi terputus")+". Coba lagi.");done()}
+}
 
 async function tutup(e,i){
  e.preventDefault();const t=S.ts[i],b=$("button.go"),s=$("#cs").value,f=$("#cf").files[0];
@@ -1399,7 +1426,7 @@ function kgAlert(){
 }
 function kgBuka(){const L=S.kg||[],t=new Set(L.map(x=>x.tipe));if(t.size===1)(L[0].tipe==="st"?stQr:gabungan)();else kegiatan()}
 async function kgPoll(force){
- if(!force&&Date.now()-(S.kgt||0)<12e4){kgAlert();return}
+ if(!force&&Date.now()-(S.kgt||0)<15e3){kgAlert();return}
  try{
   const r=await post({action:"sahabatKegiatanAktif",token:S.token},{quiet:true});
   if(r.success){S.kg=r.data||[];S.kgt=Date.now();save();kgAlert()}
@@ -1413,21 +1440,26 @@ function dvAlert(){
 }
 async function devPoll(force){
  if(!DEV())return;
- if(!force&&Date.now()-(S.dvt||0)<12e4){dvAlert();return}
+ if(!force&&Date.now()-(S.dvt||0)<15e3){dvAlert();return}
  try{
   const r=await post({action:"devRingkas",token:S.token},{quiet:true});
   if(r.success){S.dv={akun:r.akun,apr:r.apr,bnd:r.bnd};S.dvt=Date.now();save();dvAlert()}
  }catch(e){dvAlert()}
 }
 async function aprPoll(force){
- devPoll();
- kgPoll();
- if(!force&&Date.now()-(S.at||0)<12e4){badge2(S.apr||0);aprAlert(S.apr||0);return}
+ if(!navigator.onLine){badge2(S.apr||0);aprAlert(S.apr||0);return}
+ devPoll(force);
+ kgPoll(force);
+ if(!force&&Date.now()-(S.at||0)<15e3){badge2(S.apr||0);aprAlert(S.apr||0);return}
  try{
   const r=await post({action:"sahabatApprovalSaya",token:S.token,hitung:true},{quiet:true});
   if(r.success){S.apr=r.jumlah||0;S.at=Date.now();save();badge2(S.apr);aprAlert(S.apr)}
  }catch(e){}
 }
+function notifAuto(){if(S.token&&document.visibilityState==="visible"&&navigator.onLine)aprPoll(true)}
+if(!window.__notifAuto){window.__notifAuto=1;
+ document.addEventListener("visibilitychange",notifAuto);window.addEventListener("focus",notifAuto);window.addEventListener("online",notifAuto);
+ setInterval(()=>{if(S.token&&document.visibilityState==="visible"&&navigator.onLine)aprPoll(false)},20000)}
 function aprCard(x,i){
  const R=/high/i.test(x.risiko)?"h":/med/i.test(x.risiko)?"m":"l";
  const img=(u,cap)=>u?`<figure><a href="${esc(u)}" target=_blank rel=noopener><img src="${esc(u)}" loading=lazy alt="${cap}"></a><figcaption>${cap}</figcaption></figure>`:`<figure><div class=apr-noimg>Tidak ada foto</div><figcaption>${cap}</figcaption></figure>`;
@@ -1773,14 +1805,14 @@ async function devRenderApr(){
      </div>
      <span>${esc(x.bahaya)}</span>
      <small>Pelapor: ${esc(x.pelapor)} (${esc(x.deptPelapor)}) · Penerima approval: ${esc(aprPenerimaTxt(x.penerimaEmail))}</small>
-     ${isBanding?`<small style="color:var(--blue);font-weight:600">Alasan Banding: ${esc(x.bandingAlasan)}</small>`:""}
+     ${isBanding?`<small style="color:var(--blue);font-weight:600">${esc(BD_T[(x.banding||{}).tipe]||"Klarifikasi umum")}${(x.banding||{}).target?" → "+esc(x.banding.target):""}<br>Alasan: ${esc((x.banding&&x.banding.pesan)||x.bandingAlasan)}</small>${(x.banding||{}).tipe==="HAPUS"?`<small style="color:#B42318;font-weight:600">Bila disetujui, temuan dihapus permanen.</small>`:""}`:""}
      <div style="display:flex;gap:8px;flex-wrap:wrap">
       ${x.fotoAwal?`<a href="${esc(x.fotoAwal)}" target=_blank class=lnk style="margin:0">Lihat Foto Awal</a>`:""}
       ${x.fotoClosing?`<a href="${esc(x.fotoClosing)}" target=_blank class=lnk style="margin:0">Lihat Foto Closing</a>`:""}
      </div>
      <div class=dev-acts>
-      <button type=button class="grnb sm-btn" onclick="devActAprIdx(${idx},'approve','${isBanding?"banding":"apr"}')">✔ Setujui Closing</button>
-      <button type=button class="danb sm-btn" onclick="devActAprIdx(${idx},'reject','${isBanding?"banding":"apr"}')">✖ Tolak (Re-Closing)</button>
+      <button type=button class="grnb sm-btn" onclick="devActAprIdx(${idx},'approve','${isBanding?"banding":"apr"}')">${isBanding?"✔ Setujui":"✔ Setujui Closing"}</button>
+      <button type=button class="danb sm-btn" onclick="devActAprIdx(${idx},'reject','${isBanding?"banding":"apr"}')">${isBanding?"✖ Tolak":"✖ Tolak (Re-Closing)"}</button>
       ${!isBanding?`<button type=button class="ghost sm-btn" onclick="devActAprIdx(${idx},'resend','apr')">Kirim Ulang Email</button>`:""}
      </div>
     </div>`;
