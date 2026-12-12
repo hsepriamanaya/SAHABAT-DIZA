@@ -165,6 +165,11 @@ button:active:not(:disabled){transform:scale(.98)}
 .tm{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#FAFBFD;margin-bottom:10px}
 .tm-hd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--navy)}
 canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px dashed #9FB0CE;border-radius:12px;touch-action:none}
+.lb{font-weight:600;font-size:13.5px;margin-bottom:6px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.scale button{height:48px;border-radius:12px;border:1.5px solid var(--line,#D6DEEC);background:#fff;font-size:18px;font-weight:700;color:var(--navy);cursor:pointer;padding:0}
+.scale button.on{color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(11,37,89,.22)}
+.scale .sc1.on{background:#12B76A}.scale .sc2.on{background:#6BBF3A}.scale .sc3.on{background:#E8A800}.scale .sc4.on{background:#F07B0B}.scale .sc5.on{background:#D92D20}
+.sdesc{display:block;margin-top:6px;color:var(--mut)}
 .r{padding:10px 12px;border-radius:12px;text-align:center;color:#fff;font-weight:700}.rh{background:var(--red)}.rm{background:var(--amb)}.rl{background:var(--grn)}.rb{background:var(--blue)}
 .cd{display:grid;gap:3px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--grn);border-radius:14px;padding:12px 14px;margin-top:10px;box-shadow:var(--sh-sm);transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
 .cd:hover{transform:translateY(-1px);box-shadow:var(--sh-md)}
@@ -661,7 +666,7 @@ function lainnya(){
  ${I("mail","Email notifikasi",P.email?esc(P.email):"Belum diisi",'onclick="emailForm()"')}
  ${I("dev","Ganti PIN","Ubah PIN akun",'onclick="pinForm()"')}
  ${pwaOk()?I("grid","Pasang aplikasi","Tambah ke layar utama",'onclick="pwaPasang()"'):""}
- ${DEV()?I("dev","Mode Developer",((S.dv||{}).akun||0)+((S.dv||{}).apr||0)+((S.dv||{}).bnd||0)>0?"Ada yang perlu ditinjau":"Pengaturan sistem",'onclick="bukaDev()"'):""}
+ ${DEV()?I("dev","Mode Developer",((S.dv||{}).akun||0)+((S.dv||{}).bnd||0)>0?"Ada yang perlu ditinjau":"Pengaturan sistem",'onclick="bukaDev()"'):""}
  ${I("out","Keluar","Akhiri sesi",`onclick="if(confirm('Keluar dari akun?'))keluar()"`)}
  </div>${grupLogos(1)}`,"Menu");
  aprPoll();
@@ -1212,9 +1217,9 @@ const v=k=>$("#f_"+k)?.value||"",AR=n=>S.masters.area.filter(a=>n!="safetytalk"|
 const DEPT=(d)=>({k:"dept",l:"Departemen",t:"sel",op:d,d:()=>{const pd=nd(S.profil.dept)==="SUPPLYCHAINMANAGEMENT"?"Plant Maintenance & Logistic":S.profil.dept;return d.find(x=>cd(x,pd))||""}});
 const TTD={k:"ttd",l:"Tanda tangan",t:"ttd"};
 const FORMS={
-hazard:{t:"Hazard report",f:[DEPT(D10),{k:"tanggal",l:"Tanggal kejadian",t:"date"},{k:"jam",l:"Waktu kejadian",t:"time"},{k:"area",l:"Area kerja",t:"sel",op:()=>AR("hazard")},{k:"lokasi",l:"Detail lokasi kejadian"},
+hazard:{t:"Hazard report",f:[DEPT(D10),{k:"tanggal",l:"Tanggal kejadian",t:"date",today:1},{k:"jam",l:"Waktu kejadian",t:"time"},{k:"area",l:"Area kerja",t:"sel",op:()=>AR("hazard")},{k:"lokasi",l:"Detail lokasi kejadian"},
  {k:"kategori",l:"Kategori bahaya",t:"sel",op:["TINDAKAN TIDAK AMAN","KONDISI TIDAK AMAN"]},{k:"sub",t:"chk",s:()=>v("kategori")[0]=="T"?S.masters.tta:v("kategori")?S.masters.kta:[]},
- {k:"bahaya",l:"Bahaya yang dilaporkan",t:"ta"},{k:"prob",l:"Probability (1 jarang, 5 hampir pasti)",t:"sel",op:N5},{k:"sev",l:"Severity (1 dapat diabaikan, 5 sangat parah)",t:"sel",op:N5},{k:"risk",t:"risk"},
+ {k:"bahaya",l:"Bahaya yang dilaporkan",t:"ta"},{k:"prob",l:"Probability (kemungkinan terjadi)",t:"scale",lab:["Jarang","Kecil kemungkinan","Mungkin","Sering","Hampir pasti"]},{k:"sev",l:"Severity (tingkat keparahan)",t:"scale",lab:["Dapat diabaikan","Ringan","Sedang","Berat","Sangat parah"]},{k:"risk",t:"risk"},
  {k:"tindakan",l:"Tindakan perbaikan yang sudah dilakukan",t:"ta"},{k:"perusahaan",l:"Perusahaan yang dilaporkan",t:"sel",op:()=>S.masters.perusahaan},
  {k:"deptpic",l:"Departemen PIC",t:"sel",op:DP,w:()=>IUP.includes(v("perusahaan"))},{k:"deptamm",l:"Departemen PIC AMM",t:"sel",op:DA,w:()=>v("perusahaan")==AMM},
  {k:"foto",l:"Dokumentasi pelaporan (maks. 3 foto)",t:"file"},{k:"status",l:"Status temuan",t:"sel",op:ST},
@@ -1295,10 +1300,16 @@ document.addEventListener("change",async ev=>{
 function fld(x){const t=x.t||"text",i=`id=f_${x.k}${x.o?"":" required"}`,d=new Date();let c="";
  if(t=="sel")c=`<select ${i}>${opt(opts(x))}</select>`;else if(t=="ta")c=`<textarea ${i} placeholder="${esc(x.ph||"")}"></textarea>`;else if(t=="file")c=`<input type=file ${i} accept="image/*" multiple>`;
  else if(t=="emp")c=`<input ${i} list=dl oninput=emp(this)>`;
- else if(["date","time","text","number"].includes(t))c=`<input ${i} type=${t} placeholder="${esc(x.ph||"")}" ${t=="date"?`value=${ymd(d)}`:t=="time"?`value=${p2(d.getHours())}:${p2(d.getMinutes())}`:""}>`;
- const r=t=="temuan"?`<h3 class=sec style="margin-top:4px">Temuan</h3><div id=tm></div><button type=button class=s onclick=tmb()>+ Tambah temuan</button>`:t=="chk"||t=="risk"?"":t=="ttd"?`<label>${x.l}</label><canvas id=f_ttd class=ttd width=600 height=200></canvas><a class=lnk onclick=clr()>Hapus tanda tangan</a>`:`<label>${x.l}${c}</label>`;
- return `<div data-k=${x.k} class="${["ta","chk","risk","ttd","file","temuan"].includes(t)?"w":""}">${r}</div>`}
+ else if(t=="scale")c=`<div class=scale><input type=hidden id=f_${x.k}>${N5.map(n=>`<button type=button class=sc${n} data-v=${n} aria-label="${esc(x.l)} ${n}: ${esc(x.lab[n-1])}" onclick="scalePilih('${x.k}',${n})">${n}</button>`).join("")}</div><small class=sdesc id=sd_${x.k}>Pilih 1 sampai 5 (1 ${esc(x.lab[0].toLowerCase())}, 5 ${esc(x.lab[4].toLowerCase())})</small>`;
+ else if(["date","time","text","number"].includes(t))c=`<input ${i} type=${t} placeholder="${esc(x.ph||"")}" ${t=="date"?`value=${ymd(d)}${x.today?` min=${ymd(d)} max=${ymd(d)} readonly style="background:#F2F5FA;pointer-events:none" tabindex=-1`:""}`:t=="time"?`value=${p2(d.getHours())}:${p2(d.getMinutes())}`:""}>${x.today?`<small>Hanya bisa hari ini, tidak bisa mundur</small>`:""}`;
+ const r=t=="temuan"?`<h3 class=sec style="margin-top:4px">Temuan</h3><div id=tm></div><button type=button class=s onclick=tmb()>+ Tambah temuan</button>`:t=="chk"||t=="risk"?"":t=="scale"?`<div class=lb>${x.l}</div>${c}`:t=="ttd"?`<label>${x.l}</label><canvas id=f_ttd class=ttd width=600 height=200></canvas><a class=lnk onclick=clr()>Hapus tanda tangan</a>`:`<label>${x.l}${c}</label>`;
+ return `<div data-k=${x.k} class="${["ta","chk","risk","ttd","file","temuan","scale"].includes(t)?"w":""}">${r}</div>`}
 
+function scalePilih(k,n){
+ const f=getEffectiveFields(cur).find(x=>x.k===k);$("#f_"+k).value=n;
+ document.querySelectorAll(`[data-k=${k}] .scale button`).forEach(b=>b.classList.toggle("on",+b.dataset.v===n));
+ const d=$("#sd_"+k);if(d){d.textContent=n+" · "+f.lab[n-1];d.style.color="var(--navy)";d.style.fontWeight="700"}
+ upd()}
 function upd(){getEffectiveFields(cur).forEach(x=>{const w=document.querySelector(`[data-k=${x.k}]`);if(!w)return;
  if(x.w){const on=x.w();w.hidden=!on;w.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=!on)}
  if(x.t=="chk"){const a=x.s(),s=a.join("|");if(w.dataset.s!=s){w.dataset.s=s;w.innerHTML=a.map(y=>`<label class=k><input type=checkbox value="${esc(y)}">${esc(y)}</label>`).join("")+(a.length?`<input id=f_oth placeholder="Lainnya (opsional)">`:"")}}
@@ -1337,6 +1348,7 @@ function bukaForm(n){cur=n;const F=FORMS[n],fields=getEffectiveFields(n),P=S.pro
 
 async function kirimF(e,n){
  e.preventDefault();const b=$("button.go"),tt=$("#f_ttd");
+ if(n=="hazard"){if(!v("prob")||!v("sev"))return msg("Probability dan Severity wajib dipilih.");if(v("tanggal")!==ymd(new Date()))return msg("Hazard report hanya bisa dilaporkan untuk hari ini.")}
  if(tt&&!tt.dataset.d)return msg("Tanda tangan wajib diisi.");
  const done=btnLoad(b,"Mengirim...");msg("");
  try{
@@ -1394,9 +1406,9 @@ async function kgPoll(force){
  }catch(e){kgAlert()}
 }
 function dvAlert(){
- const el=$("#dv-alert");if(!el)return;const D=S.dv||{},tot=(D.akun||0)+(D.apr||0)+(D.bnd||0);
+ const el=$("#dv-alert");if(!el)return;const D=S.dv||{},tot=(D.akun||0)+(D.bnd||0);
  if(!DEV()||!tot){el.innerHTML="";return}
- const b=[D.akun?D.akun+" permohonan akun":"",D.bnd?D.bnd+" banding temuan":"",D.apr?D.apr+" approval temuan":""].filter(Boolean).join(" · ");
+ const b=[D.akun?D.akun+" permohonan akun":"",D.bnd?D.bnd+" banding temuan":""].filter(Boolean).join(" · ");
  el.innerHTML=`<a class=apr-alert onclick="bukaDev()"><span class=ti style="background:#fff;color:#B26A00">${ic("dev")}</span><div><b>Perlu ditinjau (Developer)</b><small>${b}</small></div></a>`;
 }
 async function devPoll(force){
@@ -1565,7 +1577,7 @@ function bukaDev(tab){
   return shell("Mode Developer",`<h3 class=sec style="margin-top:0">Pengaturan sistem</h3><div class="tiles cp">
   ${T("users","Akun Pengawas","Setujui, email, PIN","akun",D.akun)}
   ${T("clip","Data Karyawan","Tambah, ubah, impor dari HR","kar")}
-  ${T("check","Approval temuan","Aturan & antrean closing","apr",D.apr)}
+  ${T("check","Approval temuan","Aturan & antrean closing","apr")}
   ${T("alert","Banding temuan","Keputusan banding closing","bnd",D.bnd)}
   ${T("mail","Email PIC & Log","Email departemen dan antrean","pic")}
   </div>`,"Mode Developer",1);
