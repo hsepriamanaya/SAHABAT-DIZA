@@ -245,6 +245,7 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
  .lg{grid-template-rows:none;grid-template-columns:1.1fr 1fr}.lh{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px}.lgc{width:min(220px,60%)}.lh .grp{max-width:540px;gap:10px 18px}.lh .grp img{height:28px}.grp.k img{height:26px}.lf{place-items:center;margin:0;padding:32px}
  .toasts{left:auto;right:24px;bottom:24px;align-items:flex-end}
 }
+.off-bn{display:flex;gap:10px;align-items:center;background:#FFF4D6;color:#7A5200;border:1px solid #F3D88A;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.4;margin:14px 0 12px}.off-bn b{display:block;font-size:14px}body.off .tabs,body.off .side{display:none!important}body.off .main{padding-bottom:0}
 </style></head><body>
 <div id="top-prog" class="top-prog"><i></i></div>
 <div id="proc-ov" class="proc-ov" role="dialog" aria-modal="true" aria-live="polite">
@@ -613,7 +614,7 @@ function ringkas(){
  e.innerHTML=`<div class=grid style="grid-template-columns:repeat(4,1fr);text-align:center"><div><div class=big>${S.tot??L.length}</div><small>Terbuka</small></div><div><div class=big style="color:var(--red)">${n(/high/i)}</div><small>HIGH</small></div><div><div class=big style="color:var(--amb)">${n(/med/i)}</div><small>MEDIUM</small></div><div><div class=big style="color:var(--grn)">${n(/low/i)}</div><small>LOW</small></div></div><small style="display:block;margin-top:10px">Departemen: ${esc(S.dpt||"-")} · buka menu <b>Temuan departemen</b> di samping untuk menindaklanjuti</small>`;
 }
 
-function menu(){const P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
+function menu(){if(!navigator.onLine)return menuOff();document.body.classList.remove("off");const P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
  const T=(k,i,t,sub,v)=>`<a class="tile cp ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
  shell("Beranda",`<section class="hero cm"><small>${sapa}</small><h2>${esc(P.nama)} ${DEV()?`<span class="dev-badge">DEVELOPER</span>`:""}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
 <div id=apr-alert></div><div id=pwa-slot></div>${P.email||S.emx?"":`<a class=nudge onclick="emailForm()">${ic("mail")}<span>Lengkapi email Anda agar temuan departemen langsung masuk ke email Anda</span></a>`}
@@ -625,6 +626,18 @@ function menu(){const P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi
  if(S.ts)badge(S.tot??S.ts.length);
  Date.now()-(S.tt||0)>3e5&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""},{quiet:true}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
  Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token},{quiet:true}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();if(m.profil)S.profil=Object.assign(S.profil||{},m.profil);save()}}).catch(()=>{})}
+
+
+// Mode offline: hanya pelaporan (data master tersimpan di HP); fitur yang butuh server disembunyikan
+function menuOff(){
+ const P=S.profil||{},n=Q().length;document.body.classList.add("off");
+ const T=(k,i,t,sub,v)=>`<a class="tile cp ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
+ shell("Mode offline",`<section class="hero cm"><small>Mode offline</small><h2>${esc(P.nama||"")}</h2><p>${esc(P.jabatan||"")} · ${esc(P.dept||"")}</p></section>
+<div class=off-bn><span style="font-size:20px">&#9888;</span><div><b>Tidak ada koneksi internet</b>Laporan tetap bisa dibuat dan akan terkirim otomatis begitu ada sinyal.</div></div>
+<h3 class=sec>Buat laporan</h3><div class="tiles cp">${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Pekerjaan","a3")}${T("safetytalk","users","Safety talk","P5M & materi","a4")}</div>
+<p id=q class=note>${n?"Tersimpan di HP ("+n+"), menunggu sinyal.":""}</p><button class=go style="margin-top:12px;width:100%" onclick="if(navigator.onLine){menu();kirimAntrian()}else toast('Masih belum ada koneksi','warn',2500)">Coba terhubung kembali</button>`,"Beranda");
+}
+addEventListener("offline",()=>{if(S.token&&S.masters&&window.__akt==="Beranda")menu()});
 
 // Tab "Menu": semua fitur di luar pelaporan, dikelompokkan supaya Beranda tetap ringkas
 function lainnya(){
@@ -2334,7 +2347,7 @@ async function kirimAntrian(quiet){
  return true;
 }
 
-addEventListener("online",()=>kirimAntrian());
+addEventListener("online",()=>{if(document.body.classList.contains("off")&&S.token&&S.masters)menu();kirimAntrian()});
 // Tombol Kembali di HP: mundur satu halaman, di Beranda minta konfirmasi dulu supaya aplikasi tidak langsung tertutup
 let _exitT=0;
 addEventListener("popstate",()=>{
@@ -2348,5 +2361,6 @@ addEventListener("popstate",()=>{
  _exitT=Date.now();history.pushState({a:1},"");toast("Tekan Kembali sekali lagi untuk keluar","ok");
 });
 const qh=new URLSearchParams(location.search).get("hadir");if(qh){sessionStorage.hadir=qh;history.replaceState(null,"",location.pathname)}
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 if(S.token&&S.masters){menu();kirimAntrian();cekHadir()}else login();
 </script></body></html>
