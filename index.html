@@ -1472,11 +1472,13 @@ async function kualHome(force){
   try{const r=await post({action:"sahabatKualitasRingkas",token:S.token},{quiet:true});if(r.success){S.kr=r;S.krt=Date.now();save();tampil(r)}}catch(e){tampil(S.kr)}
   return}
  const tampil=r=>{const e=$("#kual-home");if(!e)return;if(!r||!r.total){e.innerHTML="";return}
-  const mas=(r.perlu||0)+(r.tidak||0);
-  e.innerHTML=`<a class=apr-alert style="${mas?"":"background:#EAF3FF;border-color:#BBD3F2"}" onclick="aktivitas('hazard')"><span class=ti style="background:#fff;color:${mas?"#B26A00":"#175CD3"}">${ic("check")}</span><div><b>Kualitas hazard report bulan ini: ${r.valid} valid dari ${r.total}</b><small>${r.belum?r.belum+" menunggu penilaian HSE":"Semua laporan sudah dinilai"}${mas?` · ${mas} perlu perhatian`:""}</small>${(r.catatan||[]).map(c=>`<small style="display:block">ID ${esc(c.id)} · ${esc(KQ_N[c.nilai]||c.nilai)}: ${esc(c.catatan)}</small>`).join("")}</div></a>`};
+  const X=S.kqx||[],baru=(r.catatan||[]).filter(c=>!X.includes(c.id)),mas=(r.perlu||0)+(r.tidak||0);
+  const notif=baru.map(c=>`<div class=apr-alert style="margin-bottom:10px"><span class=ti style="background:#fff;color:#B42318">${ic("alert")}</span><div><b>Laporan ID ${esc(c.id)} dihapus HSE</b><small>Alasan: ${esc(c.catatan)}</small><small>Silakan buat laporan baru yang sudah diperbaiki.</small><a class=lnk style="margin:6px 0 0;display:inline-block" onclick="kqTutup('${esc(c.id)}')">Mengerti, tutup</a></div></div>`).join("");
+  e.innerHTML=notif+`<a class=apr-alert style="background:#EAF3FF;border-color:#BBD3F2" onclick="aktivitas('hazard')"><span class=ti style="background:#fff;color:#175CD3">${ic("check")}</span><div><b>Kualitas hazard report bulan ini: ${r.valid} valid dari ${r.total}</b><small>${r.belum?r.belum+" menunggu penilaian HSE":"Semua laporan sudah dinilai"}${mas?` · ${mas} dihapus HSE`:""}</small></div></a>`};
  if(!force&&S.kq&&Date.now()-(S.kqt||0)<15e3){tampil(S.kq);return}
  try{const r=await post({action:"sahabatKualitasSaya",token:S.token},{quiet:true});if(r.success){S.kq=r;S.kqt=Date.now();save();tampil(r)}}catch(e){tampil(S.kq)}
 }
+function kqTutup(id){S.kqx=[...(S.kqx||[]),id];save();kualHome()}
 let KQ=null,KQ_TAB="nilai",KQ_HARI=14;
 async function kualitas(tab,hari){
  if(tab&&tab!=="muat")KQ_TAB=tab;if(hari)KQ_HARI=hari;
@@ -1489,7 +1491,7 @@ async function kualitas(tab,hari){
 }
 function kqRender(){
  const b=$("#kq-body");if(!b||!KQ)return;
- const D=KQ.data,belum=D.filter(x=>!x.nilai),tanda=D.filter(x=>x.tanda);
+ const D=KQ.data,belum=D.filter(x=>!x.nilai),tanda=D.filter(x=>x.tanda&&!x.nilai);
  const tabs=[["nilai","Perlu dinilai",belum.length],["tanda","Bertanda",tanda.length],["pengawas","Per pengawas",KQ.pengawas.length]].map(t=>`<a class="${t[0]==KQ_TAB?"on":""}" onclick="kualitas('${t[0]}')">${t[1]}<i>${t[2]}</i></a>`).join("");
  const per=[7,14,30].map(n=>`<a class="${n==KQ_HARI?"on":""}" onclick="kualitas(null,${n})">${n} hari</a>`).join("");
  const warna=n=>n==="VALID"?"#067647":n==="PERLU"?"#B26A00":"#B42318";
@@ -1497,7 +1499,7 @@ function kqRender(){
  <small>${esc(x.tgl)} · ${esc(x.dept)} · ${esc(x.area)} / ${esc(x.lokasi)}</small><span style="display:block;margin:6px 0">${esc(x.bahaya)}</span>
  ${x.tanda?`<small style="color:#B26A00;font-weight:600">⚑ ${esc(x.tanda)}${x.mirip?" · terkait ID "+esc(x.mirip):""}</small>`:""}
  ${x.catatan?`<small>Catatan: ${esc(x.catatan)}${x.oleh?" ("+esc(x.oleh)+")":""}</small>`:""}
- <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type=button class="grnb sm-btn" onclick="kqNilai('${esc(x.id)}','VALID')">✔ Valid</button><button type=button class="ghost sm-btn" onclick="kqNilai('${esc(x.id)}','PERLU')">Perlu perbaikan</button><button type=button class="danb sm-btn" onclick="kqNilai('${esc(x.id)}','TIDAK')">✖ Tidak valid</button></div></div>`;
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type=button class="grnb sm-btn" onclick="kqNilai('${esc(x.id)}','VALID')">✔ Valid</button><button type=button class="ghost sm-btn" onclick="kqNilai('${esc(x.id)}','PERLU')">Hapus: perlu perbaikan</button><button type=button class="danb sm-btn" onclick="kqNilai('${esc(x.id)}','TIDAK')">Hapus: tidak valid</button></div></div>`;
  let isi;
  if(KQ_TAB==="pengawas"){
   isi=KQ.pengawas.length?`<div style="overflow-x:auto"><table class=kqt><thead><tr><th>Pengawas</th><th>Total</th><th>Valid</th><th>% valid</th><th>Mirip</th><th>Foto sama</th><th>Banyak/hari</th></tr></thead><tbody>${KQ.pengawas.map(x=>{const dn=x.valid+x.perlu+x.tidak;return `<tr><td><b>${esc(x.nama)}</b><br><small>${esc(x.dept)}</small></td><td>${x.total}</td><td>${x.valid}</td><td>${dn?Math.round(x.valid*100/dn)+"%":"-"}</td><td${x.mirip?" class=kqw":""}>${x.mirip}</td><td${x.fotoSama?" class=kqw":""}>${x.fotoSama}</td><td${x.banyak?" class=kqw":""}>${x.banyak}</td></tr>`}).join("")}</tbody></table></div><p class=note>% valid dihitung dari laporan yang sudah dinilai. Kolom oranye menunjukkan laporan yang ditandai otomatis.</p>`:`<p class=note>Belum ada data.</p>`;
@@ -1506,7 +1508,7 @@ function kqRender(){
   const massal=KQ_TAB==="nilai"&&tanpa?`<button type=button class="grnb" style="width:100%;margin-bottom:12px" onclick="kqMassal()">✔ Valid semua yang tidak bertanda (${tanpa})</button>`:"";
   isi=L.length?massal+L.map(kartu).join(""):`<p class=note>${KQ_TAB==="tanda"?"Tidak ada laporan bertanda.":"Semua laporan sudah dinilai."}</p>`;
  }
- b.innerHTML=`<div class="seg aks" style="margin-bottom:8px">${per}</div><div class="seg aks" style="margin-bottom:12px">${tabs}</div>${isi}<p class=note style="margin-top:12px">Hanya laporan hazard yang masuk setelah fitur ini aktif yang tampil di sini. <a class=lnk onclick="KQ=null;kualitas()">Segarkan</a></p>`;
+ b.innerHTML=`<div class="seg aks" style="margin-bottom:8px">${per}</div><div class="seg aks" style="margin-bottom:12px">${tabs}</div>${isi}<p class=note style="margin-top:12px">Laporan yang dinilai "Hapus" dihapus permanen dari sistem; pelapor diberi tahu alasannya. Hanya laporan hazard yang masuk setelah fitur ini aktif yang tampil di sini. <a class=lnk onclick="KQ=null;kualitas()">Segarkan</a></p>`;
 }
 async function kqMassal(){
  const n=KQ.data.filter(x=>!x.nilai&&!x.tanda).length;
@@ -1520,7 +1522,10 @@ async function kqMassal(){
 }
 async function kqNilai(id,nilai){
  let catatan="";
- if(nilai!=="VALID"){catatan=prompt(nilai==="TIDAK"?"Alasan laporan dinilai TIDAK VALID (wajib, akan dilihat pelapor):":"Apa yang perlu diperbaiki pelapor? (wajib, akan dilihat pelapor)","")||"";if(catatan.trim().length<5)return toast("Catatan minimal 5 karakter.","err")}
+ if(nilai!=="VALID"){
+  catatan=prompt(nilai==="TIDAK"?"Alasan laporan "+id+" dihapus karena TIDAK VALID (wajib, akan dibaca pelapor):":"Alasan laporan "+id+" dihapus agar pelapor memperbaiki dan membuat laporan baru (wajib, akan dibaca pelapor):","")||"";
+  if(catatan.trim().length<5)return toast("Alasan minimal 5 karakter.","err");
+  if(!confirm("Laporan "+id+" akan DIHAPUS PERMANEN beserta fotonya. Pelapor diberi tahu alasannya dan dapat membuat laporan baru. Lanjutkan?"))return}
  try{
   const r=await post({action:"sahabatKualitasNilai",token:S.token,id,nilai,catatan});
   if(r.auth===false)return login();
