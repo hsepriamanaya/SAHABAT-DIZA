@@ -655,6 +655,7 @@ function menu(){if(!navigator.onLine)return menuOff();document.body.classList.re
 <div id=apr-alert></div><div id=kg-alert></div><div id=dv-alert></div><div id=kual-home></div><div id=pwa-slot></div>${P.email||S.emx?"":`<a class=nudge onclick="emailForm()">${ic("mail")}<span>Lengkapi email Anda agar temuan departemen langsung masuk ke email Anda</span></a>`}
 <h3 class=sec>Buat laporan</h3><div class="tiles cp">${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Pekerjaan","a3")}${T("safetytalk","users","Safety talk","P5M & materi","a4")}</div>
 <div class="hm ${HSE()?"":"two"}">${HSE()?"":`<div><h3 class=sec style="margin-top:0">Capaian SAP bulan ini</h3><div class=fcard id=cap-home>${skelCap()}</div></div>`}<div class=do><h3 class=sec style="margin-top:0">Status temuan departemen</h3><div class=fcard id=rs></div></div></div>
+<div id=kual-sum></div>
 <p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(!HSE())loadCapHome(false);
  ringkas();aprPoll();pwaRender();
@@ -1471,10 +1472,10 @@ async function kualHome(force){
   if(!force&&S.kr&&Date.now()-(S.krt||0)<15e3){tampil(S.kr);return}
   try{const r=await post({action:"sahabatKualitasRingkas",token:S.token},{quiet:true});if(r.success){S.kr=r;S.krt=Date.now();save();tampil(r)}}catch(e){tampil(S.kr)}
   return}
- const tampil=r=>{const e=$("#kual-home");if(!e)return;if(!r||!r.total){e.innerHTML="";return}
+ const tampil=r=>{const e=$("#kual-home"),m=$("#kual-sum");if(!r||!r.total){if(e)e.innerHTML="";if(m)m.innerHTML="";return}
   const X=S.kqx||[],baru=(r.catatan||[]).filter(c=>!X.includes(c.id)),mas=(r.perlu||0)+(r.tidak||0);
-  const notif=baru.map(c=>`<div class=apr-alert style="margin-bottom:10px"><span class=ti style="background:#fff;color:#B42318">${ic("alert")}</span><div><b>Laporan ID ${esc(c.id)} dihapus HSE</b><small>Alasan: ${esc(c.catatan)}</small><small>Silakan buat laporan baru yang sudah diperbaiki.</small><a class=lnk style="margin:6px 0 0;display:inline-block" onclick="kqTutup('${esc(c.id)}')">Mengerti, tutup</a></div></div>`).join("");
-  e.innerHTML=notif+`<a class=apr-alert style="background:#EAF3FF;border-color:#BBD3F2" onclick="aktivitas('hazard')"><span class=ti style="background:#fff;color:#175CD3">${ic("check")}</span><div><b>Kualitas hazard report bulan ini: ${r.valid} valid dari ${r.total}</b><small>${r.belum?r.belum+" menunggu penilaian HSE":"Semua laporan sudah dinilai"}${mas?` · ${mas} dihapus HSE`:""}</small></div></a>`};
+  if(e)e.innerHTML=baru.map(c=>`<div class=apr-alert style="margin-bottom:10px"><span class=ti style="background:#fff;color:#B42318">${ic("alert")}</span><div><b>Laporan ID ${esc(c.id)} dihapus HSE</b><small>Alasan: ${esc(c.catatan)}</small><small>Silakan buat laporan baru yang sudah diperbaiki.</small><a class=lnk style="margin:6px 0 0;display:inline-block" onclick="kqTutup('${esc(c.id)}')">Mengerti, tutup</a></div></div>`).join("");
+  if(m)m.innerHTML=`<h3 class=sec>Kualitas laporan bulan ini</h3><a class=apr-alert style="background:#EAF3FF;border-color:#BBD3F2" onclick="aktivitas('hazard')"><span class=ti style="background:#fff;color:#175CD3">${ic("check")}</span><div><b>${r.valid} valid dari ${r.total} hazard report</b><small>${r.belum?r.belum+" menunggu penilaian HSE":"Semua laporan sudah dinilai"}${mas?` · ${mas} dihapus HSE`:""}</small></div></a>`};
  if(!force&&S.kq&&Date.now()-(S.kqt||0)<15e3){tampil(S.kq);return}
  try{const r=await post({action:"sahabatKualitasSaya",token:S.token},{quiet:true});if(r.success){S.kq=r;S.kqt=Date.now();save();tampil(r)}}catch(e){tampil(S.kq)}
 }
