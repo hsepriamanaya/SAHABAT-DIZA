@@ -103,6 +103,7 @@ a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{co
 .rej-box{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FDECEA;border-left:4px solid #D9534F;color:#7A1F17}.rej-box b{display:block}.rej-box span{display:block;margin-top:6px;font-size:12.5px;color:#9B3A32}.rej-box p{margin:2px 0 0;font-weight:600;white-space:pre-wrap}.rej-box small{display:block;margin-top:6px;color:#9B3A32}em.tolak{font-style:normal;font-size:11px;font-weight:700;background:#D9534F;color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 .seg a i{font-style:normal;font-size:11px;font-weight:700;background:#DDE6F7;color:var(--blue);border-radius:99px;padding:0 7px;margin-left:6px}.seg a.on i{background:var(--blue);color:#fff}
 .ak-i .r{font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;line-height:1.5}.seg.aks{gap:2px}.seg.aks a{padding:8px 6px;font-size:12px;flex:1 1 auto}.seg.aks a i{margin-left:3px;padding:0 6px}
+.kqt{width:100%;border-collapse:collapse;font-size:13px}.kqt th,.kqt td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}.kqt th:first-child,.kqt td:first-child{text-align:left}.kqt th{font-size:11px;color:var(--mut)}.kqt td.kqw{background:#FFF4E0;color:#B26A00;font-weight:700}
 .ak-i{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--sh-sm)}.ak-i b{display:block}.ak-i small{display:block;color:var(--mut);margin-top:2px}.ak-h{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.ak-id{font-size:11px;opacity:.8}.ak-st{font-style:normal;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap;background:#E7EEFB;color:var(--blue)}.ak-st.s-c{background:#E3F6EA;color:#12713A}.ak-st.s-o{background:#FFF0DC;color:#9A5B00}.ak-i.wait{border-style:dashed;border-color:#F0B35C;background:#FFFBF2}
 .tile.has{border-color:#F7B86B;background:linear-gradient(135deg,#fff,#FFF6E6)}.tile.has .tb2,.tile.has .tb3{position:absolute;top:-7px;right:-4px;margin:0;box-shadow:0 2px 6px rgba(217,45,32,.4)}.tile{position:relative}
 .tile.cp{flex-direction:row;align-items:center;gap:10px;padding:11px 12px;border-radius:16px;min-width:0}
@@ -417,7 +418,7 @@ function shell(judul,isi,aktif,balik){
  const P=S.profil||{},c=(S.masters||{}).cfg||{},f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;
  const curBadge=$(".tb:not(.tb2)")?.textContent||"",curBadge2=$(".tb2")?.textContent||"";
  const G=[
-  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["scan","Scan QR","bukaScan()"],["inbox","Temuan departemen","temuan()"],["list","Aktivitas saya","aktivitas()"],["check","Approval saya","approvalSaya()"],["clip","Monitoring PICA","picaMon()"],["bar","Statistik","statistik()"],...(HSE()?[]:[["chart","Capaian SAP saya","capaian()"]])]],
+  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["scan","Scan QR","bukaScan()"],["inbox","Temuan departemen","temuan()"],["list","Aktivitas saya","aktivitas()"],["check","Approval saya","approvalSaya()"],["clip","Monitoring PICA","picaMon()"],["bar","Statistik","statistik()"],...((HSE()||DEV())?[["eye","Kualitas laporan","kualitas()"]]:[]),...(HSE()?[]:[["chart","Capaian SAP saya","capaian()"]])]],
   ...(DEV()?[["Administrasi Sistem",[["dev","Mode Developer","bukaDev()"]]]]:[]),
   ["Lainnya",[["link","Follow up","",f],["mail","Email notifikasi","emailForm()"]]]
  ];
@@ -634,12 +635,12 @@ function ringkas(){
 function menu(){if(!navigator.onLine)return menuOff();document.body.classList.remove("off");const P=S.profil,j=new Date().getHours(),sapa=j<11?"Selamat pagi":j<15?"Selamat siang":j<18?"Selamat sore":"Selamat malam";
  const T=(k,i,t,sub,v)=>`<a class="tile cp ${v}" onclick="bukaForm('${k}')"><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${sub}</small></div></a>`;
  shell("Beranda",`<section class="hero cm"><small>${sapa}</small><h2>${esc(P.nama)} ${DEV()?`<span class="dev-badge">DEVELOPER</span>`:""}</h2><p>${esc(P.jabatan)} · ${esc(P.dept)}</p></section>
-<div id=apr-alert></div><div id=kg-alert></div><div id=dv-alert></div><div id=pwa-slot></div>${P.email||S.emx?"":`<a class=nudge onclick="emailForm()">${ic("mail")}<span>Lengkapi email Anda agar temuan departemen langsung masuk ke email Anda</span></a>`}
+<div id=apr-alert></div><div id=kg-alert></div><div id=dv-alert></div><div id=kual-home></div><div id=pwa-slot></div>${P.email||S.emx?"":`<a class=nudge onclick="emailForm()">${ic("mail")}<span>Lengkapi email Anda agar temuan departemen langsung masuk ke email Anda</span></a>`}
 <h3 class=sec>Buat laporan</h3><div class="tiles cp">${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Pekerjaan","a3")}${T("safetytalk","users","Safety talk","P5M & materi","a4")}</div>
 <div class="hm ${HSE()?"":"two"}">${HSE()?"":`<div><h3 class=sec style="margin-top:0">Capaian SAP bulan ini</h3><div class=fcard id=cap-home>${skelCap()}</div></div>`}<div class=do><h3 class=sec style="margin-top:0">Status temuan departemen</h3><div class=fcard id=rs></div></div></div>
 <p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(!HSE())loadCapHome(false);
- ringkas();aprPoll();pwaRender();
+ ringkas();aprPoll();pwaRender();kualHome();
  if(S.ts)badge(S.tot??S.ts.length);
  Date.now()-(S.tt||0)>3e5&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""},{quiet:true}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
  Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token},{quiet:true}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();if(m.profil)S.profil=Object.assign(S.profil||{},m.profil);save()}}).catch(()=>{})}
@@ -676,6 +677,7 @@ function lainnya(){
  ${I("mail","Email notifikasi",P.email?esc(P.email):"Belum diisi",'onclick="emailForm()"')}
  ${I("dev","Ganti PIN","Ubah PIN akun",'onclick="pinForm()"')}
  ${pwaOk()?I("grid","Pasang aplikasi","Tambah ke layar utama",'onclick="pwaPasang()"'):""}
+ ${(HSE()||DEV())?I("eye","Kualitas laporan","Nilai & tinjau laporan hazard",'onclick="kualitas()"'):""}
  ${DEV()?I("dev","Mode Developer",((S.dv||{}).akun||0)+((S.dv||{}).bnd||0)>0?"Ada yang perlu ditinjau":"Pengaturan sistem",'onclick="bukaDev()"'):""}
  ${I("out","Keluar","Akhiri sesi",`onclick="if(confirm('Keluar dari akun?'))keluar()"`)}
  </div>${grupLogos(1)}`,"Menu");
@@ -757,7 +759,7 @@ function akRender(){
  const risk=r=>/high/i.test(r)?"h":/med/i.test(r)?"m":"l";
  const fmt=t=>{const m=String(t||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}-${m[2]}-${m[1]}`:esc(t||"")};
  const pend=q.map(x=>`<div class="ak-i wait"><b>${esc((x.f&&(x.f.bahaya||x.f.judul||x.f.materi||x.f.deskripsi))||AK_T[AK_TAB])}</b><small>${fmt(x.f&&x.f.tanggal)} · ${esc((x.f&&x.f.area)||"")}</small><em class=ak-st>Menunggu terkirim</em></div>`).join("");
- const list=(AK_DATA.data[AK_TAB]||[]).map(x=>`<div class="ak-i"><div class=ak-h><b>${esc(x.judul||"-")}</b>${x.status?`<em class="ak-st s-${/closed/i.test(x.status)?"c":"o"}">${esc(x.status)}</em>`:""}</div><small>${fmt(x.tgl)} · ${esc(x.sub)}</small>${x.info?`<small>${esc(x.info)}</small>`:""}${x.risiko?`<span class="r r${risk(x.risiko)}" style="margin-top:6px;display:inline-block">${esc(x.risiko)}</span>`:""}<small class=ak-id>ID ${esc(x.id)}</small></div>`).join("");
+ const list=(AK_DATA.data[AK_TAB]||[]).map(x=>`<div class="ak-i"><div class=ak-h><b>${esc(x.judul||"-")}</b>${x.status?`<em class="ak-st s-${/closed/i.test(x.status)?"c":"o"}">${esc(x.status)}</em>`:""}</div><small>${fmt(x.tgl)} · ${esc(x.sub)}</small>${x.info?`<small>${esc(x.info)}</small>`:""}${x.nilai?`<small style="display:block;margin-top:4px"><b style="display:inline;color:${x.nilai==="VALID"?"#067647":x.nilai==="PERLU"?"#B26A00":"#B42318"}">Penilaian HSE: ${esc(KQ_N[x.nilai]||x.nilai)}</b>${x.catatanHse?" · "+esc(x.catatanHse):""}</small>`:""}${x.risiko?`<span class="r r${risk(x.risiko)}" style="margin-top:6px;display:inline-block">${esc(x.risiko)}</span>`:""}<small class=ak-id>ID ${esc(x.id)}</small></div>`).join("");
  b.innerHTML=`<div class="seg aks" style="margin-bottom:12px">${tabs}</div>${pend}${list||(pend?"":`<p class=note>Belum ada ${AK_T[AK_TAB].toLowerCase()} yang Anda laporkan.</p>`)}${(T[AK_TAB]||0)>60?`<p class=note>Menampilkan 60 laporan terbaru.</p>`:""}<p class=note style="margin-top:14px"><a class=lnk onclick="AK_DATA=null;aktivitas()">Segarkan</a></p>`;
 }
 function detail(i){const t=(S.ts||[])[i];if(!t)return temuan();const w=/approval/i.test(t.status),P=S.profil,R=(a,b)=>b?`<div><small>${a}</small><div>${esc(b)}</div></div>`:"";
@@ -1387,6 +1389,23 @@ async function kirimF(e,n){
  e.preventDefault();const b=$("button.go"),tt=$("#f_ttd");
  if(n=="hazard"){if(!v("prob")||!v("sev"))return msg("Probability dan Severity wajib dipilih.");if(v("tanggal")!==ymd(new Date()))return msg("Hazard report hanya bisa dilaporkan untuk hari ini.")}
  if(tt&&!tt.dataset.d)return msg("Tanda tangan wajib diisi.");
+ if(n=="hazard"){
+  if(v("bahaya").trim().length<15)return msg("Uraian bahaya terlalu singkat. Jelaskan minimal 15 karakter (apa, di mana, mengapa berbahaya).");
+  if(navigator.onLine){
+   const d0=btnLoad(b,"Memeriksa...");
+   try{
+    const c=await post({action:"sahabatCekLaporan",token:S.token,area:v("area"),lokasi:v("lokasi"),bahaya:v("bahaya")},{quiet:true,timeout:15000});
+    d0();
+    if(c.auth===false)return login();
+    if(c.success){
+     let t="";
+     if(c.mirip&&c.mirip.length)t+="Laporan serupa sudah ada dalam 7 hari terakhir:\n"+c.mirip.map(x=>"• ID "+x.id+" ("+x.tgl+", "+x.nama+"): "+x.bahaya).join("\n")+"\n\nPastikan ini bahaya yang berbeda, bukan laporan ulang.\n\n";
+     if(c.hariIni>=c.batas)t+="Anda sudah mengirim "+c.hariIni+" laporan hari ini.\n\n";
+     if(t&&!confirm(t+"Tetap kirim laporan ini? Laporan akan ditandai untuk ditinjau HSE."))return;
+    }
+   }catch(e){d0()}
+  }
+ }
  const done=btnLoad(b,"Mengirim...");msg("");
  try{
   const f={_custom:{}};
@@ -1419,6 +1438,61 @@ async function kirimF(e,n){
    $("#q").textContent=txt;
   }
  }catch(x){procHide();msg("Gagal: "+x.message);done()}
+}
+
+
+// ==================== KUALITAS LAPORAN ====================
+const KQ_N={VALID:"Valid",PERLU:"Perlu perbaikan",TIDAK:"Tidak valid"};
+async function kualHome(){
+ const el=$("#kual-home");if(!el||HSE()||!navigator.onLine)return;
+ const tampil=r=>{const e=$("#kual-home");if(!e)return;if(!r||!r.total){e.innerHTML="";return}
+  const mas=(r.perlu||0)+(r.tidak||0);
+  e.innerHTML=`<a class=apr-alert style="${mas?"":"background:#EAF3FF;border-color:#BBD3F2"}" onclick="aktivitas('hazard')"><span class=ti style="background:#fff;color:${mas?"#B26A00":"#175CD3"}">${ic("check")}</span><div><b>Kualitas hazard report bulan ini: ${r.valid} valid dari ${r.total}</b><small>${r.belum?r.belum+" menunggu penilaian HSE":"Semua laporan sudah dinilai"}${mas?` · ${mas} perlu perhatian`:""}</small>${(r.catatan||[]).map(c=>`<small style="display:block">ID ${esc(c.id)} · ${esc(KQ_N[c.nilai]||c.nilai)}: ${esc(c.catatan)}</small>`).join("")}</div></a>`};
+ if(S.kq&&Date.now()-(S.kqt||0)<12e4){tampil(S.kq);return}
+ try{const r=await post({action:"sahabatKualitasSaya",token:S.token},{quiet:true});if(r.success){S.kq=r;S.kqt=Date.now();save();tampil(r)}}catch(e){tampil(S.kq)}
+}
+let KQ=null,KQ_TAB="nilai",KQ_HARI=14;
+async function kualitas(tab,hari){
+ if(tab&&tab!=="muat")KQ_TAB=tab;if(hari)KQ_HARI=hari;
+ shell("Kualitas laporan",`<div id=kq-body>${skelList(4)}</div>`,"Kualitas laporan","menu()");
+ try{
+  if(!KQ||KQ.hari!==KQ_HARI||tab==="muat"){const r=await post({action:"sahabatKualitasDaftar",token:S.token,hari:KQ_HARI});
+   if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"server menolak");KQ=r}
+  kqRender();
+ }catch(e){const b=$("#kq-body");if(b)b.innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)} <a class=lnk onclick="KQ=null;kualitas()">Coba lagi</a></p>`}
+}
+function kqRender(){
+ const b=$("#kq-body");if(!b||!KQ)return;
+ const D=KQ.data,belum=D.filter(x=>!x.nilai),tanda=D.filter(x=>x.tanda);
+ const tabs=[["nilai","Perlu dinilai",belum.length],["tanda","Bertanda",tanda.length],["pengawas","Per pengawas",KQ.pengawas.length]].map(t=>`<a class="${t[0]==KQ_TAB?"on":""}" onclick="kualitas('${t[0]}')">${t[1]}<i>${t[2]}</i></a>`).join("");
+ const per=[7,14,30].map(n=>`<a class="${n==KQ_HARI?"on":""}" onclick="kualitas(null,${n})">${n} hari</a>`).join("");
+ const warna=n=>n==="VALID"?"#067647":n==="PERLU"?"#B26A00":"#B42318";
+ const kartu=(x)=>`<div class=ak-i><div class=ak-h><b>ID ${esc(x.id)} · ${esc(x.nama)}</b>${x.nilai?`<em class="ak-st" style="color:${warna(x.nilai)}">${esc(KQ_N[x.nilai])}</em>`:`<em class=ak-st>Belum dinilai</em>`}</div>
+ <small>${esc(x.tgl)} · ${esc(x.dept)} · ${esc(x.area)} / ${esc(x.lokasi)}</small><span style="display:block;margin:6px 0">${esc(x.bahaya)}</span>
+ ${x.tanda?`<small style="color:#B26A00;font-weight:600">⚑ ${esc(x.tanda)}${x.mirip?" · terkait ID "+esc(x.mirip):""}</small>`:""}
+ ${x.catatan?`<small>Catatan: ${esc(x.catatan)}${x.oleh?" ("+esc(x.oleh)+")":""}</small>`:""}
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type=button class="grnb sm-btn" onclick="kqNilai('${esc(x.id)}','VALID')">✔ Valid</button><button type=button class="ghost sm-btn" onclick="kqNilai('${esc(x.id)}','PERLU')">Perlu perbaikan</button><button type=button class="danb sm-btn" onclick="kqNilai('${esc(x.id)}','TIDAK')">✖ Tidak valid</button></div></div>`;
+ let isi;
+ if(KQ_TAB==="pengawas"){
+  isi=KQ.pengawas.length?`<div style="overflow-x:auto"><table class=kqt><thead><tr><th>Pengawas</th><th>Total</th><th>Valid</th><th>% valid</th><th>Mirip</th><th>Foto sama</th><th>Banyak/hari</th></tr></thead><tbody>${KQ.pengawas.map(x=>{const dn=x.valid+x.perlu+x.tidak;return `<tr><td><b>${esc(x.nama)}</b><br><small>${esc(x.dept)}</small></td><td>${x.total}</td><td>${x.valid}</td><td>${dn?Math.round(x.valid*100/dn)+"%":"-"}</td><td${x.mirip?" class=kqw":""}>${x.mirip}</td><td${x.fotoSama?" class=kqw":""}>${x.fotoSama}</td><td${x.banyak?" class=kqw":""}>${x.banyak}</td></tr>`}).join("")}</tbody></table></div><p class=note>% valid dihitung dari laporan yang sudah dinilai. Kolom oranye menunjukkan laporan yang ditandai otomatis.</p>`:`<p class=note>Belum ada data.</p>`;
+ }else{
+  const L=KQ_TAB==="tanda"?tanda:belum;
+  isi=L.length?L.map(kartu).join(""):`<p class=note>${KQ_TAB==="tanda"?"Tidak ada laporan bertanda.":"Semua laporan sudah dinilai."}</p>`;
+ }
+ b.innerHTML=`<div class="seg aks" style="margin-bottom:8px">${per}</div><div class="seg aks" style="margin-bottom:12px">${tabs}</div>${isi}<p class=note style="margin-top:12px">Hanya laporan hazard yang masuk setelah fitur ini aktif yang tampil di sini. <a class=lnk onclick="KQ=null;kualitas()">Segarkan</a></p>`;
+}
+async function kqNilai(id,nilai){
+ let catatan="";
+ if(nilai!=="VALID"){catatan=prompt(nilai==="TIDAK"?"Alasan laporan dinilai TIDAK VALID (wajib, akan dilihat pelapor):":"Apa yang perlu diperbaiki pelapor? (wajib, akan dilihat pelapor)","")||"";if(catatan.trim().length<5)return toast("Catatan minimal 5 karakter.","err")}
+ try{
+  const r=await post({action:"sahabatKualitasNilai",token:S.token,id,nilai,catatan});
+  if(r.auth===false)return login();
+  if(!r.success)return toast(r.message||"Gagal menyimpan.","err");
+  toast(r.message||"Tersimpan","ok");
+  const x=KQ.data.find(y=>y.id===id);if(x){x.nilai=nilai;x.catatan=catatan;x.oleh=(S.profil||{}).nama||""}
+  const p=KQ.pengawas.find(y=>y.nik===(x||{}).nik);if(p){}
+  kualitas("muat");
+ }catch(e){toast("Gagal: "+(e&&e.message||"koneksi terputus"),"err")}
 }
 
 // ==================== APPROVAL SAYA (temuan yang saya laporkan) ====================
