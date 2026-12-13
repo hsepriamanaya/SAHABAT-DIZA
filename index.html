@@ -103,6 +103,19 @@ a{color:inherit;text-decoration:none;cursor:pointer}p,h1,h2,h3{margin:0}small{co
 .rej-box{margin-top:12px;padding:12px 14px;border-radius:12px;background:#FDECEA;border-left:4px solid #D9534F;color:#7A1F17}.rej-box b{display:block}.rej-box span{display:block;margin-top:6px;font-size:12.5px;color:#9B3A32}.rej-box p{margin:2px 0 0;font-weight:600;white-space:pre-wrap}.rej-box small{display:block;margin-top:6px;color:#9B3A32}em.tolak{font-style:normal;font-size:11px;font-weight:700;background:#D9534F;color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;white-space:nowrap}
 .seg a i{font-style:normal;font-size:11px;font-weight:700;background:#DDE6F7;color:var(--blue);border-radius:99px;padding:0 7px;margin-left:6px}.seg a.on i{background:var(--blue);color:#fff}
 .ak-i .r{font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px;line-height:1.5}.seg.aks{gap:2px}.seg.aks a{padding:8px 6px;font-size:12px;flex:1 1 auto}.seg.aks a i{margin-left:3px;padding:0 6px}
+.dlg-bg{position:fixed;inset:0;z-index:99999;background:rgba(11,37,89,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;animation:dlgf .15s ease}
+.dlg{background:#fff;border-radius:22px;width:100%;max-width:420px;max-height:88vh;overflow:auto;padding:22px 20px 18px;box-shadow:var(--sh-lg);animation:dlgp .18s ease}
+.dlg-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}.dlg-h h3{margin:0;font-size:18px;color:var(--navy);line-height:1.25}
+.dlg-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--tl);color:#0E8A95;flex:none}.dlg-ic.bad{background:#FEE4E2;color:var(--red)}.dlg-ic svg{width:22px;height:22px}
+.dlg-b{color:var(--ink);font-size:15px;line-height:1.5;overflow-wrap:anywhere}.dlg-b:empty{display:none}
+.dlg-card{background:#F4F8FB;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;line-height:1.4}
+.dlg-l{display:block;margin:14px 0 6px;font-weight:600;font-size:13px;color:var(--mut)}.dlg-l:empty{display:none}
+.dlg input,.dlg textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}.dlg textarea{resize:vertical}.dlg input:focus,.dlg textarea:focus{outline:none;border-color:var(--blue)}
+.dlg-e{color:var(--red);font-size:13px;min-height:16px;margin:6px 0 0}
+.dlg-a{display:flex;gap:10px;margin-top:16px}.dlg-a button{flex:1;padding:13px 10px;border-radius:14px;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.dlg-n{background:#EEF2F8;color:var(--navy)}.dlg-y{background:linear-gradient(135deg,var(--blue),#0E8A95);color:#fff}.dlg-y.bad{background:var(--red)}
+body.dlg-on{overflow:hidden}
+@keyframes dlgf{from{opacity:0}to{opacity:1}}@keyframes dlgp{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .kqt{width:100%;border-collapse:collapse;font-size:13px}.kqt th,.kqt td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}.kqt th:first-child,.kqt td:first-child{text-align:left}.kqt th{font-size:11px;color:var(--mut)}.kqt td.kqw{background:#FFF4E0;color:#B26A00;font-weight:700}
 .ak-i{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--sh-sm)}.ak-i b{display:block}.ak-i small{display:block;color:var(--mut);margin-top:2px}.ak-h{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.ak-id{font-size:11px;opacity:.8}.ak-st{font-style:normal;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap;background:#E7EEFB;color:var(--blue)}.ak-st.s-c{background:#E3F6EA;color:#12713A}.ak-st.s-o{background:#FFF0DC;color:#9A5B00}.ak-i.wait{border-style:dashed;border-color:#F0B35C;background:#FFFBF2}
 .tile.has{border-color:#F7B86B;background:linear-gradient(135deg,#fff,#FFF6E6)}.tile.has .tb2,.tile.has .tb3{position:absolute;top:-7px;right:-4px;margin:0;box-shadow:0 2px 6px rgba(217,45,32,.4)}.tile{position:relative}
@@ -365,6 +378,20 @@ function busy(el,label){
  return()=>{el.classList.remove("busy");bs.forEach((b,i)=>b.disabled=old[i]);if(tag)tag.remove()};
 }
 
+// ==================== DIALOG DALAM APLIKASI (pengganti confirm/prompt/alert bawaan browser) ====================
+function dlg(o){return new Promise(res=>{
+ const bg=document.createElement("div");bg.className="dlg-bg";
+ const inp=o.input?`<label class=dlg-l for=dlg-i>${esc(o.label||"")}</label>${o.baris>1?`<textarea id=dlg-i rows=${o.baris} maxlength=${o.maks||500} placeholder="${esc(o.ph||"")}">${esc(o.nilai||"")}</textarea>`:`<input id=dlg-i maxlength=${o.maks||200} inputmode="${o.mode||"text"}" autocomplete=off placeholder="${esc(o.ph||"")}" value="${esc(o.nilai||"")}">`}<p class=dlg-e id=dlg-e></p>`:"";
+ bg.innerHTML=`<div class=dlg role=alertdialog aria-modal=true><div class=dlg-h><span class="dlg-ic${o.bahaya?" bad":""}">${ic(o.bahaya||o.html?"alert":"check")}</span><h3>${esc(o.judul||"Konfirmasi")}</h3></div><div class=dlg-b>${o.html||esc(o.pesan||"").replace(/\n/g,"<br>")}</div>${inp}<div class=dlg-a>${o.batal===false?"":`<button type=button class=dlg-n>${esc(o.batal||"Batal")}</button>`}<button type=button class="dlg-y${o.bahaya?" bad":""}">${esc(o.ok||"Oke")}</button></div></div>`;
+ document.body.appendChild(bg);document.body.classList.add("dlg-on");
+ const el=bg.querySelector("#dlg-i"),kd=e=>{if(e.key==="Escape"){e.preventDefault();tutup(o.input?null:false)}else if(e.key==="Enter"&&!(el&&el.tagName==="TEXTAREA")){e.preventDefault();oke()}};
+ const tutup=v=>{document.removeEventListener("keydown",kd,true);bg.remove();if(!document.querySelector(".dlg-bg"))document.body.classList.remove("dlg-on");res(v)};
+ const oke=()=>{if(!el)return tutup(true);const v=el.value.trim();if(o.min&&v.length<o.min){const e=bg.querySelector("#dlg-e");if(e)e.textContent=o.minPesan||("Minimal "+o.min+" karakter.");el.focus();return}tutup(v)};
+ document.addEventListener("keydown",kd,true);
+ bg.querySelector(".dlg-y").onclick=oke;const n=bg.querySelector(".dlg-n");if(n)n.onclick=()=>tutup(o.input?null:false);
+ setTimeout(()=>(el||bg.querySelector(".dlg-y")).focus(),40)})}
+const ask=(pesan,o={})=>dlg({pesan,...o}),askText=(pesan,o={})=>dlg({pesan,input:true,...o}),info=(pesan,o={})=>dlg({pesan,batal:false,ok:"Mengerti",judul:"Informasi",...o});
+
 function toast(text,type="info",dur=3200){
  const box=$("#toasts");if(!box)return;
  const el=document.createElement("div");
@@ -447,15 +474,15 @@ function shell(judul,isi,aktif,balik){
   const sos=existingApp.querySelector(".sosl");if(sos)sos.classList.toggle("on",aktif==="Emergency call");
   existingApp.querySelectorAll(".tabs a[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===aktif));
   const top=existingApp.querySelector(".top");
-  top.innerHTML=`${balik?`<a class=bk onclick="${balik===1?'menu()':balik}">${ic("back")}</a>`:`${logoMark()}`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span><a class=outm title="Keluar" onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}</a>`;
+  top.innerHTML=`${balik?`<a class=bk onclick="${balik===1?'menu()':balik}">${ic("back")}</a>`:`${logoMark()}`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span><a class=outm title="Keluar" onclick="ask('Anda akan keluar dari akun SAHABAT di perangkat ini.',{judul:'Keluar dari akun?',ok:'Keluar',bahaya:1}).then(y=>y&&keluar())">${ic("out")}</a>`;
   const oldMain=existingApp.querySelector("main.page");
   const newMain=document.createElement("main");
   newMain.className="page page-enter";
   newMain.innerHTML=isi;
   oldMain.replaceWith(newMain);
  }else{
-  $("#app").innerHTML=`<div class=app><aside class=side><div class=brand>${logoMark()}<div><b>SAHABAT</b><small>Priamanaya Group</small></div></div><nav>${G.map(x=>`<small class=gh>${x[0]}</small>`+x[1].map(it).join("")).join("")}</nav><a class="sosl${aktif=="Emergency call"?" on":""}" onclick=kontak()>${ic("phone")}Emergency call</a><a class=out onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}Keluar</a></aside>
-<div class=main><header class=top>${balik?`<a class=bk onclick="${balik===1?'menu()':balik}">${ic("back")}</a>`:`${logoMark()}`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span><a class=outm title="Keluar" onclick="if(confirm('Keluar dari akun?'))keluar()">${ic("out")}</a></header><main class="page page-enter">${isi}</main></div>
+  $("#app").innerHTML=`<div class=app><aside class=side><div class=brand>${logoMark()}<div><b>SAHABAT</b><small>Priamanaya Group</small></div></div><nav>${G.map(x=>`<small class=gh>${x[0]}</small>`+x[1].map(it).join("")).join("")}</nav><a class="sosl${aktif=="Emergency call"?" on":""}" onclick=kontak()>${ic("phone")}Emergency call</a><a class=out onclick="ask('Anda akan keluar dari akun SAHABAT di perangkat ini.',{judul:'Keluar dari akun?',ok:'Keluar',bahaya:1}).then(y=>y&&keluar())">${ic("out")}Keluar</a></aside>
+<div class=main><header class=top>${balik?`<a class=bk onclick="${balik===1?'menu()':balik}">${ic("back")}</a>`:`${logoMark()}`}<h1>${judul}</h1><span class=who>${esc(P.nama||"")}</span><a class=outm title="Keluar" onclick="ask('Anda akan keluar dari akun SAHABAT di perangkat ini.',{judul:'Keluar dari akun?',ok:'Keluar',bahaya:1}).then(y=>y&&keluar())">${ic("out")}</a></header><main class="page page-enter">${isi}</main></div>
 <nav class=tabs>${tabs.map(n=>`<a data-nav="${n[1]}" class="${n[4]||""} ${n[1]==aktif?"on":""}" onclick="${n[3]}">${n[4]=="qr"?`<span class=fab>${ic(n[0])}</span>`:ic(n[0])}<span>${n[2]}</span>${n[0]=="inbox"?`<i class=tb>${esc(curBadge)}</i>`:""}${n[0]=="grid"?`<i class="tb tb2">${esc(curBadge2)}</i>`:""}</a>`).join("")}</nav></div>`;
  }
  scrollTo(0,0);
@@ -626,7 +653,7 @@ function renderCap(d,a,b,t,segarkan){
 async function capaian(a,b,paksa){
  if(HSE())return shell("Capaian SAP saya","<p class=note>Departemen HSE tidak memiliki target SAP.</p>","Capaian SAP saya",1);
  const def=curMonthRange();a=a||def.a;b=b||def.b;
- if(a>b)return alert("Tanggal 'Dari' tidak boleh lebih besar dari tanggal 'Sampai'.");
+ if(a>b)return info("Tanggal 'Dari' tidak boleh lebih besar dari tanggal 'Sampai'.",{judul:"Periode tidak valid"});
  const k=a+"|"+b,C=S.cap,adaCache=C&&C.k==k&&C.d;
  const doneBtn=paksa?btnLoad($("#btn-cap"),"Mengambil data SAP..."):()=>{};
  if(adaCache){renderCap(C.d,a,b,C.t,paksa||Date.now()-C.t>=3e5);if(!paksa&&Date.now()-C.t<3e5)return}
@@ -656,7 +683,7 @@ function menu(){if(!navigator.onLine)return menuOff();document.body.classList.re
 <h3 class=sec>Buat laporan</h3><div class="tiles cp">${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Pekerjaan","a3")}${T("safetytalk","users","Safety talk","P5M & materi","a4")}</div>
 <div class="hm ${HSE()?"":"two"}">${HSE()?"":`<div><h3 class=sec style="margin-top:0">Capaian SAP bulan ini</h3><div class=fcard id=cap-home>${skelCap()}</div></div>`}<div class=do><h3 class=sec style="margin-top:0">Status temuan departemen</h3><div class=fcard id=rs></div></div></div>
 <div id=kual-sum></div>
-<p id=q class=note></p>${Q().length?`<a class=lnk onclick="if(confirm('Hapus laporan yang belum terkirim?')){setQ([]);menu()}">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
+<p id=q class=note></p>${Q().length?`<a class=lnk onclick="ask('Laporan yang belum terkirim akan dihapus dari HP ini dan tidak akan terkirim.',{judul:'Hapus laporan belum terkirim?',ok:'Hapus',bahaya:1}).then(y=>{if(y){setQ([]);menu()}})">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(!HSE())loadCapHome(false);
  ringkas();aprPoll();pwaRender();
  if(S.ts)badge(S.tot??S.ts.length);
@@ -697,7 +724,7 @@ function lainnya(){
  ${pwaOk()?I("grid","Pasang aplikasi","Tambah ke layar utama",'onclick="pwaPasang()"'):""}
  ${(HSE()||DEV())?`<a class="tile cp${KB()>0?" has":""}" onclick="kualitas()"><span class=ti>${ic("eye")}</span><div><b>Kualitas laporan</b><small>${KB()>0?KB()+" menunggu penilaian":"Nilai & tinjau laporan hazard"}</small></div><i class="tb kb">${KB()||""}</i></a>`:""}
  ${DEV()?I("dev","Mode Developer",((S.dv||{}).akun||0)+((S.dv||{}).bnd||0)>0?"Ada yang perlu ditinjau":"Pengaturan sistem",'onclick="bukaDev()"'):""}
- ${I("out","Keluar","Akhiri sesi",`onclick="if(confirm('Keluar dari akun?'))keluar()"`)}
+ ${I("out","Keluar","Akhiri sesi",`onclick="ask('Anda akan keluar dari akun SAHABAT di perangkat ini.',{judul:'Keluar dari akun?',ok:'Keluar',bahaya:1}).then(y=>y&&keluar())"`)}
  </div>${grupLogos(1)}`,"Menu");
  aprPoll();
 }
@@ -805,7 +832,7 @@ async function kirimBd(e,i){
  e.preventDefault();const t=S.ts[i],b=$("#bdb"),tipe=$("#bdt").value,pesan=$("#bdp").value.trim(),target=($("#bdtg")||{value:""}).value.trim();
  if(pesan.length<10)return msg("Alasan wajib diisi (minimal 10 karakter).");
  if(tipe==="UBAH_PIC"&&!target)return msg("Usulan PIC / departemen baru wajib diisi.");
- if(tipe==="HAPUS"&&!confirm("Ajukan penghapusan temuan "+t.id+"? Bila disetujui HSE, temuan dihapus permanen."))return;
+ if(tipe==="HAPUS"&&!await ask("Temuan "+t.id+" akan dihapus permanen bila HSE menyetujui pengajuan ini.",{judul:"Ajukan penghapusan temuan?",ok:"Ajukan",bahaya:1}))return;
  if(!navigator.onLine)return msg("Tidak ada koneksi. Pengajuan hanya bisa dikirim saat online.");
  const done=btnLoad(b,"Mengirim...");msg("");
  try{
@@ -1020,7 +1047,7 @@ ${e.status!=="Selesai"?`<button class=danb style="width:100%;margin-top:10px" on
  try{isi(await ambil(false));window.evT=setInterval(async()=>{if(!$("#evbody")){clearInterval(window.evT);return}try{isi(await ambil(true))}catch(e){}},8000)}catch(e){$("#evbody").textContent="Gagal memuat: "+e.message}}
 
 async function evtCoret(id,nik){
- if(!confirm("Coret peserta ini dari daftar hadir?"))return;
+ if(!await ask("Kehadiran peserta ini akan dihapus dari daftar hadir.",{judul:"Coret peserta?",ok:"Coret",bahaya:1}))return;
  procShow("Memperbarui Daftar Hadir","Mencoret peserta dari daftar...","");
  try{
   const r=await post({action:"sahabatEvtCoret",token:S.token,id,nik});
@@ -1031,30 +1058,30 @@ async function evtCoret(id,nik){
  }catch(e){procHide();toast("Gagal: "+e.message,"err")}
 }
 async function evtBatal(id){
- const alasan=prompt("Masukkan alasan pembatalan jadwal (opsional):","");
- if(alasan===null||!confirm("Jadwal akan ditandai Dibatalkan dan peserta tidak bisa lagi scan kehadiran. Lanjutkan?"))return;
+ const alasan=await askText("Jadwal akan ditandai Dibatalkan dan peserta tidak bisa lagi scan kehadiran.",{judul:"Batalkan jadwal?",label:"Alasan pembatalan (opsional)",baris:3,ok:"Batalkan jadwal",bahaya:1});
+ if(alasan===null)return;
  procShow("Membatalkan Jadwal","Menandai status jadwal menjadi Dibatalkan...","");
  try{
   const r=await post({action:"sahabatEvtBatal",token:S.token,id,alasan});
   if(r.auth===false){procHide();return login()}
-  if(!r.success){procHide();return alert(r.message||"Gagal membatalkan jadwal.")}
+  if(!r.success){procHide();return info(r.message||"Gagal membatalkan jadwal.",{judul:"Gagal",bahaya:1})}
   const e0=EV_DATA.find(x=>x.id===id);
   if(e0){e0.status="Dibatalkan";e0.st="Dibatalkan";e0.catatan=(e0.catatan?e0.catatan+" | ":"")+"Dibatalkan oleh "+(S.profil.nama||"")+(alasan?": "+alasan:"");EV_NEW=id}
   await procDone("Jadwal dibatalkan");
   evtList(!!e0);
- }catch(e){procHide();alert("Gagal: "+e.message)}
+ }catch(e){procHide();info(e.message,{judul:"Gagal",bahaya:1})}
 }
 async function evtHapus(id){
- if(!confirm("Hapus jadwal ini secara permanen beserta daftar scan kehadirannya?"))return;
+ if(!await ask("Jadwal beserta daftar scan kehadirannya akan dihapus permanen.",{judul:"Hapus jadwal?",ok:"Hapus",bahaya:1}))return;
  procShow("Menghapus Jadwal","Menghapus jadwal dan data scan kehadiran...","");
  try{
   const r=await post({action:"sahabatEvtHapus",token:S.token,id});
   if(r.auth===false){procHide();return login()}
-  if(!r.success){procHide();return alert(r.message||"Fitur hapus permanen belum aktif di server. Gunakan 'Batalkan jadwal'.")}
+  if(!r.success){procHide();return info(r.message||"Fitur hapus permanen belum aktif di server. Gunakan 'Batalkan jadwal'.",{judul:"Gagal",bahaya:1})}
   const n0=EV_DATA.length;EV_DATA=EV_DATA.filter(x=>x.id!==id);
   await procDone("Jadwal dihapus");
   evtList(n0!==EV_DATA.length);
- }catch(e){procHide();alert("Gagal: "+e.message)}
+ }catch(e){procHide();info(e.message,{judul:"Gagal",bahaya:1})}
 }
 
 function evtTutup(id){
@@ -1086,7 +1113,7 @@ async function compressBatch(files,stepLabel,titleLabel,pStart,pEnd){
 
 async function evtKirim(e,id){
  e.preventDefault();
- if(!confirm("Daftar hadir akan dikunci dan capaian peserta ditambahkan. Lanjutkan?"))return;
+ if(!await ask("Daftar hadir akan dikunci dan capaian peserta ditambahkan. Setelah ditutup, daftar tidak dapat diubah.",{judul:"Tutup sesi?",ok:"Tutup sesi"}))return;
  const b=$("button.go"),done=btnLoad(b,"Memproses...");msg("");
  const totalSteps=TP=="gab"?4:2;
  try{
@@ -1416,10 +1443,11 @@ async function kirimF(e,n){
     d0();
     if(c.auth===false)return login();
     if(c.success){
-     let t="";
-     if(c.mirip&&c.mirip.length)t+="Laporan serupa sudah ada dalam 7 hari terakhir:\n"+c.mirip.map(x=>"• ID "+x.id+" ("+x.tgl+", "+x.nama+"): "+x.bahaya).join("\n")+"\n\nPastikan ini bahaya yang berbeda, bukan laporan ulang.\n\n";
-     if(c.hariIni>=c.batas)t+="Anda sudah mengirim "+c.hariIni+" laporan hari ini.\n\n";
-     if(t&&!confirm(t+"Tetap kirim laporan ini? Laporan akan ditandai untuk ditinjau HSE."))return;
+     const mr=c.mirip||[],bnyk=c.hariIni>=c.batas;
+     if(mr.length||bnyk){
+      const html=(mr.length?`<p style="margin:0 0 4px"><b>Laporan serupa sudah ada dalam 7 hari terakhir:</b></p>${mr.map(x=>`<div class=dlg-card><b>ID ${esc(x.id)}</b> · ${esc(x.tgl)} · ${esc(x.nama)}<br><span style="color:var(--mut)">${esc(x.bahaya)}</span></div>`).join("")}<p style="margin:10px 0 0">Pastikan ini bahaya yang berbeda, bukan laporan ulang.</p>`:"")+(bnyk?`<p style="margin:10px 0 0">Anda sudah mengirim <b>${c.hariIni} laporan</b> hari ini.</p>`:"")+`<p style="margin:12px 0 0;color:var(--mut);font-size:13px">Laporan tetap bisa dikirim dan akan ditandai untuk ditinjau HSE.</p>`;
+      if(!await ask("",{judul:mr.length?"Laporan serupa ditemukan":"Banyak laporan hari ini",html,ok:"Tetap kirim",batal:"Periksa lagi"}))return;
+     }
     }
    }catch(e){d0()}
   }
@@ -1513,7 +1541,7 @@ function kqRender(){
 }
 async function kqMassal(){
  const n=KQ.data.filter(x=>!x.nilai&&!x.tanda).length;
- if(!n||!confirm("Nilai "+n+" laporan tanpa tanda sebagai VALID? Laporan bertanda tidak ikut dinilai."))return;
+ if(!n||!await ask(n+" laporan tanpa tanda akan dinilai VALID. Laporan bertanda tidak ikut dinilai.",{judul:"Nilai valid semua?",ok:"Nilai valid"}))return;
  try{
   const r=await post({action:"sahabatKualitasMassal",token:S.token,hari:KQ_HARI});
   if(r.auth===false)return login();
@@ -1524,9 +1552,8 @@ async function kqMassal(){
 async function kqNilai(id,nilai){
  let catatan="";
  if(nilai!=="VALID"){
-  catatan=prompt(nilai==="TIDAK"?"Alasan laporan "+id+" dihapus karena TIDAK VALID (wajib, akan dibaca pelapor):":"Alasan laporan "+id+" dihapus agar pelapor memperbaiki dan membuat laporan baru (wajib, akan dibaca pelapor):","")||"";
-  if(catatan.trim().length<5)return toast("Alasan minimal 5 karakter.","err");
-  if(!confirm("Laporan "+id+" akan DIHAPUS PERMANEN beserta fotonya. Pelapor diberi tahu alasannya dan dapat membuat laporan baru. Lanjutkan?"))return}
+  catatan=await askText("Laporan "+id+" akan DIHAPUS PERMANEN beserta fotonya. Pelapor diberi tahu alasannya dan dapat membuat laporan baru.",{judul:nilai==="TIDAK"?"Hapus: laporan tidak valid":"Hapus: perlu perbaikan",label:"Alasan (wajib, akan dibaca pelapor)",baris:3,min:5,minPesan:"Alasan minimal 5 karakter.",ph:nilai==="TIDAK"?"Contoh: laporan ganda / bukan bahaya":"Contoh: foto buram, ulangi dengan sudut lebih dekat",ok:"Hapus laporan",bahaya:1});
+  if(catatan===null)return}
  try{
   const r=await post({action:"sahabatKualitasNilai",token:S.token,id,nilai,catatan});
   if(r.auth===false)return login();
@@ -1625,7 +1652,7 @@ async function aprPutus(i,k){
  const x=APR_DATA[i];if(!x)return;
  let alasan="";
  if(k==="reject"){alasan=($("#apr-al-"+i)?.value||"").trim();if(!alasan){toast("Alasan penolakan wajib diisi","warn");return}}
- else if(!confirm("Setujui closing temuan "+x.id+"? Status akan menjadi Closed."))return;
+ else if(!await ask("Status temuan "+x.id+" akan menjadi Closed.",{judul:"Setujui closing?",ok:"Setujui"}))return;
  const card=$("#apr-"+i),done=busy(card,k==="approve"?"Menyetujui...":"Mengirim penolakan...");
  try{
   const r=await post({action:"sahabatApprovalPutus",token:S.token,id:x.id,keputusan:k,alasan});
@@ -1874,7 +1901,7 @@ async function devSavePic(e,row){
  }catch(err){procHide();toast("Gagal: "+err.message,"err")}
 }
 async function devDelPic(row){
- if(!confirm("Hapus baris Email PIC ini dari Google Sheets?"))return;
+ if(!await ask("Baris ini akan dihapus dari Google Sheets.",{judul:"Hapus Email PIC?",ok:"Hapus",bahaya:1}))return;
  procShow("Menghapus","Menghapus baris Email PIC...","");
  try{
   const r=await post({action:"devSaveEmailPic",token:S.token,row,hapus:true});
@@ -1884,7 +1911,7 @@ async function devDelPic(row){
 }
 async function devResendEmailIdx(idx){
  const item=DEV_ANTREAN[idx];if(!item)return;
- const tujuan=prompt("Masukkan alamat email tujuan pengiriman ulang (pisahkan koma jika lebih dari satu):",item.ke);
+ const tujuan=await askText("Notifikasi Hazard Report akan dikirim ulang ke alamat berikut.",{judul:"Kirim ulang email",label:"Email tujuan (pisahkan koma bila lebih dari satu)",nilai:item.ke,min:3,minPesan:"Alamat email wajib diisi.",ok:"Kirim ulang",mode:"email"});
  if(!tujuan)return;
  procShow("Mengirim Email","Mengirim ulang notifikasi Hazard Report...","");
  try{
@@ -1984,9 +2011,9 @@ async function devActAprIdx(idx,keputusan,tipe){
  const item=DEV_APR_Q[idx];if(!item)return;
  let alasan="";
  if(keputusan==="reject"){
-  alasan=prompt("Masukkan alasan penolakan closing:","Bukti perbaikan belum sesuai standar.");
+  alasan=await askText("PIC akan menerima alasan ini untuk memperbaiki closing.",{judul:"Tolak closing",label:"Alasan penolakan (wajib)",nilai:"Bukti perbaikan belum sesuai standar.",baris:3,min:5,minPesan:"Alasan wajib diisi.",ok:"Tolak closing",bahaya:1});
   if(alasan===null)return;
- }else if(!confirm(keputusan==="approve"?"Setujui closing temuan ini menjadi Closed?":"Kirim ulang email approval ke pelapor?"))return;
+ }else if(!await ask(keputusan==="approve"?"Status temuan ini akan menjadi Closed.":"Email approval akan dikirim ulang ke pelapor.",{judul:keputusan==="approve"?"Setujui closing?":"Kirim ulang email?",ok:keputusan==="approve"?"Setujui":"Kirim ulang"}))return;
  procShow("Memproses Approval","Memperbarui status temuan "+item.id+"...","");
  try{
   const r=await post({action:"devResolveApproval",token:S.token,id:item.id,keputusan,tipe,alasan});
@@ -2054,13 +2081,13 @@ async function devAkunActIdx(idx,aksi,status){
  const item=DEV_AKUN[idx];if(!item)return;
  let pinBaru="",emailBaru="";
  if(aksi==="email"){
-  const v=prompt("Email untuk "+item.nama+" (kosongkan untuk menghapus):",item.email||"");
+  const v=await askText("Kosongkan untuk menghapus email akun ini.",{judul:"Email "+item.nama,label:"Alamat email",nilai:item.email||"",mode:"email",ok:"Simpan"});
   if(v===null)return;emailBaru=v.trim();
  }else if(aksi==="resetPin"){
-  pinBaru=prompt("Masukkan PIN baru (4-6 angka) untuk "+item.nama+" ("+item.nik+"):","");
+  pinBaru=await askText(item.nama+" ("+item.nik+")",{judul:"Atur PIN baru",label:"PIN baru (4-6 angka)",mode:"numeric",maks:6,min:4,minPesan:"PIN harus 4-6 angka.",ok:"Simpan PIN"});
   if(!pinBaru)return;
  }else if(aksi==="hapus"){
-  if(!confirm("Hapus akun "+item.nama+" ("+item.nik+") secara permanen?"))return;
+  if(!await ask(item.nama+" ("+item.nik+") akan dihapus permanen dan tidak bisa masuk lagi.",{judul:"Hapus akun?",ok:"Hapus akun",bahaya:1}))return;
  }
  const lbl=aksi==="approval"?"Menyimpan pengaturan...":aksi==="email"?"Menyimpan email...":aksi==="hapus"?"Menghapus...":aksi==="resetPin"?"Mereset PIN...":status==="Disetujui"?"Menyetujui...":"Menonaktifkan...";
  const done=busy($("#ak-c-"+idx),lbl);
@@ -2184,7 +2211,7 @@ async function devKarSimpan(e,idx){
 }
 async function devKarHapus(idx){
  const x=DEV_KAR[idx];if(!x)return;
- if(!confirm("Hapus "+x.nama+" ("+x.nik+") dari Data Karyawan?\n\nYang bersangkutan langsung tidak bisa masuk ke aplikasi. Riwayat laporannya tidak ikut terhapus."))return;
+ if(!await ask(x.nama+" ("+x.nik+") dihapus dari Data Karyawan.\n\nYang bersangkutan langsung tidak bisa masuk ke aplikasi. Riwayat laporannya tidak ikut terhapus.",{judul:"Hapus karyawan?",ok:"Hapus",bahaya:1}))return;
  const done=busy($("#kr-c-"+idx),"Menghapus...");
  try{
   const r=await post({action:"devHapusKaryawan",token:S.token,nik:x.nik});
@@ -2215,7 +2242,7 @@ async function devKarCek(){
 }
 async function devKarTerap(){
  if(!KI_ROWS.length)return;
- if(!confirm("Terapkan "+KI_ROWS.length+" baris ke Data Karyawan?"))return;
+ if(!await ask(KI_ROWS.length+" baris akan diterapkan ke Data Karyawan.",{judul:"Terapkan impor?",ok:"Terapkan"}))return;
  procShow("Mengimpor Data Karyawan","Menulis ke spreadsheet karyawan...","Mohon tunggu, jangan tutup halaman",60);
  try{
   const r=await post({action:"devImportKaryawan",token:S.token,rows:KI_ROWS});
