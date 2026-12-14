@@ -1293,19 +1293,29 @@ async function buatPicaXlsx(cfg){
 
 // ==================== FORMULIR LAPORAN HARIAN + INTEGRASI SCHEMA DINAMIS ====================
 const DEPT_BASE=["Angkutan & Stasiun","Technical Service","Produksi","HSE","Plant & Maintenance","HRGA","Land Acquisition, External Relation & CSR","Finance, Accounting & Budgeting","Supply Chain Management","Civil","Government Relations & Reporting"];
-const D11=DEPT_BASE,D10=DEPT_BASE.filter(x=>x!=="Supply Chain Management").map(x=>x==="Plant & Maintenance"?"Plant Maintenance & Logistic":x);
-const DP=DEPT_BASE.map(x=>x==="HRGA"?"HRGA & Security":x);
+// Departemen pelapor = 10 departemen Portal SAP (Produksi dipisah QC) + HSE. Departemen PIC = struktur dua tingkat dari tab STRUKTUR DEPARTEMEN.
+const PELAPOR_DEPT=["Angkutan & Stasiun","Civil","External Relation & CSR","Finance, Accounting & Budgeting","Government Relations & Reporting","HRGA","Plant Maintenance & Logistic","Produksi","Produksi (QC)","Technical Services","HSE"];
+const D11=PELAPOR_DEPT,D10=PELAPOR_DEPT;
+const PIC_DEF=[["HRGA",["HR","GA","IT"]],["Plant Maintenance & Logistic",["Mobile Plant","Fixed Plant","Electrical"]],["Produksi",["Produksi","QC"]],["HSE",["Safety","Environment","Reklamasi"]],["Angkutan & Stasiun",[]],["Civil",[]],["External Relation & CSR",[]],["Finance, Accounting & Budgeting",[]],["Government Relations & Reporting",[]],["Technical Services",[]]];
+const picTree=()=>{const t=(S.masters||{}).picTree;return Array.isArray(t)&&t.length?t:PIC_DEF};
+const DP=()=>picTree().map(x=>x[0]);
+function picDiv(){
+ const s=$("#f_deptpic"),d=$("#f_divpic");if(!s||!d)return;
+ const x=picTree().find(y=>y[0]===s.value),dv=x?x[1]:[],tampil=dv.length>0&&!s.disabled,lama=d.value;
+ d.innerHTML=`<option value="">Pilih divisi</option>`+dv.map(y=>`<option${y===lama?" selected":""}>${esc(y)}</option>`).join("");
+ d.hidden=!tampil;d.required=tampil;d.disabled=!tampil;
+}
 const DA=["ENGINEERING","PRODUKSI","SHE"],AMM="PT. ANTAREJA MAHADA MAKMUR",ST=["Open","Progress","Closed"],N5=[1,2,3,4,5];
 const IUP=["PT. DIZAMATRA POWERINDO","PT. PRIAMANAYA ENERGI","PT. PRIAMANAYA ENERGI (PLTU)","PT. ASTA MAHARANITA"];
 const v=k=>$("#f_"+k)?.value||"",AR=n=>S.masters.area.filter(a=>n!="safetytalk"||a!="DISPOSAL"),opts=x=>typeof x.op=="function"?x.op():x.op;
-const DEPT=(d)=>({k:"dept",l:"Departemen",t:"sel",op:d,d:()=>{const pd=nd(S.profil.dept)==="SUPPLYCHAINMANAGEMENT"?"Plant Maintenance & Logistic":S.profil.dept;return d.find(x=>cd(x,pd))||""}});
+const DEPT=(d)=>({k:"dept",l:"Departemen",t:"sel",op:d,d:()=>{const pd=nd(S.profil.dept)==="SUPPLYCHAINMANAGEMENT"?"Plant Maintenance & Logistic":S.profil.dept;return d.find(x=>nd(x)===nd(pd))||d.find(x=>cd(x,pd))||""}});
 const TTD={k:"ttd",l:"Tanda tangan",t:"ttd"};
 const FORMS={
 hazard:{t:"Hazard report",f:[DEPT(D10),{k:"tanggal",l:"Tanggal kejadian",t:"date",today:1},{k:"jam",l:"Waktu kejadian",t:"time"},{k:"area",l:"Area kerja",t:"sel",op:()=>AR("hazard")},{k:"lokasi",l:"Detail lokasi kejadian"},
  {k:"kategori",l:"Kategori bahaya",t:"sel",op:["TINDAKAN TIDAK AMAN","KONDISI TIDAK AMAN"]},{k:"sub",t:"chk",s:()=>v("kategori")[0]=="T"?S.masters.tta:v("kategori")?S.masters.kta:[]},
  {k:"bahaya",l:"Bahaya yang dilaporkan",t:"ta"},{k:"prob",l:"Probability (kemungkinan terjadi)",t:"scale",lab:["Jarang","Kecil kemungkinan","Mungkin","Sering","Hampir pasti"]},{k:"sev",l:"Severity (tingkat keparahan)",t:"scale",lab:["Dapat diabaikan","Ringan","Sedang","Berat","Sangat parah"]},{k:"risk",t:"risk"},
  {k:"tindakan",l:"Tindakan perbaikan yang sudah dilakukan",t:"ta"},{k:"perusahaan",l:"Perusahaan yang dilaporkan",t:"sel",op:()=>S.masters.perusahaan},
- {k:"deptpic",l:"Departemen PIC",t:"sel",op:DP,w:()=>IUP.includes(v("perusahaan"))},{k:"deptamm",l:"Departemen PIC AMM",t:"sel",op:DA,w:()=>v("perusahaan")==AMM},
+ {k:"deptpic",l:"Departemen PIC",t:"sel",op:()=>DP(),w:()=>IUP.includes(v("perusahaan"))},{k:"deptamm",l:"Departemen PIC AMM",t:"sel",op:DA,w:()=>v("perusahaan")==AMM},
  {k:"foto",l:"Dokumentasi pelaporan (maks. 3 foto)",t:"file"},{k:"status",l:"Status temuan",t:"sel",op:ST},
  {k:"fotoc",l:"Foto closing",t:"file",w:()=>v("status")=="Closed"},{k:"closedby",l:"Di closing oleh",w:()=>v("status")=="Closed",d:()=>S.profil.nama},TTD]},
 inspeksi:{t:"Inspeksi",f:[DEPT(D11),{k:"judul",l:"Judul inspeksi"},{k:"tanggal",l:"Tanggal inspeksi",t:"date"},{k:"area",l:"Area kerja",t:"sel",op:()=>AR("inspeksi")},{k:"lokasi",l:"Detail lokasi inspeksi"},{k:"temuan",t:"temuan"},
@@ -1382,7 +1392,7 @@ document.addEventListener("change",async ev=>{
 });
 
 function fld(x){const t=x.t||"text",i=`id=f_${x.k}${x.o?"":" required"}`,d=new Date();let c="";
- if(t=="sel")c=`<select ${i}>${opt(opts(x))}</select>`;else if(t=="ta")c=`<textarea ${i} placeholder="${esc(x.ph||"")}"></textarea>`;else if(t=="file")c=`<input type=file ${i} accept="image/*" multiple>`;
+ if(t=="sel")c=`<select ${i}${x.k=="deptpic"?` onchange="picDiv()"`:""}>${opt(opts(x))}</select>`+(x.k=="deptpic"?`<select id=f_divpic style="margin-top:8px" hidden disabled></select>`:"");else if(t=="ta")c=`<textarea ${i} placeholder="${esc(x.ph||"")}"></textarea>`;else if(t=="file")c=`<input type=file ${i} accept="image/*" multiple>`;
  else if(t=="emp")c=`<input ${i} list=dl oninput=emp(this)>`;
  else if(t=="scale")c=`<div class=scale><input type=hidden id=f_${x.k}>${N5.map(n=>`<button type=button class=sc${n} data-v=${n} aria-label="${esc(x.l)} ${n}: ${esc(x.lab[n-1])}" onclick="scalePilih('${x.k}',${n})">${n}</button>`).join("")}</div><small class=sdesc id=sd_${x.k}>Pilih 1 sampai 5 (1 ${esc(x.lab[0].toLowerCase())}, 5 ${esc(x.lab[4].toLowerCase())})</small>`;
  else if(["date","time","text","number"].includes(t))c=`<input ${i} type=${t} placeholder="${esc(x.ph||"")}" ${t=="date"?`value=${ymd(d)}${x.today?` min=${ymd(d)} max=${ymd(d)} readonly style="background:#F2F5FA;pointer-events:none" tabindex=-1`:""}`:t=="time"?`value=${p2(d.getHours())}:${p2(d.getMinutes())}`:""}>${x.today?`<small>Hanya bisa hari ini, tidak bisa mundur</small>`:""}`;
@@ -1395,7 +1405,7 @@ function scalePilih(k,n){
  const d=$("#sd_"+k);if(d){d.textContent=n+" · "+f.lab[n-1];d.style.color="var(--navy)";d.style.fontWeight="700"}
  upd()}
 function upd(){getEffectiveFields(cur).forEach(x=>{const w=document.querySelector(`[data-k=${x.k}]`);if(!w)return;
- if(x.w){const on=x.w();w.hidden=!on;w.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=!on)}
+ if(x.w){const on=x.w();w.hidden=!on;w.querySelectorAll("input,select,textarea").forEach(e=>e.disabled=!on);if(x.k=="deptpic")picDiv()}
  if(x.t=="chk"){const a=x.s(),s=a.join("|");if(w.dataset.s!=s){w.dataset.s=s;w.innerHTML=a.map(y=>`<label class=k><input type=checkbox value="${esc(y)}">${esc(y)}</label>`).join("")+(a.length?`<input id=f_oth placeholder="Lainnya (opsional)">`:"")}}
  if(x.t=="risk"){const n=v("prob")*v("sev"),l=n>=15?"HIGH":n>=5?"MEDIUM":"LOW";w.innerHTML=n?`<div class="r r${l[0].toLowerCase()}">Nilai risiko ${n}: ${l}</div>`:""}})}
 
@@ -1415,7 +1425,7 @@ ${isPica?`<label>Lokasi temuan<input class=l required value="${defLoc}" placehol
 <label>Deskripsi temuan<textarea class=d required></textarea></label>
 <label>Tindakan yang dilakukan<textarea class=t required></textarea></label>
 <label>Person in charge (PIC)<input class=p required ${isPica&&(S.masters.pengawas||[]).length?`list=dlpic autocomplete=off oninput="picPilih(this)" placeholder="Pilih pengawas ber-akun atau ketik nama"`:""}></label>${isPica&&(S.masters.pengawas||[]).length?`<small class=pichint style="display:block;margin:-6px 0 8px;color:var(--mut)">Pilih dari daftar agar PIC bisa menutup sendiri di Monitoring PICA. Kontraktor/lainnya ketik manual.</small>`:""}
-<label>Departemen PIC<select class=dp required>${opt(D11)}</select></label>
+<label>Departemen PIC<select class=dp required>${opt(DP())}</select></label>
 ${isPica?`<label>Target penyelesaian (Rencana)<input type=date class=tr value="${defDue}"></label>`:""}
 <label>Status temuan<select class=s2 required>${opt(ST)}</select></label>`;
  $("#tm").append(d);
@@ -1467,6 +1477,7 @@ async function kirimF(e,n){
    else if(t=="chk"){f.sub=[...document.querySelectorAll("[data-k=sub] input:checked")].map(c=>c.value);const o=$("#f_oth")?.value.trim();if(o)f.sub.push(o)}
    else if(x.custom&&el&&!el.disabled){f._custom[x.l]=el.value}
    else if(!["file","ttd","risk"].includes(t)&&el&&!el.disabled)f[x.k]=el.value});
+  if(f.deptpic){const dv=$("#f_divpic");if(dv&&!dv.disabled&&dv.value)f.deptpic+=" - "+dv.value}
   if(n=="hazard"){const T=v("kategori")[0]=="T";f.tta=T?f.sub:[];f.kta=T?[]:f.sub;delete f.sub}
   setQ([...Q(),{action:"sahabatForm",form:n,id:newId(),fotos,fotos2,fotoc,ttd:tt?tt.toDataURL("image/png"):"",f}]);
   procShow("Langkah 2 dari 2","Mengirim laporan ke server...","Menyinkronkan data & tanda tangan",82);
@@ -1764,6 +1775,7 @@ function bukaDev(tab){
   return shell("Mode Developer",`<h3 class=sec style="margin-top:0">Pengaturan sistem</h3><div class="tiles cp">
   ${T("users","Akun Pengawas","Setujui, email, PIN","akun",D.akun)}
   ${T("clip","Data Karyawan","Tambah, ubah, impor dari HR","kar")}
+  ${T("list","Rapikan departemen","Samakan nama lama dengan nama baku","dept")}
   ${T("chart","Pengawas Portal SAP","Tambah NIK pengawas wajib SAP","sap")}
   ${T("check","Approval temuan","Aturan & antrean closing","apr")}
   ${T("alert","Banding temuan","Keputusan banding closing","bnd",D.bnd)}
@@ -1771,12 +1783,13 @@ function bukaDev(tab){
   </div>`,"Mode Developer",1);
  }
  DEV_TAB=tab;
- const J={akun:"Akun Pengawas",kar:"Data Karyawan",sap:"Pengawas Portal SAP",apr:"Approval temuan",bnd:"Banding temuan",pic:"Email PIC & Log"}[tab]||"Mode Developer";
+ const J={akun:"Akun Pengawas",kar:"Data Karyawan",sap:"Pengawas Portal SAP",dept:"Rapikan departemen",apr:"Approval temuan",bnd:"Banding temuan",pic:"Email PIC & Log"}[tab]||"Mode Developer";
  shell(J,`<div id=dev-body>${skelList(4)}</div>`,"Mode Developer","bukaDev()");
  if(DEV_TAB=="pic")devRenderPic();
  else if(DEV_TAB=="apr"||DEV_TAB=="bnd")devRenderApr();
  else if(DEV_TAB=="kar")devRenderKar();
  else if(DEV_TAB=="sap")devRenderSap();
+ else if(DEV_TAB=="dept")devRenderDept();
  else devRenderAkun();
 }
 
@@ -1826,6 +1839,40 @@ async function devSapHapus(i){
   if(!r.success){await info(r.message,{judul:"Gagal",bahaya:1});devRenderSap();return}
   toast(r.message,"ok");devRenderSap();
  }catch(e){info(e.message,{judul:"Gagal",bahaya:1})}
+}
+
+// --- RAPIKAN DEPARTEMEN ---
+let DEPT_SCAN=null;
+async function devRenderDept(){
+ const B=$("#dev-body");if(!B)return;
+ try{
+  const r=await post({action:"devDeptScan",token:S.token});
+  if(!r.success)throw new Error(r.message);
+  DEPT_SCAN=r;
+  const opsi=(j,usul)=>`<option value="">- tidak diubah -</option>`+(j=="pelapor"?r.opsiPelapor:[...new Set([...r.indukPic,...r.opsiPic])]).map(x=>`<option${x===usul?" selected":""}>${esc(x)}</option>`).join("");
+  const grup=r.sumber.map((s,si)=>{
+   if(s.hilang)return `<div class=dev-card><b>${esc(s.nama)}</b><br><small>Tab tidak ditemukan di spreadsheet.</small></div>`;
+   const butuh=s.rows.filter(x=>!x.baku);
+   return `<div class=fcard style="margin-top:12px"><b>${esc(s.nama)}</b><br><small>${butuh.length?butuh.length+" nama belum baku":"Semua sudah memakai nama baku"} dari ${s.rows.length} nama berbeda.</small>${butuh.map(x=>{const ri=s.rows.indexOf(x);return `<div class=dev-card style="margin-top:8px"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(x.nilai)}</b><small>${x.jumlah} baris</small></div><select id=dp-${si}-${ri} style="margin-top:6px">${opsi(s.jenis,x.usul)}</select>${x.perluDivisi?`<small style="color:var(--amb)">Departemen ini punya divisi, pilih divisi bila tahu.</small>`:!x.usul?`<small style="color:var(--mut)">Tidak ada padanan otomatis, pilih manual atau biarkan.</small>`:""}</div>`}).join("")}</div>`;
+  }).join("");
+  B.innerHTML=`<div class=fcard><b>Rapikan nama departemen</b><br><small>Nama lama (mis. HRGA &amp; Security, Plant &amp; Maintenance, Technical Service) diganti ke nama baku pada semua baris yang sama. Periksa usulan di bawah, ubah bila perlu, lalu terapkan. Pilihan "tidak diubah" tidak menyentuh data. Disarankan membuat salinan spreadsheet dulu.</small>
+   <div class=dev-acts><button type=button class="go sm-btn" id=dp-go onclick="devDeptTerap()">Terapkan semua usulan</button><button type=button class="ghost sm-btn" onclick="devRenderDept()">Segarkan</button></div></div>${grup}`;
+ }catch(e){B.innerHTML=`<p class=note>Gagal memuat data departemen: ${esc(e.message)}</p>`}
+}
+async function devDeptTerap(){
+ if(!DEPT_SCAN)return;
+ const peta=[];
+ DEPT_SCAN.sumber.forEach((s,si)=>s.rows.forEach((x,ri)=>{const e=$(`#dp-${si}-${ri}`);if(e&&e.value&&e.value!==x.nilai)peta.push({src:s.id,dari:x.nilai,ke:e.value})}));
+ if(!peta.length){toast("Belum ada yang dipilih untuk diubah","err");return}
+ const baris=peta.reduce((a,m)=>a+1,0);
+ if(!await ask(baris+" nama departemen akan diganti pada semua baris yang sama di Google Sheets. Perubahan tidak bisa dibatalkan otomatis.",{judul:"Terapkan perapian?",ok:"Terapkan",bahaya:1}))return;
+ const done=btnLoad($("#dp-go"),"Menerapkan...");
+ try{
+  const r=await post({action:"devDeptApply",token:S.token,peta});
+  done();
+  if(!r.success){await info(r.message,{judul:"Belum diterapkan",bahaya:1});return}
+  toast(r.message,"ok",4000);devSegarMasters();devRenderDept();
+ }catch(e){done();info(e.message,{judul:"Gagal",bahaya:1})}
 }
 
 // --- TAB 2: EMAIL PIC & ANTRIAN HAZARD ---
