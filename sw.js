@@ -1,6 +1,6 @@
 // SAHABAT service worker: jaringan lebih dulu, cache diperbarui setiap kali berhasil memuat,
 // sehingga saat offline yang tampil selalu versi terbaru yang terakhir dibuka.
-const C = "sahabat-v2";
+const C = "sahabat-v3";
 const AWAL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
