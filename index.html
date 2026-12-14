@@ -1764,18 +1764,68 @@ function bukaDev(tab){
   return shell("Mode Developer",`<h3 class=sec style="margin-top:0">Pengaturan sistem</h3><div class="tiles cp">
   ${T("users","Akun Pengawas","Setujui, email, PIN","akun",D.akun)}
   ${T("clip","Data Karyawan","Tambah, ubah, impor dari HR","kar")}
+  ${T("chart","Pengawas Portal SAP","Tambah NIK pengawas wajib SAP","sap")}
   ${T("check","Approval temuan","Aturan & antrean closing","apr")}
   ${T("alert","Banding temuan","Keputusan banding closing","bnd",D.bnd)}
   ${T("mail","Email PIC & Log","Email departemen dan antrean","pic")}
   </div>`,"Mode Developer",1);
  }
  DEV_TAB=tab;
- const J={akun:"Akun Pengawas",kar:"Data Karyawan",apr:"Approval temuan",bnd:"Banding temuan",pic:"Email PIC & Log"}[tab]||"Mode Developer";
+ const J={akun:"Akun Pengawas",kar:"Data Karyawan",sap:"Pengawas Portal SAP",apr:"Approval temuan",bnd:"Banding temuan",pic:"Email PIC & Log"}[tab]||"Mode Developer";
  shell(J,`<div id=dev-body>${skelList(4)}</div>`,"Mode Developer","bukaDev()");
  if(DEV_TAB=="pic")devRenderPic();
  else if(DEV_TAB=="apr"||DEV_TAB=="bnd")devRenderApr();
  else if(DEV_TAB=="kar")devRenderKar();
+ else if(DEV_TAB=="sap")devRenderSap();
  else devRenderAkun();
+}
+
+// --- PENGAWAS PORTAL SAP ---
+let DEV_SAP=[];
+async function devRenderSap(){
+ const B=$("#dev-body");if(!B)return;
+ try{
+  const r=await post({action:"devGetSap",token:S.token});
+  if(!r.success)throw new Error(r.message);
+  DEV_SAP=r.data||[];
+  B.innerHTML=`<div class=fcard>
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
+    <div><b>Pengawas Portal SAP (${DEV_SAP.length})</b><br><small>Hanya pengawas di daftar ini yang punya target dan capaian SAP. Cukup isi NIK, data lain terisi otomatis oleh rumus di sheet.</small></div>
+    <button type=button class="ghost sm-btn" onclick="devRenderSap()">Segarkan</button>
+   </div>
+   <label style="display:block;margin-top:12px">NIK pengawas (boleh banyak, pisahkan baris atau koma)<textarea id=sap-n rows=3 placeholder="002.24.01287"></textarea></label>
+   <div class=dev-acts><button type=button class="go sm-btn" id=sap-b onclick="devSapTambah()">+ Tambah ke Portal SAP</button></div>
+   <input id=sap-q style="margin-top:12px" placeholder="Cari nama, NIK, atau departemen..." oninput="devSapFilter()">
+   <div id=sap-list></div>
+  </div>`;
+  devSapFilter();
+ }catch(e){B.innerHTML=`<p class=note>Gagal memuat daftar pengawas SAP: ${esc(e.message)}</p>`}
+}
+function devSapFilter(){
+ const q=($("#sap-q")?.value||"").toLowerCase(),box=$("#sap-list");if(!box)return;
+ const it=DEV_SAP.map((x,i)=>({x,i})).filter(({x})=>!q||(x.nama+" "+x.nik+" "+x.dept).toLowerCase().includes(q));
+ box.innerHTML=it.length?it.map(({x,i})=>`<div class="dev-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama||"(tidak ada di Data Karyawan)")}</b><br><small>NIK: ${esc(x.nik)}${x.dept?" · "+esc(x.dept):""}${x.jabatan?" · "+esc(x.jabatan):""}</small></div><button type=button class="danb sm-btn" onclick="devSapHapus(${i})">Hapus</button></div></div>`).join(""):"<p class=note>Tidak ada pengawas yang cocok.</p>";
+}
+async function devSapTambah(){
+ const t=$("#sap-n").value.trim();if(!t){toast("Isi NIK dulu","err");return}
+ const b=$("#sap-b"),done=btnLoad(b,"Menyimpan...");
+ try{
+  const r=await post({action:"devAddSap",token:S.token,niks:t});
+  done();
+  if(!r.success){await info(r.message,{judul:"Belum ditambahkan",bahaya:1});return}
+  toast("Pengawas ditambahkan","ok");
+  if(/Sudah terdaftar|Dilewati/.test(r.message))await info(r.message,{judul:"Selesai dengan catatan"});
+  devRenderSap();
+ }catch(e){done();info(e.message,{judul:"Gagal",bahaya:1})}
+}
+async function devSapHapus(i){
+ const x=DEV_SAP[i];if(!x)return;
+ if(!await ask((x.nama||x.nik)+" (NIK "+x.nik+") akan dihapus dari Portal SAP. Baris di sheet ikut terhapus, riwayat capaiannya di portal tidak lagi tampil.",{judul:"Hapus pengawas SAP?",ok:"Hapus",bahaya:1}))return;
+ try{
+  const r=await post({action:"devDelSap",token:S.token,row:x.row,nik:x.nik});
+  if(!r.success){await info(r.message,{judul:"Gagal",bahaya:1});devRenderSap();return}
+  toast(r.message,"ok");devRenderSap();
+ }catch(e){info(e.message,{judul:"Gagal",bahaya:1})}
 }
 
 // --- TAB 2: EMAIL PIC & ANTRIAN HAZARD ---
