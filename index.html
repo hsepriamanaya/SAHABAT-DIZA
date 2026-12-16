@@ -1529,6 +1529,19 @@ async function kualitas(tab,hari){
   kqRender();
  }catch(e){const b=$("#kq-body");if(b)b.innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)} <a class=lnk onclick="KQ=null;kualitas()">Coba lagi</a></p>`}
 }
+// Perbandingan foto: laporan ini di kiri, laporan pembanding di kanan (ketuk foto untuk memperbesar di tab baru)
+function kqBanding(x){
+ const f=(u,t)=>u?`<a href="${esc(u)}" target=_blank rel=noopener><img src="${esc(u)}" alt="${esc(t)}" loading=lazy style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#E2E8F4;display:block"></a>`:`<div style="aspect-ratio:4/3;border-radius:10px;background:#EEF1F6;display:grid;place-items:center;color:var(--mut);font-size:12px;text-align:center;padding:6px">Tidak ada foto</div>`;
+ const own=(x.fotos||[])[0],pb=x.pembanding||[];
+ if(!own&&!pb.length)return "";
+ return pb.map(p=>`<div style="margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#F8FAFD">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+   <div><small style="display:block;font-weight:700;color:var(--navy);margin-bottom:4px">Laporan ini · ID ${esc(x.id)}</small>${f(own,"Foto laporan ini")}</div>
+   <div><small style="display:block;font-weight:700;color:var(--navy);margin-bottom:4px">Pembanding · ID ${esc(p.id)}</small>${p.ada?f((p.fotos||[])[0],"Foto pembanding"):`<div style="aspect-ratio:4/3;border-radius:10px;background:#FEF3F2;display:grid;place-items:center;color:#B42318;font-size:12px;text-align:center;padding:6px">Laporan sudah dihapus</div>`}</div>
+  </div>
+  ${p.ada?`<small style="display:block;margin-top:6px">${esc(p.tgl)} · ${esc(p.nama)} · ${esc(p.area)} / ${esc(p.lokasi)}<br>${esc(p.bahaya)}</small>`:""}
+ </div>`).join("")||`<div style="margin-top:10px"><small style="display:block;font-weight:700;color:var(--navy);margin-bottom:4px">Foto laporan ini</small><div style="max-width:50%">${f(own,"Foto laporan ini")}</div></div>`;
+}
 function kqRender(){
  const b=$("#kq-body");if(!b||!KQ)return;
  const D=KQ.data,belum=D.filter(x=>!x.nilai),tanda=D.filter(x=>x.tanda&&!x.nilai);
@@ -1538,6 +1551,7 @@ function kqRender(){
  const kartu=(x)=>`<div class=ak-i><div class=ak-h><b>ID ${esc(x.id)} · ${esc(x.nama)}</b>${x.nilai?`<em class="ak-st" style="color:${warna(x.nilai)}">${esc(KQ_N[x.nilai])}</em>`:`<em class=ak-st>Belum dinilai</em>`}</div>
  <small>${esc(x.tgl)} · ${esc(x.dept)} · ${esc(x.area)} / ${esc(x.lokasi)}</small><span style="display:block;margin:6px 0">${esc(x.bahaya)}</span>
  ${x.tanda?`<small style="color:#B26A00;font-weight:600">⚑ ${esc(x.tanda)}${x.mirip?" · terkait ID "+esc(x.mirip):""}</small>`:""}
+ ${kqBanding(x)}
  ${x.catatan?`<small>Catatan: ${esc(x.catatan)}${x.oleh?" ("+esc(x.oleh)+")":""}</small>`:""}
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type=button class="grnb sm-btn" onclick="kqNilai('${esc(x.id)}','VALID')">✔ Valid</button><button type=button class="ghost sm-btn" onclick="kqNilai('${esc(x.id)}','PERLU')">Hapus: perlu perbaikan</button><button type=button class="danb sm-btn" onclick="kqNilai('${esc(x.id)}','TIDAK')">Hapus: tidak valid</button></div></div>`;
  let isi;
