@@ -991,7 +991,7 @@ function evtRender(){
  if(info)info.innerHTML=`Menampilkan <b>${filtered.length}</b> dari ${EV_DATA.length} jadwal${hasF?` · <a class=lnk style="margin:0" onclick="evResetFilter()">Reset filter</a>`:""}`;
  box.innerHTML=filtered.length?filtered.map(e=>{
   const pCls="ev-p-"+String(e.status).split(" ")[0],isCancel=e.status==="Dibatalkan";
-  return `<a id="evc-${esc(e.id)}" class="cd ${W[e.status]||""}" ${isCancel?`style="background:#FFF8F8;opacity:.88"`:""} ${e.kelola?`onclick="evtKelola('${esc(e.id)}')"`:""}><div><span class="ev-pill ${pCls}">${esc(e.status)}</span><b>${esc(e.judul)}</b></div><span>${esc(e.mulai)} s/d ${esc(e.selesai.slice(11))} · ${esc(e.area)} / ${esc(e.lokasi)}</span><small>${e.hadir} hadir${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh):""}${e.saya?" · Anda sudah hadir ✓":""}${e.kelola?" · Ketuk untuk kelola":""}</small>${isCancel&&e.catatan?`<small style="color:var(--red);font-weight:600">${esc(e.catatan)}</small>`:""}</a>`;
+  return `<a id="evc-${esc(e.id)}" class="cd ${W[e.status]||""}" ${isCancel?`style="background:#FFF8F8;opacity:.88"`:""} ${e.kelola?`onclick="evtKelola('${esc(e.id)}')"`:""}><div><span class="ev-pill ${pCls}">${esc(e.status)}</span><b>${esc(e.judul)}</b>${e.obs?` <span class="ev-pill" style="background:#E8F1FF;color:#1D4ED8;margin:0 0 0 6px">+ Observasi</span>`:""}</div><span>${esc(e.mulai)} s/d ${esc(e.selesai.slice(11))} · ${esc(e.area)} / ${esc(e.lokasi)}</span><small>${e.hadir} hadir${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh):""}${e.saya?" · Anda sudah hadir ✓":""}${e.kelola?" · Ketuk untuk kelola":""}</small>${e.obs&&e.saya&&e.status!=="Dibatalkan"?(e.obsOk?`<small style="color:#067647;font-weight:600">Observasi sudah diisi ✓</small>`:`<span class=lnk role=button style="cursor:pointer;display:inline-block;margin-top:4px" onclick="event.stopPropagation();obsEvt('${esc(e.id)}')">Isi observasi</span>`):""}${isCancel&&e.catatan?`<small style="color:var(--red);font-weight:600">${esc(e.catatan)}</small>`:""}</a>`;
  }).join(""):"<p class=note style=margin-top:12px>Tidak ada jadwal yang sesuai dengan filter.</p>";
  if(EV_NEW){const el=document.getElementById("evc-"+EV_NEW);if(el){el.classList.add("flash");el.scrollIntoView({block:"center",behavior:"smooth"})}EV_NEW=""}
 }
@@ -1014,13 +1014,17 @@ ${st?`<p class=note style="margin-top:10px">Pemateri membuat sesi, menampilkan Q
 }
 
 function evtBaru(){const st=TP=="st",n=new Date(),t=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes());
- shell(st?"Buat sesi safety talk":"Jadwalkan inspeksi gabungan",`<form class=fcard onsubmit="evtSimpan(event)"><div class=grid><div class=w><label>${st?"Topik safety talk":"Judul"}<input id=ej required placeholder="${st?"Contoh: Bahaya jalan licin saat hujan":"Inspeksi gabungan area PIT"}"></label></div><label>Mulai<input type=datetime-local id=em required value="${t(n)}"></label><label>Selesai<input type=datetime-local id=es required value="${t(new Date(n.getTime()+(st?18e5:36e5)))}"></label><label>Area kerja<select id=ea required>${opt(AR(st?"safetytalk":"inspeksi"))}</select></label><label>Lokasi<input id=el required></label>${st?`<div class=w><label>Ringkasan materi (opsional)<textarea id=ec></textarea></label></div><div class=w><small>Pemateri: ${esc(S.profil.nama)}</small></div>`:""}</div><div class=bar><button class=go>Simpan jadwal</button><p id=msg></p></div></form>`,AK,"evtBack()")}
+ shell(st?"Buat sesi safety talk":"Jadwalkan inspeksi gabungan",`<form class=fcard onsubmit="evtSimpan(event)"><div class=grid><div class=w><label>${st?"Topik safety talk":"Judul"}<input id=ej required placeholder="${st?"Contoh: Bahaya jalan licin saat hujan":"Inspeksi gabungan area PIT"}"></label></div><label>Mulai<input type=datetime-local id=em required value="${t(n)}"></label><label>Selesai<input type=datetime-local id=es required value="${t(new Date(n.getTime()+(st?18e5:36e5)))}"></label><label>Area kerja<select id=ea required>${opt(AR(st?"safetytalk":"inspeksi"))}</select></label><label>Lokasi<input id=el required></label>${st?"":`<div class=w><label style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type=checkbox id=eo checked style="width:auto;margin-top:3px"><span>Sekaligus observasi<small style="display:block;font-weight:400;color:var(--mut)">Setelah scan QR, tiap peserta mengisi laporan observasinya sendiri (area, lokasi, dan tanggal terisi otomatis).</small></span></label></div>`}${st?`<div class=w><label>Ringkasan materi (opsional)<textarea id=ec></textarea></label></div><div class=w><small>Pemateri: ${esc(S.profil.nama)}</small></div>`:""}</div><div class=bar><button class=go>Simpan jadwal</button><p id=msg></p></div></form>`,AK,"evtBack()")}
 
+// Observasi bersamaan inspeksi gabungan: buka form observasi dengan tanggal, area, dan lokasi dari jadwal
+function obsEvt(id){const e=(EV_DATA||[]).find(x=>x.id===id);if(!e)return;bukaForm("observasi");
+ const set=(k,v)=>{const el=$("#f_"+k);if(!el||!v)return;if(el.tagName=="SELECT"&&![...el.options].some(o=>o.value===v)){el.add(new Option(v,v))}el.value=v};
+ set("tanggal",e.mulai.slice(0,10));set("area",e.area);set("lokasi",e.lokasi)}
 async function evtSimpan(e){
  e.preventDefault();const b=$("button.go"),done=btnLoad(b,"Menyimpan jadwal...");msg("");
  procShow("Menyimpan jadwal","Mencatat "+TN().toLowerCase()+" baru...","Menyimpan ke Google Sheets",55);
  try{
-  const r=await post({action:"sahabatEvtBuat",token:S.token,tipe:TP,f:{judul:$("#ej").value,mulai:$("#em").value.replace("T"," "),selesai:$("#es").value.replace("T"," "),area:$("#ea").value,lokasi:$("#el").value,catatan:$("#ec")?$("#ec").value:""}});
+  const r=await post({action:"sahabatEvtBuat",token:S.token,tipe:TP,f:{judul:$("#ej").value,mulai:$("#em").value.replace("T"," "),selesai:$("#es").value.replace("T"," "),area:$("#ea").value,lokasi:$("#el").value,catatan:$("#ec")?$("#ec").value:"",obs:!!($("#eo")&&$("#eo").checked)}});
   if(r.auth===false){procHide();return login()}
   if(!r.success){procHide();msg(r.message);done();return}
   if(r.ev){EV_DATA.unshift(r.ev);EV_NEW=r.ev.id}
@@ -1038,7 +1042,7 @@ async function evtKelola(id){
   B.innerHTML=`<div class=fcard><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><b>${esc(e.judul)}</b>${aktif?`<span class="live-pill"><i class="live-dot"></i>Live</span>`:""}</div><small>${esc(e.mulai)} s/d ${esc(e.selesai)} · ${esc(e.area)} / ${esc(e.lokasi)}${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh||""):""}</small><div class="r ${rCls}" style="margin-top:10px">${esc(e.status)} · ${ada.length} hadir</div>
 ${e.catatan?`<p class=note style="margin-top:10px;${e.status=="Dibatalkan"?"color:var(--red);font-weight:600":""}">${esc(e.catatan)}</p>`:""}
 ${r.kode?`<div style="text-align:center;margin-top:14px"><canvas id=qr style="max-width:100%;border-radius:12px;border:1px solid var(--line)"></canvas><p class=note>Kode berganti tiap 30 detik. Minta peserta scan melalui aplikasi SAHABAT atau kamera HP.</p></div>`:""}</div>
-<h3 class=sec>Daftar hadir (${ada.length})</h3>${ada.length?ada.map(x=>`<div class=cd><b>${esc(x.nama)}</b><small>${esc(x.dept)} · ${esc(x.waktu)}</small>${aktif?`<a class=lnk onclick="evtCoret('${esc(id)}','${esc(x.nik)}')">Coret dari daftar</a>`:""}</div>`).join(""):"<p class=note>Belum ada yang hadir.</p>"}
+<h3 class=sec>Daftar hadir (${ada.length})</h3>${ada.length?ada.map(x=>`<div class=cd><b>${esc(x.nama)}</b><small>${esc(x.dept)} · ${esc(x.waktu)}${e.obs?(x.obs?" · Observasi ✓":" · Observasi belum"):""}</small>${aktif?`<a class=lnk onclick="evtCoret('${esc(id)}','${esc(x.nik)}')">Coret dari daftar</a>`:""}</div>`).join(""):"<p class=note>Belum ada yang hadir.</p>"}
 ${e.status=="Berlangsung"||e.status=="Menunggu penutupan"?`<button class=go style="width:100%;margin-top:14px" onclick="evtTutup('${esc(id)}')">${TP=="gab"?"Tutup & Buat PICA Otomatis (.xlsx)":"Tutup dan isi hasil"}</button>`:""}
 ${TP=="gab"&&e.status!=="Dibatalkan"?`<button id=btn-pica-dl class=grnb style="width:100%;margin-top:10px" onclick="evtUnduhPica('${esc(id)}')">Download Format PICA & Daftar Hadir (.xlsx)</button>`:""}
 ${aktif?`<button class=warnb style="width:100%;margin-top:10px" onclick="evtBatal('${esc(id)}')">Batalkan jadwal</button>`:""}
@@ -1791,20 +1795,79 @@ function bukaDev(tab){
   ${T("clip","Data Karyawan","Tambah, ubah, impor dari HR","kar")}
   ${T("list","Rapikan departemen","Samakan nama lama dengan nama baku","dept")}
   ${T("chart","Pengawas Portal SAP","Tambah NIK pengawas wajib SAP","sap")}
+  ${T("check","Keterkaitan data","Karyawan, akun, dan Portal SAP","link")}
   ${T("check","Approval temuan","Aturan & antrean closing","apr")}
   ${T("alert","Banding temuan","Keputusan banding closing","bnd",D.bnd)}
   ${T("mail","Email PIC & Log","Email departemen dan antrean","pic")}
   </div>`,"Mode Developer",1);
  }
  DEV_TAB=tab;
- const J={akun:"Akun Pengawas",kar:"Data Karyawan",sap:"Pengawas Portal SAP",dept:"Rapikan departemen",apr:"Approval temuan",bnd:"Banding temuan",pic:"Email PIC & Log"}[tab]||"Mode Developer";
+ const J={akun:"Akun Pengawas",kar:"Data Karyawan",sap:"Pengawas Portal SAP",link:"Keterkaitan data",dept:"Rapikan departemen",apr:"Approval temuan",bnd:"Banding temuan",pic:"Email PIC & Log"}[tab]||"Mode Developer";
  shell(J,`<div id=dev-body>${skelList(4)}</div>`,"Mode Developer","bukaDev()");
  if(DEV_TAB=="pic")devRenderPic();
  else if(DEV_TAB=="apr"||DEV_TAB=="bnd")devRenderApr();
  else if(DEV_TAB=="kar")devRenderKar();
  else if(DEV_TAB=="sap")devRenderSap();
+ else if(DEV_TAB=="link")devRenderLink();
  else if(DEV_TAB=="dept")devRenderDept();
  else devRenderAkun();
+}
+
+// --- KETERKAITAN DATA: karyawan, akun SAHABAT, Portal SAP ---
+let DEV_LINK=null,DEV_LF="semua";
+async function devRenderLink(){
+ const B=$("#dev-body");if(!B)return;
+ try{
+  const r=await post({action:"devKeterkaitan",token:S.token});
+  if(!r.success)throw new Error(r.message);
+  DEV_LINK=r;devLinkDraw();
+ }catch(e){B.innerHTML=`<p class=note>Gagal memuat keterkaitan data: ${esc(e.message)}</p>`}
+}
+function devLinkSel(){const d=DEV_LINK.data;return{
+ semua:d,noakun:d.filter(x=>!x.akun),nosap:d.filter(x=>!x.sap),
+ keduanya:d.filter(x=>!x.akun&&!x.sap),lengkap:d.filter(x=>x.akun&&x.sap),
+ akunsap:d.filter(x=>x.akun&&!x.sap),sapnoakun:d.filter(x=>x.sap&&!x.akun)}}
+function devLinkDraw(){
+ const B=$("#dev-body");if(!B||!DEV_LINK)return;
+ const g=devLinkSel(),Y=DEV_LINK.yatimAkun.length+DEV_LINK.yatimSap.length;
+ const F=[["semua","Semua"],["noakun","Belum punya akun"],["nosap","Belum di Portal SAP"],["keduanya","Belum keduanya"],["akunsap","Punya akun, belum di SAP"],["sapnoakun","Di SAP, belum punya akun"],["lengkap","Lengkap"]];
+ B.innerHTML=`<div class=fcard>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px"><div><b>Keterkaitan data (${g.semua.length} karyawan)</b><br><small>Dicocokkan lewat NIK dari Data Karyawan, tab AKUN SAHABAT, dan tab SUMMARY PERFORMANCE.</small></div><button type=button class="ghost sm-btn" onclick="devRenderLink()">Segarkan</button></div>
+  <div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:12px">
+   <div class=cd><b>${g.semua.length-g.noakun.length}</b><small>punya akun SAHABAT</small></div>
+   <div class=cd><b>${g.semua.length-g.nosap.length}</b><small>terdaftar Portal SAP</small></div>
+   <div class=cd><b style="color:#B42318">${g.noakun.length}</b><small>belum punya akun</small></div>
+   <div class=cd><b style="color:#B42318">${g.nosap.length}</b><small>belum di Portal SAP</small></div>
+  </div>
+  ${Y?`<p class=note style="margin-top:10px"><b>${Y} NIK tidak ada di Data Karyawan:</b> ${DEV_LINK.yatimAkun.map(x=>esc(x.nik)+" (akun)").concat(DEV_LINK.yatimSap.map(x=>esc(x.nik)+" (Portal SAP)")).join(", ")}. Periksa salah ketik NIK atau tambahkan ke Data Karyawan.</p>`:""}
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${F.map(([k,l])=>`<button type=button class="${DEV_LF==k?"go":"ghost"} sm-btn" onclick="DEV_LF='${k}';devLinkDraw()">${l} (${g[k].length})</button>`).join("")}</div>
+  <input id=lk-q style="margin-top:12px" placeholder="Cari nama, NIK, atau departemen..." oninput="devLinkList()">
+  <div id=lk-act></div><div id=lk-list></div></div>`;
+ devLinkList();
+}
+function devLinkList(){
+ const box=$("#lk-list");if(!box||!DEV_LINK)return;
+ const q=($("#lk-q")?.value||"").toLowerCase(),all=devLinkSel()[DEV_LF]||[];
+ const it=all.filter(x=>!q||(x.nama+" "+x.nik+" "+x.dept).toLowerCase().includes(q));
+ const bk=it.filter(x=>!x.sap);
+ $("#lk-act").innerHTML=bk.length?`<div class=dev-acts style="margin-top:10px"><button type=button class="go sm-btn" onclick="devLinkSapBanyak()">+ Tambahkan ${Math.min(bk.length,100)} karyawan yang tampil ke Portal SAP</button></div>`:"";
+ const bdg=(t,ok)=>`<span class=ev-pill style="${ok?"background:#E7F6EC;color:#067647":"background:#FEF3F2;color:#B42318"}">${t}</span>`;
+ box.innerHTML=it.length?it.slice(0,200).map(x=>`<div class="dev-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)}${x.dept?" · "+esc(x.dept):""}${x.jabatan?" · "+esc(x.jabatan):""}</small><div style="margin-top:6px">${bdg(x.akun?"Akun: "+esc(x.akun):"Belum punya akun",!!x.akun)}${bdg(x.sap?"Portal SAP":"Belum di Portal SAP",x.sap)}</div></div>${x.sap?"":`<button type=button class="ghost sm-btn" onclick="devLinkSap('${esc(x.nik)}')">+ Portal SAP</button>`}</div></div>`).join("")+(it.length>200?`<p class=note>Menampilkan 200 pertama dari ${it.length}. Gunakan pencarian untuk mempersempit.</p>`:""):"<p class=note>Tidak ada data yang cocok.</p>";
+}
+async function devLinkSap(niks){
+ try{
+  const r=await post({action:"devAddSap",token:S.token,niks});
+  if(!r.success){await info(r.message,{judul:"Belum ditambahkan",bahaya:1});return}
+  toast("Ditambahkan ke Portal SAP","ok");
+  if(/Sudah terdaftar|Dilewati/.test(r.message))await info(r.message,{judul:"Selesai dengan catatan"});
+  devRenderLink();
+ }catch(e){info(e.message,{judul:"Gagal",bahaya:1})}
+}
+async function devLinkSapBanyak(){
+ const q=($("#lk-q")?.value||"").toLowerCase(),L=(devLinkSel()[DEV_LF]||[]).filter(x=>!x.sap&&(!q||(x.nama+" "+x.nik+" "+x.dept).toLowerCase().includes(q))).slice(0,100);
+ if(!L.length)return;
+ if(!await ask(L.length+" karyawan akan ditambahkan sebagai pengawas Portal SAP. Mereka akan punya target dan capaian SAP.",{judul:"Tambahkan ke Portal SAP?",ok:"Tambahkan"}))return;
+ devLinkSap(L.map(x=>x.nik).join("\n"));
 }
 
 // --- PENGAWAS PORTAL SAP ---
