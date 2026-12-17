@@ -1017,7 +1017,8 @@ function evtBaru(){const st=TP=="st",n=new Date(),t=d=>d.getFullYear()+"-"+p2(d.
  shell(st?"Buat sesi safety talk":"Jadwalkan inspeksi gabungan",`<form class=fcard onsubmit="evtSimpan(event)"><div class=grid><div class=w><label>${st?"Topik safety talk":"Judul"}<input id=ej required placeholder="${st?"Contoh: Bahaya jalan licin saat hujan":"Inspeksi gabungan area PIT"}"></label></div><label>Mulai<input type=datetime-local id=em required value="${t(n)}"></label><label>Selesai<input type=datetime-local id=es required value="${t(new Date(n.getTime()+(st?18e5:36e5)))}"></label><label>Area kerja<select id=ea required>${opt(AR(st?"safetytalk":"inspeksi"))}</select></label><label>Lokasi<input id=el required></label>${st?"":`<div class=w><label style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type=checkbox id=eo checked style="width:auto;margin-top:3px"><span>Sekaligus observasi<small style="display:block;font-weight:400;color:var(--mut)">Setelah scan QR, tiap peserta mengisi laporan observasinya sendiri (area, lokasi, dan tanggal terisi otomatis).</small></span></label></div>`}${st?`<div class=w><label>Ringkasan materi (opsional)<textarea id=ec></textarea></label></div><div class=w><small>Pemateri: ${esc(S.profil.nama)}</small></div>`:""}</div><div class=bar><button class=go>Simpan jadwal</button><p id=msg></p></div></form>`,AK,"evtBack()")}
 
 // Observasi bersamaan inspeksi gabungan: buka form observasi dengan tanggal, area, dan lokasi dari jadwal
-function obsEvt(id){const e=(EV_DATA||[]).find(x=>x.id===id);if(!e)return;bukaForm("observasi");
+function obsEvt(id){const e=(EV_DATA||[]).find(x=>x.id===id);if(e)obsForm(e)}
+function obsForm(e){bukaForm("observasi");
  const set=(k,v)=>{const el=$("#f_"+k);if(!el||!v)return;if(el.tagName=="SELECT"&&![...el.options].some(o=>o.value===v)){el.add(new Option(v,v))}el.value=v};
  set("tanggal",e.mulai.slice(0,10));set("area",e.area);set("lokasi",e.lokasi)}
 async function evtSimpan(e){
@@ -1444,7 +1445,7 @@ function bukaForm(n){cur=n;const F=FORMS[n],fields=getEffectiveFields(n),P=S.pro
  const f=$("form");f.addEventListener("input",upd);f.addEventListener("change",upd);
  fields.forEach(x=>{if(x.d&&$("#f_"+x.k))$("#f_"+x.k).value=x.d()});const dp=$("#f_dept");if(dp&&dp.value){dp.style.pointerEvents="none";dp.tabIndex=-1;dp.style.background="#F2F5FA";dp.insertAdjacentHTML("afterend","<small>Otomatis dari Data Karyawan</small>")}pad($("#f_ttd"));if(n=="inspeksi"&&$("#tm"))tmb(false);upd()}
 
-async function kirimF(e,n){
+async function kirimF(e,n){S.kgt=0;
  e.preventDefault();const b=$("button.go"),tt=$("#f_ttd");
  if(n=="hazard"){if(!v("prob")||!v("sev"))return msg("Probability dan Severity wajib dipilih.");if(v("tanggal")!==ymd(new Date()))return msg("Hazard report hanya bisa dilaporkan untuk hari ini.")}
  if(tt&&!tt.dataset.d)return msg("Tanda tangan wajib diisi.");
@@ -1601,18 +1602,19 @@ function aprAlert(n){
  el.innerHTML=n>0?`<a class=apr-alert onclick="approvalSaya()"><span class=ti style="background:#fff;color:#B26A00">${ic("check")}</span><div><b>${n} temuan menunggu approval Anda</b><small>Anda pelapor temuan ini. Ketuk untuk memeriksa bukti closing dari kontraktor.</small></div></a>`:"";
 }
 function kgAlert(){
- const el=$("#kg-alert");if(!el)return;const L=S.kg||[];
- if(!L.length){el.innerHTML="";return}
+ const el=$("#kg-alert");if(!el)return;const L=S.kg||[],O=S.kgo||[];
+ const ob=O.length?`<a class="apr-alert kg" onclick="obsForm(${esc(JSON.stringify(O[0]))})" style="margin-top:8px"><span class=ti style="background:#fff;color:#1D4ED8">${ic("eye")}</span><div><b>${O.length} observasi belum diisi</b><small>${esc(O[0].judul)} · ${esc(O[0].mulai.slice(5,10).split("-").reverse().join("/"))}. Ketuk untuk mengisi laporan observasi Anda.</small>${O.length>1?`<small>dan ${O.length-1} lainnya</small>`:""}</div></a>`:"";
+ if(!L.length){el.innerHTML=ob;return}
  const w=x=>x.mulai.slice(5,10).split("-").reverse().join("/")+" "+x.mulai.slice(11,16);
  const baris=L.slice(0,3).map(x=>`<small style="display:block">${x.tipe==="st"?"Safety talk":"Inspeksi gabungan"} · ${esc(x.judul)} · ${w(x)}${x.status==="Berlangsung"?" · <b>sedang berlangsung</b>":""}</small>`).join("");
- el.innerHTML=`<a class="apr-alert kg" onclick="kgBuka()"><span class=ti style="background:#fff;color:#0B6B5F">${ic("qr")}</span><div><b>${L.length} kegiatan QR${L.some(x=>x.status==="Berlangsung")?" berlangsung":" terjadwal"}</b>${baris}${L.length>3?`<small>dan ${L.length-3} lainnya</small>`:""}</div></a>`;
+ el.innerHTML=`<a class="apr-alert kg" onclick="kgBuka()"><span class=ti style="background:#fff;color:#0B6B5F">${ic("qr")}</span><div><b>${L.length} kegiatan QR${L.some(x=>x.status==="Berlangsung")?" berlangsung":" terjadwal"}</b>${baris}${L.length>3?`<small>dan ${L.length-3} lainnya</small>`:""}</div></a>`+ob;
 }
 function kgBuka(){const L=S.kg||[],t=new Set(L.map(x=>x.tipe));if(t.size===1)(L[0].tipe==="st"?stQr:gabungan)();else kegiatan()}
 async function kgPoll(force){
  if(!force&&Date.now()-(S.kgt||0)<15e3){kgAlert();return}
  try{
   const r=await post({action:"sahabatKegiatanAktif",token:S.token},{quiet:true});
-  if(r.success){S.kg=r.data||[];S.kgt=Date.now();save();kgAlert()}
+  if(r.success){S.kg=r.data||[];S.kgo=r.obs||[];S.kgt=Date.now();save();kgAlert()}
  }catch(e){kgAlert()}
 }
 function dvAlert(){
