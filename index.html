@@ -866,10 +866,10 @@ async function tutup(e,i){
 function keluar(){stopScan();localStorage.removeItem("sahabat");Object.keys(S).forEach(k=>delete S[k]);login()}
 
 // ==================== SCANNER & GENERATOR QR ====================
-async function qrDraw(c,t){
+async function qrDraw(c,t,px){
  await loadScript(CDN.qr);
  const q=qrcode(0,"M");q.addData(t);q.make();
- const n=q.getModuleCount(),s=Math.max(4,Math.floor(280/(n+8)));
+ const n=q.getModuleCount(),s=Math.max(4,Math.floor((px||280)/(n+8)));
  c.width=c.height=(n+8)*s;const g=c.getContext("2d");
  g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.fillStyle="#000";
  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+4)*s,(r+4)*s,s,s);
@@ -968,7 +968,7 @@ const gabungan=()=>{TP="gab";evtList()},stQr=()=>{TP="st";evtList()},evtBack=()=
 
 function kegiatan(){
  const T=(i,t,s,fn,v)=>`<a class="tile ${v}" onclick="${fn}"><span class=ti>${ic(i)}</span><b>${t}</b><small>${s}</small></a>`;
- shell(AK,`<h3 class=sec style="margin-top:0">Pilih jenis kegiatan</h3><div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${T("clip","Inspeksi gabungan",HSE()?"Jadwalkan inspeksi, tampilkan QR & unduh PICA otomatis":"Lihat jadwal & status inspeksi","gabungan()","a2")}${T("users","Safety talk QR","Buat sesi safety talk, tampilkan QR & rekap SAP","stQr()","a4")}</div><p class=note>Pilih jenis kegiatan terlebih dahulu. Pada <b>Inspeksi gabungan</b>, file Excel <b>PICA lengkap dengan daftar hadir QR</b> otomatis terunduh saat sesi ditutup.</p>`,AK,1);
+ shell(AK,`<h3 class=sec style="margin-top:0">Pilih jenis kegiatan</h3><div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">${T("clip","Inspeksi gabungan",HSE()?"Jadwalkan inspeksi, tampilkan QR & unduh PICA otomatis":"Lihat jadwal & status inspeksi","gabungan()","a2")}${T("users","Safety talk QR",HSE()?"Buat sesi, cetak QR tetap & rekap SAP":"Lihat jadwal & status kehadiran","stQr()","a4")}</div><p class=note>Pilih jenis kegiatan terlebih dahulu. Pada <b>Inspeksi gabungan</b>, file Excel <b>PICA lengkap dengan daftar hadir QR</b> otomatis terunduh saat sesi ditutup.</p>`,AK,1);
 }
 
 function fmtTglIndo(iso){
@@ -1008,13 +1008,13 @@ async function evtList(local){
  const areas=[...new Set(EV_DATA.map(x=>x.area).filter(Boolean))].sort();
  const months=[...new Set(EV_DATA.map(x=>x.mulai.slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x)))].sort().reverse();
  shell(TN(),`${EV_BUAT?`<button class=go style="width:100%" onclick=evtBaru()>+ ${st?"Buat sesi":"Jadwalkan"}</button>`:""}
-${st?`<p class=note style="margin-top:10px">Pemateri membuat sesi, menampilkan QR, lalu peserta scan menggunakan aplikasi. Kehadiran dan capaian SAP tercatat otomatis saat sesi ditutup.</p>`:""}
+${st?`<p class=note style="margin-top:10px">Sesi safety talk dibuat oleh tim HSE. QR bersifat tetap, bisa dicetak dan ditempel di lokasi, dan berlaku sampai sesi ditutup. Kehadiran dan capaian SAP tercatat otomatis saat sesi ditutup.</p>`:""}
 <div class=ev-fbox><div class=ev-fgrid><input id=ev-q class=w placeholder="Cari judul, area, lokasi, atau pemateri..." oninput="evtRender()"><select id=ev-st onchange="evtRender()"><option value="">Semua status</option><option value="_aktif">Aktif (Terjadwal & Berlangsung)</option><option value="Terjadwal">Terjadwal</option><option value="Berlangsung">Berlangsung</option><option value="Menunggu penutupan">Menunggu penutupan</option><option value="Selesai">Selesai</option><option value="Dibatalkan">Dibatalkan</option></select><select id=ev-ar onchange="evtRender()"><option value="">Semua area</option>${areas.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join("")}</select><select id=ev-bln onchange="evtRender()"><option value="">Semua periode</option><option value="_today">Hari ini</option>${months.map(m=>`<option value="${esc(m)}">${esc(EV_BLN[parseInt(m.split("-")[1])-1]+" "+m.split("-")[0])}</option>`).join("")}</select></div><div class=ev-fbar><span id=ev-count></span><a class=lnk style="margin:0" onclick="evtList()">Segarkan</a></div></div>
 <div id=ev-list></div>`,AK,"kegiatan()");evtRender();
 }
 
 function evtBaru(){const st=TP=="st",n=new Date(),t=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+"T"+p2(d.getHours())+":"+p2(d.getMinutes());
- shell(st?"Buat sesi safety talk":"Jadwalkan inspeksi gabungan",`<form class=fcard onsubmit="evtSimpan(event)"><div class=grid><div class=w><label>${st?"Topik safety talk":"Judul"}<input id=ej required placeholder="${st?"Contoh: Bahaya jalan licin saat hujan":"Inspeksi gabungan area PIT"}"></label></div><label>Mulai<input type=datetime-local id=em required value="${t(n)}"></label><label>Selesai<input type=datetime-local id=es required value="${t(new Date(n.getTime()+(st?18e5:36e5)))}"></label><label>Area kerja<select id=ea required>${opt(AR(st?"safetytalk":"inspeksi"))}</select></label><label>Lokasi<input id=el required></label>${st?"":`<div class=w><label style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type=checkbox id=eo checked style="width:auto;margin-top:3px"><span>Sekaligus observasi<small style="display:block;font-weight:400;color:var(--mut)">Setelah scan QR, tiap peserta mengisi laporan observasinya sendiri (area, lokasi, dan tanggal terisi otomatis).</small></span></label></div>`}${st?`<div class=w><label>Ringkasan materi (opsional)<textarea id=ec></textarea></label></div><div class=w><small>Pemateri: ${esc(S.profil.nama)}</small></div>`:""}</div><div class=bar><button class=go>Simpan jadwal</button><p id=msg></p></div></form>`,AK,"evtBack()")}
+ shell(st?"Buat sesi safety talk":"Jadwalkan inspeksi gabungan",`<form class=fcard onsubmit="evtSimpan(event)"><div class=grid><div class=w><label>${st?"Topik safety talk":"Judul"}<input id=ej required placeholder="${st?"Contoh: Bahaya jalan licin saat hujan":"Inspeksi gabungan area PIT"}"></label></div><label>Mulai<input type=datetime-local id=em required value="${t(n)}"></label><label>Selesai<input type=datetime-local id=es required value="${t(new Date(n.getTime()+(st?18e5:36e5)))}"></label><label>Area kerja<select id=ea required>${opt(AR(st?"safetytalk":"inspeksi"))}</select></label><label>Lokasi<input id=el required></label>${st?"":`<div class=w><label style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type=checkbox id=eo checked style="width:auto;margin-top:3px"><span>Sekaligus observasi<small style="display:block;font-weight:400;color:var(--mut)">Setelah scan QR, tiap peserta mengisi laporan observasinya sendiri (area, lokasi, dan tanggal terisi otomatis).</small></span></label></div>`}${st?`<div class=w><label>Pemateri<input id=ep list=dlpem required placeholder="Ketik nama pemateri (karyawan atau pemateri luar)" autocomplete=off></label><datalist id=dlpem>${(S.masters.emp||[]).map(x=>`<option value="${esc(x[0])}">`).join("")}</datalist></div><div class=w><label>Ringkasan materi (opsional)<textarea id=ec></textarea></label></div>`:""}</div><div class=bar><button class=go>Simpan jadwal</button><p id=msg></p></div></form>`,AK,"evtBack()")}
 
 // Observasi bersamaan inspeksi gabungan: buka form observasi dengan tanggal, area, dan lokasi dari jadwal
 function obsEvt(id){const e=(EV_DATA||[]).find(x=>x.id===id);if(e)obsForm(e)}
@@ -1025,7 +1025,7 @@ async function evtSimpan(e){
  e.preventDefault();const b=$("button.go"),done=btnLoad(b,"Menyimpan jadwal...");msg("");
  procShow("Menyimpan jadwal","Mencatat "+TN().toLowerCase()+" baru...","Menyimpan ke Google Sheets",55);
  try{
-  const r=await post({action:"sahabatEvtBuat",token:S.token,tipe:TP,f:{judul:$("#ej").value,mulai:$("#em").value.replace("T"," "),selesai:$("#es").value.replace("T"," "),area:$("#ea").value,lokasi:$("#el").value,catatan:$("#ec")?$("#ec").value:"",obs:!!($("#eo")&&$("#eo").checked)}});
+  const r=await post({action:"sahabatEvtBuat",token:S.token,tipe:TP,f:{judul:$("#ej").value,mulai:$("#em").value.replace("T"," "),selesai:$("#es").value.replace("T"," "),area:$("#ea").value,lokasi:$("#el").value,catatan:$("#ec")?$("#ec").value:"",pemateri:$("#ep")?$("#ep").value.trim():"",obs:!!($("#eo")&&$("#eo").checked)}});
   if(r.auth===false){procHide();return login()}
   if(!r.success){procHide();msg(r.message);done();return}
   if(r.ev){EV_DATA.unshift(r.ev);EV_NEW=r.ev.id}
@@ -1040,9 +1040,9 @@ async function evtKelola(id){
  isi=r=>{if(r.auth===false)return login();const B=$("#evbody");if(!B)return;if(!r.success){B.textContent=r.message;return}
   EV_CUR=r;const e=r.e,ada=r.hadir.filter(x=>x.status=="Hadir"),sg=r.kode+"|"+r.hadir.map(x=>x.nik+x.status).join()+e.status;if(sg==ko)return;ko=sg;
   const aktif=e.status!=="Selesai"&&e.status!=="Dibatalkan",rCls=e.status=="Berlangsung"?"rb":e.status=="Selesai"?"rl":e.status=="Dibatalkan"?"rh":"rm";
-  B.innerHTML=`<div class=fcard><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><b>${esc(e.judul)}</b>${aktif?`<span class="live-pill"><i class="live-dot"></i>Live</span>`:""}</div><small>${esc(e.mulai)} s/d ${esc(e.selesai)} · ${esc(e.area)} / ${esc(e.lokasi)}${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh||""):""}</small><div class="r ${rCls}" style="margin-top:10px">${esc(e.status)} · ${ada.length} hadir</div>
+  B.innerHTML=`<div class=fcard><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><b>${esc(e.judul)}</b>${aktif?`<span class="live-pill"><i class="live-dot"></i>Live</span>`:""}</div><small>${esc(e.mulai)} s/d ${esc(e.selesai)} · ${esc(e.area)} / ${esc(e.lokasi)}${TP=="st"?" · Pemateri: "+esc(e.oleh||"-"):e.oleh?" · Penyelenggara: "+esc(e.oleh):""}</small><div class="r ${rCls}" style="margin-top:10px">${esc(e.status)} · ${ada.length} hadir</div>
 ${e.catatan?`<p class=note style="margin-top:10px;${e.status=="Dibatalkan"?"color:var(--red);font-weight:600":""}">${esc(e.catatan)}</p>`:""}
-${r.kode?`<div style="text-align:center;margin-top:14px"><canvas id=qr style="max-width:100%;border-radius:12px;border:1px solid var(--line)"></canvas><p class=note>Kode berganti tiap 30 detik. Minta peserta scan melalui aplikasi SAHABAT atau kamera HP.</p></div>`:""}</div>
+${r.kode?`<div style="text-align:center;margin-top:14px"><canvas id=qr style="max-width:100%;border-radius:12px;border:1px solid var(--line)"></canvas>${r.tetap?`<p class=note>QR ini <b>tetap</b> (tidak berganti) dan berlaku sampai sesi ditutup. Cetak lalu tempel di lokasi safety talk.</p><button type=button class=go style="width:100%" onclick="qrCetak()">Cetak QR (A4)</button>`:`<p class=note>Kode berganti tiap 30 detik. Minta peserta scan melalui aplikasi SAHABAT atau kamera HP.</p>`}</div>`:""}</div>
 <h3 class=sec>Daftar hadir (${ada.length})</h3>${ada.length?ada.map(x=>`<div class=cd><b>${esc(x.nama)}</b><small>${esc(x.dept)} · ${esc(x.waktu)}${e.obs?(x.obs?" · Observasi ✓":" · Observasi belum"):""}</small>${aktif?`<a class=lnk onclick="evtCoret('${esc(id)}','${esc(x.nik)}')">Coret dari daftar</a>`:""}</div>`).join(""):"<p class=note>Belum ada yang hadir.</p>"}
 ${e.status=="Berlangsung"||e.status=="Menunggu penutupan"?`<button class=go style="width:100%;margin-top:14px" onclick="evtTutup('${esc(id)}')">${TP=="gab"?"Tutup & Buat PICA Otomatis (.xlsx)":"Tutup dan isi hasil"}</button>`:""}
 ${TP=="gab"&&e.status!=="Dibatalkan"?`<button id=btn-pica-dl class=grnb style="width:100%;margin-top:10px" onclick="evtUnduhPica('${esc(id)}')">Download Format PICA & Daftar Hadir (.xlsx)</button>`:""}
@@ -1050,6 +1050,66 @@ ${aktif?`<button class=warnb style="width:100%;margin-top:10px" onclick="evtBata
 ${e.status!=="Selesai"?`<button class=danb style="width:100%;margin-top:10px" onclick="evtHapus('${esc(id)}')">Hapus jadwal permanen</button>`:""}`;
   if(r.kode)qrDraw($("#qr"),location.origin+location.pathname+"?hadir="+encodeURIComponent(r.kode))};
  try{isi(await ambil(false));window.evT=setInterval(async()=>{if(!$("#evbody")){clearInterval(window.evT);return}try{isi(await ambil(true))}catch(e){}},8000)}catch(e){$("#evbody").textContent="Gagal memuat: "+e.message}}
+
+// Cetak QR tetap safety talk: lembar A4 berisi identitas sesi, QR besar, dan langkah scan
+async function qrCetak(){
+ const r=EV_CUR;if(!r||!r.kode)return toast("QR belum tersedia","err");
+ const e=r.e,bln=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],hr=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+ const tg=s=>{const d=new Date(s.slice(0,10)+"T00:00:00");return isNaN(d)?s.slice(0,10):`${hr[d.getDay()]}, ${d.getDate()} ${bln[d.getMonth()]} ${d.getFullYear()}`};
+ const same=e.mulai.slice(0,10)===e.selesai.slice(0,10),jam=e.mulai.slice(11,16)+" - "+(same?"":tg(e.selesai)+" ")+e.selesai.slice(11,16)+" WIB";
+ let old=$("#qrprint");if(old)old.remove();
+ const d=document.createElement("div");d.id="qrprint";
+ d.innerHTML=`<style>
+#qrprint{position:fixed;inset:0;z-index:99999;background:#E8EDF5;overflow:auto;padding:0 0 40px;font-family:Inter,system-ui,Arial,sans-serif;color:#0B2559}
+#qrprint .qp-bar{position:sticky;top:0;display:flex;gap:10px;justify-content:center;padding:12px;background:#0B2559;z-index:2}
+#qrprint .qp-bar button{padding:10px 20px;border-radius:10px;border:0;font-weight:700;font-size:15px;cursor:pointer}
+#qrprint .qp-pg{width:210mm;min-height:297mm;margin:16px auto;background:#fff;box-shadow:0 6px 30px rgba(11,37,89,.2);padding:10mm 14mm 8mm;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center}
+#qrprint .qp-h{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding-bottom:4mm;border-bottom:2px solid #0B2559}
+#qrprint .qp-h img{height:14mm}
+#qrprint h1{margin:5mm 0 1mm;font-size:30pt;letter-spacing:1px;line-height:1.1}
+#qrprint .qp-sub{font-size:14pt;color:#1747A8;font-weight:600;margin:0}
+#qrprint .qp-top{margin:4mm 0 0;font-size:18pt;font-weight:800;line-height:1.25;max-width:170mm}
+#qrprint .qp-info{margin:3mm 0 0;width:100%;border-collapse:collapse;font-size:12pt;text-align:left}
+#qrprint .qp-info td{padding:1.3mm 3mm;border-bottom:1px solid #D5DDEB}
+#qrprint .qp-info td:first-child{width:38mm;color:#5A6B8C;font-weight:600}
+#qrprint .qp-info td:last-child{font-weight:700}
+#qrprint .qp-qr{margin:4mm 0 1mm;padding:3mm;border:3px solid #0B2559;border-radius:6mm}
+#qrprint canvas{width:80mm;height:80mm;display:block}
+#qrprint .qp-lbl{font-size:12pt;font-weight:700;margin:1mm 0 3mm}
+#qrprint .qp-st{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;text-align:center}
+#qrprint .qp-st div{background:#F1F5FB;border-radius:4mm;padding:3mm 2mm;font-size:10pt;line-height:1.3}
+#qrprint .qp-st b{display:flex;margin:0 auto 2mm;width:8mm;height:8mm;border-radius:50%;background:#0B2559;color:#fff;align-items:center;justify-content:center;font-size:11pt}
+#qrprint .qp-nt{margin:4mm 0 0;width:100%;font-size:9.5pt;line-height:1.45;color:#33466B;text-align:left;background:#FFF8E6;border-radius:3mm;padding:3mm 4mm}
+#qrprint .qp-ft{margin-top:auto;padding-top:3mm;width:100%;display:flex;justify-content:space-between;font-size:9pt;color:#5A6B8C;border-top:1px solid #D5DDEB}
+@media print{
+ @page{size:A4;margin:0}
+ body>*:not(#qrprint){display:none!important}
+ #qrprint{position:static;background:#fff;padding:0;overflow:visible}
+ #qrprint .qp-bar{display:none}
+ #qrprint .qp-pg{margin:0;box-shadow:none;width:210mm;height:297mm;min-height:0;page-break-after:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}</style>
+<div class=qp-bar><button style="background:#12B5A6;color:#fff" onclick="window.print()">Cetak / Simpan PDF</button><button style="background:#fff;color:#0B2559" onclick="document.getElementById('qrprint').remove()">Tutup</button></div>
+<div class=qp-pg>
+ <div class=qp-h><img src="${LG.full}" alt="SAHABAT"></div>
+ <h1>ABSEN SAFETY TALK</h1><p class=qp-sub>Scan QR ini untuk mencatat kehadiran Anda</p>
+ <p class=qp-top>${esc(e.judul)}</p>
+ <table class=qp-info>
+  <tr><td>Tanggal</td><td>${esc(tg(e.mulai))}</td></tr>
+  <tr><td>Waktu</td><td>${esc(jam)}</td></tr>
+  <tr><td>Area / Lokasi</td><td>${esc(e.area)} / ${esc(e.lokasi)}</td></tr>
+  <tr><td>Pemateri</td><td>${esc(e.oleh||"-")}</td></tr>
+  <tr><td>ID Sesi</td><td>${esc(e.id)}</td></tr>
+ </table>
+ <div class=qp-qr><canvas id=qp-c></canvas></div>
+ <p class=qp-lbl>Arahkan kamera HP atau menu Scan QR di aplikasi SAHABAT</p>
+ <div class=qp-st><div><b>1</b>Buka aplikasi SAHABAT dan masuk dengan NIK</div><div><b>2</b>Pilih menu Scan QR, atau pindai dengan kamera HP</div><div><b>3</b>Arahkan ke QR di lembar ini</div><div><b>4</b>Pastikan muncul pesan Kehadiran tercatat</div></div>
+ <p class=qp-nt><b>Catatan:</b> Scan hanya dilakukan sendiri oleh peserta yang hadir di lokasi, satu NIK dihitung satu kali. QR ini berlaku sampai sesi ditutup oleh tim HSE. Kehadiran masuk ke capaian SAP setelah sesi ditutup. Jika gagal scan, hubungi tim HSE.</p>
+ <div class=qp-ft><span>SAHABAT · Priamanaya Group · Tim HSE</span><span>${esc(e.id)}</span></div>
+</div>`;
+ document.body.appendChild(d);
+ await qrDraw($("#qp-c"),location.origin+location.pathname+"?hadir="+encodeURIComponent(r.kode),1100);
+}
 
 async function evtCoret(id,nik){
  if(!await ask("Kehadiran peserta ini akan dihapus dari daftar hadir.",{judul:"Coret peserta?",ok:"Coret",bahaya:1}))return;
