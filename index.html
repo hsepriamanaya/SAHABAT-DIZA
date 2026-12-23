@@ -688,7 +688,7 @@ function menu(){if(!navigator.onLine)return menuOff();document.body.classList.re
  ringkas();aprPoll();pwaRender();
  if(S.ts)badge(S.tot??S.ts.length);
  Date.now()-(S.tt||0)>3e5&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""},{quiet:true}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
- Date.now()-(S.mt||0)>36e5&&post({action:"sahabatMasters",token:S.token},{quiet:true}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();if(m.profil)S.profil=Object.assign(S.profil||{},m.profil);save()}}).catch(()=>{})}
+ Date.now()-(S.mt||0)>18e4&&post({action:"sahabatMasters",token:S.token},{quiet:true}).then(m=>{if(m.success){S.masters=m.data;S.mt=Date.now();if(m.profil)S.profil=Object.assign(S.profil||{},m.profil);save()}}).catch(()=>{})}
 
 
 // Mode offline: hanya pelaporan (data master tersimpan di HP); fitur yang butuh server disembunyikan
