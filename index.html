@@ -1883,14 +1883,16 @@ async function devRenderEmSet(){
  try{
   const r=await post({action:"devEmailSetBaca",token:S.token});
   if(!r.success)throw new Error(r.message);
-  const gr=[...new Set(r.data.map(x=>x.grup))];
-  B.innerHTML=`<div class=fcard><b>Pengaturan email</b><br><small>Sisa kuota kirim email hari ini: <b>${r.kuota}</b> penerima. Perubahan langsung berlaku dan tersimpan di tab KONFIGURASI SAHABAT. Notifikasi di dalam aplikasi tidak terpengaruh.</small><div style="margin-top:10px"><button type=button class="go sm-btn" onclick="devEmPaket()">Terapkan: email hanya untuk kontraktor</button><small style="display:block;margin-top:6px">Mematikan email ke PIC internal, akun pengawas, dan pelapor yang punya akun. Kontraktor tetap menerima email temuan, pengingat, dan penolakan closing.</small></div></div>`+
+  const gr=[...new Set(r.data.map(x=>x.grup))],on=k=>(r.data.find(x=>x.k==k)||{}).on;
+  const pk=on("EMAIL_TEMUAN_BARU")&&on("EMAIL_KE_PIC")&&on("EMAIL_REVISI")&&!on("EMAIL_PIC_INTERNAL")&&!on("EMAIL_KE_AKUN")&&!on("EMAIL_APPROVAL_AKUN");
+  B.innerHTML=`<div class=fcard><b>Pengaturan email</b><br><small>Sisa kuota kirim email hari ini: <b>${r.kuota}</b> penerima. Perubahan langsung berlaku dan tersimpan di tab KONFIGURASI SAHABAT. Notifikasi di dalam aplikasi tidak terpengaruh.</small><div style="margin-top:10px">${pk?`<span class=ev-pill style="background:#E7F6EC;color:#067647;margin:0 0 8px;display:inline-block">✓ Paket "hanya kontraktor" sedang aktif</span><br><button type=button class="ghost sm-btn" onclick="devEmPaket('semua')">Kembalikan semua email ke aktif</button>`:`<span class=ev-pill style="background:#F2F4F7;color:#475467;margin:0 0 8px;display:inline-block">Paket belum diterapkan</span><br><button type=button class="go sm-btn" onclick="devEmPaket('kontraktor')">Terapkan: email hanya untuk kontraktor</button>`}<small style="display:block;margin-top:6px">Mematikan email ke PIC internal, akun pengawas, dan pelapor yang punya akun. Kontraktor tetap menerima email temuan, pengingat, dan penolakan closing.</small></div></div>`+
   gr.map(g=>`<h3 class=sec>${esc(g)}</h3>`+r.data.filter(x=>x.grup==g).map(x=>`<div class="cd" style="display:flex;gap:12px;align-items:center;justify-content:space-between"><div style="min-width:0"><b>${esc(x.label)}</b><small style="display:block;white-space:normal">${esc(x.ket)}</small></div><label class=sw style="flex:none;display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer"><input type=checkbox ${x.on?"checked":""} onchange="devEmSet('${esc(x.k)}',this)" style="width:22px;height:22px;accent-color:#12B5A6"><span>${x.on?"Aktif":"Mati"}</span></label></div>`).join("")).join("");
  }catch(e){B.innerHTML=`<p class=note>Gagal memuat pengaturan email: ${esc(e.message)}</p>`}
 }
-async function devEmPaket(){
- if(!await ask("Email ke PIC internal, akun pengawas, dan pelapor yang punya akun akan dimatikan. Email ke kontraktor tetap berjalan. Pengaturan lain tidak berubah.",{judul:"Terapkan paket hanya kontraktor?",ok:"Terapkan"}))return;
- try{const r=await post({action:"devEmailSetPaket",token:S.token,paket:"kontraktor"});if(!r.success)throw new Error(r.message);toast(r.message,"ok");devRenderEmSet()}
+async function devEmPaket(p){
+ const kon=p!="semua";
+ if(!await ask(kon?"Email ke PIC internal, akun pengawas, dan pelapor yang punya akun akan dimatikan. Email ke kontraktor tetap berjalan. Pengaturan lain tidak berubah.":"Email ke PIC internal, akun pengawas, dan pelapor yang punya akun akan diaktifkan kembali. Pengaturan lain tidak berubah.",{judul:kon?"Terapkan paket hanya kontraktor?":"Kembalikan semua email ke aktif?",ok:kon?"Terapkan":"Aktifkan"}))return;
+ try{const r=await post({action:"devEmailSetPaket",token:S.token,paket:p});if(!r.success)throw new Error(r.message);toast(r.message,"ok");devRenderEmSet()}
  catch(e){toast("Gagal: "+e.message,"err")}
 }
 async function devEmSet(k,el){
