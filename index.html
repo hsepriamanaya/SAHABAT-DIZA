@@ -1858,21 +1858,44 @@ function bukaDev(tab){
   ${T("list","Rapikan departemen","Samakan nama lama dengan nama baku","dept")}
   ${T("chart","Pengawas Portal SAP","Tambah NIK pengawas wajib SAP","sap")}
   ${T("check","Keterkaitan data","Karyawan, akun, dan Portal SAP","link")}
+  ${T("mail","Pengaturan email","Pilih jenis email yang dikirim","emset")}
   ${T("check","Approval temuan","Aturan & antrean closing","apr")}
   ${T("alert","Banding temuan","Keputusan banding closing","bnd",D.bnd)}
   ${T("mail","Email PIC & Log","Email departemen dan antrean","pic")}
   </div>`,"Mode Developer",1);
  }
  DEV_TAB=tab;
- const J={akun:"Akun Pengawas",kar:"Data Karyawan",sap:"Pengawas Portal SAP",link:"Keterkaitan data",dept:"Rapikan departemen",apr:"Approval temuan",bnd:"Banding temuan",pic:"Email PIC & Log"}[tab]||"Mode Developer";
+ const J={akun:"Akun Pengawas",kar:"Data Karyawan",sap:"Pengawas Portal SAP",link:"Keterkaitan data",emset:"Pengaturan email",dept:"Rapikan departemen",apr:"Approval temuan",bnd:"Banding temuan",pic:"Email PIC & Log"}[tab]||"Mode Developer";
  shell(J,`<div id=dev-body>${skelList(4)}</div>`,"Mode Developer","bukaDev()");
  if(DEV_TAB=="pic")devRenderPic();
  else if(DEV_TAB=="apr"||DEV_TAB=="bnd")devRenderApr();
  else if(DEV_TAB=="kar")devRenderKar();
  else if(DEV_TAB=="sap")devRenderSap();
  else if(DEV_TAB=="link")devRenderLink();
+ else if(DEV_TAB=="emset")devRenderEmSet();
  else if(DEV_TAB=="dept")devRenderDept();
  else devRenderAkun();
+}
+
+// --- PENGATURAN EMAIL ---
+async function devRenderEmSet(){
+ const B=$("#dev-body");if(!B)return;
+ try{
+  const r=await post({action:"devEmailSetBaca",token:S.token});
+  if(!r.success)throw new Error(r.message);
+  const gr=[...new Set(r.data.map(x=>x.grup))];
+  B.innerHTML=`<div class=fcard><b>Pengaturan email</b><br><small>Sisa kuota kirim email hari ini: <b>${r.kuota}</b> penerima. Perubahan langsung berlaku dan tersimpan di tab KONFIGURASI SAHABAT. Notifikasi di dalam aplikasi tidak terpengaruh.</small></div>`+
+  gr.map(g=>`<h3 class=sec>${esc(g)}</h3>`+r.data.filter(x=>x.grup==g).map(x=>`<div class="cd" style="display:flex;gap:12px;align-items:center;justify-content:space-between"><div style="min-width:0"><b>${esc(x.label)}</b><small style="display:block;white-space:normal">${esc(x.ket)}</small></div><label class=sw style="flex:none;display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer"><input type=checkbox ${x.on?"checked":""} onchange="devEmSet('${esc(x.k)}',this)" style="width:22px;height:22px;accent-color:#12B5A6"><span>${x.on?"Aktif":"Mati"}</span></label></div>`).join("")).join("");
+ }catch(e){B.innerHTML=`<p class=note>Gagal memuat pengaturan email: ${esc(e.message)}</p>`}
+}
+async function devEmSet(k,el){
+ const on=el.checked;el.disabled=true;
+ try{
+  const r=await post({action:"devEmailSetSimpan",token:S.token,k,on});
+  if(!r.success)throw new Error(r.message);
+  toast(r.message,"ok");el.nextElementSibling.textContent=on?"Aktif":"Mati";
+ }catch(e){el.checked=!on;toast("Gagal: "+e.message,"err")}
+ el.disabled=false;
 }
 
 // --- KETERKAITAN DATA: karyawan, akun SAHABAT, Portal SAP ---
