@@ -822,10 +822,17 @@ function bdBox(t,i){
  return info+`<form class=fcard style="margin-top:14px" onsubmit="kirimBd(event,${i})"><h3 class=sec style="margin-top:0">Klarifikasi / banding temuan</h3>
 <p class=note style="margin-top:0">Ajukan bila temuan ini bukan untuk departemen Anda, tidak valid, atau perlu penjelasan. Keputusan ada di HSE.</p>
 <label>Jenis pengajuan<select id=bdt onchange="bdJenis()"><option value=KLARIFIKASI>Klarifikasi umum (sanggahan / penjelasan)</option><option value=UBAH_PIC>Ubah PIC / departemen</option><option value=HAPUS>Hapus temuan (tidak valid)</option></select></label>
-<div id=bdtw hidden style="margin-top:10px"><label>Usulan PIC / departemen baru<input id=bdtg maxlength=120 placeholder="Contoh: Plant Maintenance"></label></div>
+<div id=bdtw hidden style="margin-top:10px"><label>Usulan PIC / departemen baru<select id=bdtg><option value="">Pilih PIC / departemen</option>${bdPicOpsi(t)}</select></label></div>
 <div id=bdwarn hidden class=note style="color:#B42318;margin-top:10px">Bila disetujui HSE, temuan ini akan dihapus permanen dari sistem.</div>
 <label style="margin-top:10px">Alasan (minimal 10 karakter)<textarea id=bdp rows=4 maxlength=1500 placeholder="Jelaskan alasan Anda"></textarea></label>
 <div class=bar><button class=go id=bdb>Kirim ke HSE</button><p id=msg></p></div></form>`;
+}
+// Pilihan PIC untuk usulan ubah PIC: departemen internal (beserta divisi) dari struktur resmi, lalu kontraktor
+function bdPicOpsi(t){
+ const o=v=>`<option value="${esc(v)}">${esc(v)}</option>`,intern=[];
+ picTree().forEach(x=>{intern.push(x[0]);(x[1]||[]).forEach(d=>intern.push(x[0]+" - "+d))});
+ const kont=((S.masters||{}).perusahaan||[]).filter(p=>!IUP.includes(p));
+ return `<optgroup label="Departemen internal">${intern.map(o).join("")}</optgroup>`+(kont.length?`<optgroup label="Kontraktor / lainnya">${kont.map(o).join("")}</optgroup>`:"");
 }
 function bdJenis(){const v=$("#bdt").value;$("#bdtw").hidden=v!=="UBAH_PIC";$("#bdwarn").hidden=v!=="HAPUS"}
 async function kirimBd(e,i){
