@@ -226,6 +226,7 @@ canvas.ttd{width:100%;aspect-ratio:3/1;height:auto;background:#fff;border:1.5px 
 .fb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .fb-acts{display:flex;gap:6px;flex-wrap:wrap}
 .dev-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;box-shadow:var(--sh-sm);display:grid;gap:8px}
+.kr-card{padding:10px 12px;gap:6px;margin-top:8px;border-radius:12px}.kr-card .ev-pill{font-size:11px;padding:2px 8px}.kr-acts{margin-top:0;gap:6px}.kr-b{min-height:30px!important;padding:0 10px!important;font-size:12px!important}
 .dev-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 
 /* Polesan animasi loading & umpan balik */
@@ -1928,12 +1929,12 @@ async function devEmPaket(p){
  catch(e){toast("Gagal: "+e.message,"err")}
 }
 async function devEmSet(k,el){
- const on=el.checked;el.disabled=true;
+ const on=!x.sap;el.disabled=true;
  try{
   const r=await post({action:"devEmailSetSimpan",token:S.token,k,on});
   if(!r.success)throw new Error(r.message);
   toast(r.message,"ok");el.nextElementSibling.textContent=on?"Aktif":"Mati";
- }catch(e){el.checked=!on;toast("Gagal: "+e.message,"err")}
+ }catch(e){toast("Gagal: "+e.message,"err")}
  el.disabled=false;
 }
 
@@ -2447,12 +2448,12 @@ async function devRenderKar(soft){
    </div>
    <div class=dev-acts><button type=button class="go sm-btn" onclick="devKarForm(-1)">+ Tambah karyawan</button><button type=button class="ghost sm-btn" onclick="devKarImportForm()">Impor dari Excel</button></div>
    <div id=kar-form></div>
-   <div class=grid style="margin-top:12px">
-    <input id=kar-q placeholder="Cari nama, NIK, departemen, atau jabatan..." oninput="DEV_KAR_MAX=60;devFilterKar()">
-    <select id=kar-dp onchange="DEV_KAR_MAX=60;devFilterKar()"><option value="">Semua departemen</option>${dps.map(d=>`<option>${esc(d)}</option>`).join("")}</select>
-    <select id=kar-fl onchange="DEV_KAR_MAX=60;devFilterKar()"><option value="">Semua status</option><option value="noakun">Belum punya akun</option><option value="tunggu">Akun menunggu konfirmasi</option><option value="saran">Disarankan masuk Portal SAP (belum terdaftar)</option><option value="sap">Sudah di Portal SAP</option></select>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+    <input id=kar-q style="flex:2 1 200px;min-height:40px;padding:0 12px" placeholder="Cari nama, NIK, departemen, jabatan..." oninput="DEV_KAR_MAX=60;devFilterKar()">
+    <select id=kar-dp style="flex:1 1 150px;min-height:40px;padding:0 10px" onchange="DEV_KAR_MAX=60;devFilterKar()"><option value="">Semua departemen</option>${dps.map(d=>`<option>${esc(d)}</option>`).join("")}</select>
+    <select id=kar-fl style="flex:1 1 150px;min-height:40px;padding:0 10px" onchange="DEV_KAR_MAX=60;devFilterKar()"><option value="">Semua status</option><option value="noakun">Belum punya akun</option><option value="tunggu">Akun menunggu konfirmasi</option><option value="saran">Disarankan masuk Portal SAP</option><option value="sap">Sudah di Portal SAP</option></select>
    </div>
-   <p class=note id=kar-info style="margin-top:8px">Pengawas Portal SAP disarankan untuk No Lvl ${r.lvlMin} sampai ${r.lvlMax} (Staff sampai Asisten Manager). Keputusan akhir tetap di HSE: sakelar di tiap kartu menambah atau menghapus NIK dari daftar Portal SAP. Karyawan di luar level itu tidak muncul di saran, tetapi tetap bisa diatur manual.</p>
+   <details style="margin-top:6px"><summary style="font-size:12.5px;color:var(--mut);cursor:pointer">Aturan saran Portal SAP</summary><p class=note style="margin:6px 0 0">Disarankan untuk No Lvl ${r.lvlMin} sampai ${r.lvlMax} (Staff sampai Asisten Manager). Keputusan akhir di HSE lewat tombol SAP di tiap baris; karyawan di luar level tetap bisa diatur manual.</p></details>
    <div id=kar-list></div>
   </div>`;
   devKarSum();devFilterKar();
@@ -2475,12 +2476,12 @@ function devFilterKar(){
  box.innerHTML=(items.length?items.map(({x,idx})=>{
   const a=x.akun,pill=a==="Disetujui"?`<span class="ev-pill ev-p-Selesai">Akun aktif</span>`:a?`<span class="ev-pill ev-p-Terjadwal">Akun: ${esc(a)}</span>`:`<span class="ev-pill ev-p-Dibatalkan" style="background:#EEF1F6;color:var(--mut)">Belum punya akun</span>`;
   const sp=x.sap===true?`<span class="ev-pill ev-p-Selesai">Portal SAP</span>`:x.sap===false?(x.saran?`<span class="ev-pill" style="background:#FFF4E5;color:#B54708">Disarankan masuk Portal SAP</span>`:`<span class="ev-pill" style="background:#EEF1F6;color:var(--mut)">Tidak di Portal SAP</span>`):"";
-  const akb=a?`${a!=="Disetujui"?`<button type=button class="grnb sm-btn" onclick="devKarAkun(${idx},'status')">✔ Setujui akun</button>`:""}<button type=button class="ghost sm-btn" onclick="devKarAkun(${idx},'resetPin')">Reset PIN</button><button type=button class="danb sm-btn" onclick="devKarAkun(${idx},'hapus')">Hapus akun</button>`:"";
-  const sw=x.sap===null||x.sap===undefined?"":`<label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px"><input type=checkbox ${x.sap?"checked":""} onchange="devKarSap(${idx},this)" style="width:auto"> Pengawas Portal SAP${x.saran?"":` <small>(Lvl ${esc(x.lvl||"-")}, di luar saran)</small>`}</label>`;
-  return `<div class="dev-card" id="kr-c-${idx}">
-   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)}${x.divisi?" - "+esc(x.divisi):""}${x.jabatan?" · "+esc(x.jabatan):""}${x.status?" · "+esc(x.status):""}${x.grup?" · "+esc(x.grup):""}${x.lvl?" · Lvl "+esc(x.lvl):""}</small><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${pill}${sp}</div></div></div>
-   ${sw}
-   <div class=dev-acts><button type=button class="ghost sm-btn" onclick="devKarForm(${idx})">Edit</button>${akb}<button type=button class="danb sm-btn" onclick="devKarHapus(${idx})">Hapus karyawan</button></div>
+  const sw=x.sap===null||x.sap===undefined?"":`<button type=button class="${x.sap?"go":"ghost"} sm-btn kr-b" title="${x.saran?"":"Di luar level saran"}" onclick="devKarSap(${idx},this)">SAP: ${x.sap?"Ya":"Tidak"}</button>`;
+  const akb=a?`${a!=="Disetujui"?`<button type=button class="grnb sm-btn kr-b" onclick="devKarAkun(${idx},'status')">✔ Setujui</button>`:""}<button type=button class="ghost sm-btn kr-b" onclick="devKarAkun(${idx},'resetPin')">Reset PIN</button><button type=button class="danb sm-btn kr-b" onclick="devKarAkun(${idx},'hapus')">Hapus akun</button>`:"";
+  return `<div class="dev-card kr-card" id="kr-c-${idx}">
+   <div><b>${esc(x.nama)}</b> <small>· ${esc(x.nik)}</small><br><small>${esc(x.dept)}${x.divisi?" - "+esc(x.divisi):""}${x.jabatan?" · "+esc(x.jabatan):""}${x.lvl?" · Lvl "+esc(x.lvl):""}${x.status?" · "+esc(x.status):""}</small></div>
+   <div style="display:flex;gap:4px;flex-wrap:wrap">${pill}${sp}</div>
+   <div class="dev-acts kr-acts">${sw}${akb}<button type=button class="ghost sm-btn kr-b" onclick="devKarForm(${idx})">Edit</button><button type=button class="danb sm-btn kr-b" onclick="devKarHapus(${idx})">Hapus</button></div>
   </div>`;
  }).join(""):"<p class=note>Tidak ada karyawan yang cocok dengan filter.</p>")+(all.length>items.length?`<button type=button class="ghost" style="width:100%;margin-top:10px" onclick="DEV_KAR_MAX+=60;devFilterKar()">Tampilkan lebih banyak (${all.length-items.length} lagi)</button>`:"");
  if(DEV_KAR_FLASH){const i=DEV_KAR.findIndex(x=>x.nik===DEV_KAR_FLASH),el=$("#kr-c-"+i);if(el){el.classList.add("flash");el.scrollIntoView({block:"center",behavior:"smooth"})}DEV_KAR_FLASH=""}
@@ -2527,12 +2528,12 @@ async function devKarSimpan(e,idx){
  }catch(err){done();toast("Gagal: "+err.message,"err")}
 }
 async function devKarSap(idx,el){
- const x=DEV_KAR[idx];if(!x)return;const on=el.checked;el.disabled=true;
+ const x=DEV_KAR[idx];if(!x)return;const on=!x.sap;el.disabled=true;
  try{
   const r=await post({action:"devSetSap",token:S.token,nik:x.nik,on});
   if(!r.success)throw new Error(r.message);
   x.sap=!!r.sap;toast(r.message,"ok");
- }catch(e){el.checked=!on;toast("Gagal: "+e.message,"err")}
+ }catch(e){toast("Gagal: "+e.message,"err")}
  el.disabled=false;devFilterKar();
 }
 async function devKarAkun(idx,aksi){
