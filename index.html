@@ -158,6 +158,23 @@ body.dlg-on{overflow:hidden}
 .scan-frame{position:absolute;inset:16%;border:2.5px solid rgba(18,181,166,.9);border-radius:18px;box-shadow:0 0 0 999px rgba(9,24,58,.48);pointer-events:none}
 .scan-frame i{position:absolute;left:8px;right:8px;top:50%;height:2px;background:#12B5A6;box-shadow:0 0 8px #12B5A6;animation:scn 2s ease-in-out infinite}
 @keyframes scn{0%,100%{top:15%}50%{top:85%}}
+
+/* ---- kartu temuan terstruktur + pratinjau foto ---- */
+.pk{gap:0;padding:14px 16px}.pk-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pk-h .ev{font-size:12.5px;color:var(--mut);font-weight:600;margin-left:auto;text-align:right}
+.pk-t{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.45;margin-top:10px}
+.pk-ac{background:#F3F7FD;border:1px solid #D8E3F5;border-radius:10px;padding:9px 12px;margin-top:10px;font-size:14px;line-height:1.5;color:var(--ink)}
+.pk-ac small,.kv small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:12px}.kv>div{min-width:0}.kv>.w{grid-column:1/-1}
+.kv span{display:block;font-size:14px;color:var(--ink);font-weight:600;overflow-wrap:anywhere;line-height:1.4}.kv span.tl{color:var(--red)}
+.pk-up{margin-top:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}.pk-up b{color:var(--ink);font-size:13px}
+.pk-ph{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.pk-th{display:block;width:96px;text-decoration:none}.pk-th img{width:96px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#E2E8F4;display:block}.pk-th span{display:block;font-size:11.5px;font-weight:600;color:var(--blue);margin-top:3px;text-align:center}
+.pk-ac2{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.pk-ac2 .sm-btn{min-height:36px;padding:0 14px}
+@media(max-width:340px){.kv{grid-template-columns:1fr}}
+#lbx{position:fixed;inset:0;z-index:9999;background:rgba(6,12,28,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:12px}#lbx.on{display:flex}
+#lbx img{max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;border-radius:8px;touch-action:pinch-zoom}
+#lbx .lb-cap{color:#fff;font-weight:600;font-size:14px;margin-top:10px;text-align:center}#lbx .lb-cap a{color:#9CC2FF;margin-left:10px;font-weight:600;font-size:13px}
+#lbx button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;line-height:1}
+#lbx .lb-x{top:12px;right:12px}#lbx .lb-p{left:10px;top:50%}#lbx .lb-n{right:10px;top:50%}
 .note{margin-top:14px;color:var(--mut);font-size:13px}.lnk{display:inline-block;margin-top:8px;color:var(--blue);font-weight:600;font-size:13px}
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:13px;color:#2A3A57}
 input,select,textarea{font:inherit;width:100%;min-height:46px;padding:10px 12px;border:1px solid #C5CFE0;border-radius:12px;background:#fff;color:var(--ink);transition:border-color .18s,box-shadow .18s}
@@ -775,7 +792,7 @@ async function temuan(d){
   shell("Temuan departemen",`<small>Departemen Anda di Data Karyawan: ${esc(r.deptSaya||"-")}</small>
 <label style="margin-top:10px">Departemen PIC<select onchange="temuan(this.value)"><option value="">Pilih departemen</option>${K.map(x=>`<option value="${esc(x)}"${x==r.dept?" selected":""}>${esc(x)} (${r.ringkas[x]})</option>`).join("")}</select></label>
 <input id=cari placeholder="Cari ID, lokasi, atau uraian bahaya" oninput=saring() style="margin-top:12px">
-<div id=tm-list>${r.data.length?r.data.map((t,i)=>`<a class="cd ${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":""}" onclick="detail(${i})"><b>${esc(t.risiko||"-")} · ${esc(t.status)}${t.tolak?` <em class=tolak>Ditolak - revisi</em>`:""}</b><span>${esc(t.bahaya)}</span><small>${esc(t.tgl)} · ${esc(t.perusahaan)} · ${esc(t.area)} / ${esc(t.lokasi)}</small><small>Pelapor: ${esc(t.pelapor)} · ID ${esc(t.id)} · Ketuk untuk membuka dan menutup temuan</small></a>`).join(""):"<p class=note>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}</div><p id=tm-empty class=note hidden>Tidak ada temuan yang cocok dengan kata kunci pencarian.</p>`,"Temuan departemen",1);badge(S.tot);
+<div id=tm-list>${r.data.length?r.data.map((t,i)=>`<a class="cd pk ${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":""}" onclick="detail(${i})"><div class=pk-h><span class="ev-pill ${/high/i.test(t.risiko)?"ev-p-Dibatalkan":/med/i.test(t.risiko)?"ev-p-Terjadwal":"ev-p-Selesai"}">${esc(t.risiko||"-")}</span><span class="ev-pill ev-p-Berlangsung">${esc(t.status)}</span>${t.tolak?` <em class=tolak>Ditolak - revisi</em>`:""}<span class=ev>${esc(t.tgl)}</span></div><div class=pk-t>${esc(t.bahaya)}</div><div class=kv><div><small>Lokasi</small><span>${esc(t.area)} / ${esc(t.lokasi)}</span></div><div><small>Perusahaan</small><span>${esc(t.perusahaan)}</span></div><div><small>Pelapor</small><span>${esc(t.pelapor)}</span></div><div><small>ID</small><span>${esc(t.id)}</span></div></div></a>`).join(""):"<p class=note>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}</div><p id=tm-empty class=note hidden>Tidak ada temuan yang cocok dengan kata kunci pencarian.</p>`,"Temuan departemen",1);badge(S.tot);
  }catch(e){$("#m0").innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)}</p>`}
 }
 
@@ -1670,8 +1687,8 @@ function aprAlert(n){
  el.innerHTML=n>0?`<a class=apr-alert onclick="approvalSaya()"><span class=ti style="background:#fff;color:#B26A00">${ic("check")}</span><div><b>${n} temuan menunggu approval Anda</b><small>Anda pelapor temuan ini. Ketuk untuk memeriksa bukti closing dari kontraktor.</small></div></a>`:"";
 }
 function kgAlert(){
- const el=$("#kg-alert");if(!el)return;const L=S.kg||[],O=S.kgo||[],PC=S.kgp||{n:0,telat:0};
- const pcA=PC.n?`<a class="apr-alert kg" onclick="picaMon()" style="margin-top:8px"><span class=ti style="background:#fff;color:#B42318">${ic("clip")}</span><div><b>${PC.n} temuan inspeksi gabungan${PC.telat?` (${PC.telat} terlambat)`:""}</b><small>Menunggu tindak lanjut. Ketuk untuk membuka Monitoring PICA.</small></div></a>`:"";
+ const el=$("#kg-alert");if(!el)return;const L=S.kg||[],O=S.kgo||[],PC=S.kgp||{n:0,telat:0,me:0,meTelat:0};
+ const pcA=(PC.me||PC.n)?`<a class="apr-alert kg" onclick="picaMon()" style="margin-top:8px"><span class=ti style="background:#fff;color:#B42318">${ic("clip")}</span><div>${PC.me?`<b>${PC.me} temuan inspeksi gabungan atas nama Anda${PC.meTelat?` (${PC.meTelat} terlambat)`:""}</b><small>Anda tercatat sebagai PIC. Ketuk untuk membuka Monitoring PICA.</small>`:""}${PC.n>PC.me||(!PC.me&&PC.n)?`<b${PC.me?` style="font-weight:600;font-size:13px;margin-top:6px;display:block"`:""}>${PC.n} temuan ${HSE()?"terlambat ":"departemen "}inspeksi gabungan${PC.telat?` (${PC.telat} terlambat)`:""}</b>${PC.me?"":"<small>Menunggu tindak lanjut. Ketuk untuk membuka Monitoring PICA.</small>"}`:""}</div></a>`:"";
  const ob=O.length?`<a class="apr-alert kg" onclick="obsForm(${esc(JSON.stringify(O[0]))})" style="margin-top:8px"><span class=ti style="background:#fff;color:#1D4ED8">${ic("eye")}</span><div><b>${O.length} observasi belum diisi</b><small>${esc(O[0].judul)} · ${esc(O[0].mulai.slice(5,10).split("-").reverse().join("/"))}. Ketuk untuk mengisi laporan observasi Anda.</small>${O.length>1?`<small>dan ${O.length-1} lainnya</small>`:""}</div></a>`:"";
  if(!L.length){el.innerHTML=ob+pcA;return}
  const w=x=>x.mulai.slice(5,10).split("-").reverse().join("/")+" "+x.mulai.slice(11,16);
@@ -1796,6 +1813,38 @@ function picaFiltered(){
   return true;
  });
 }
+
+/* ---- pratinjau foto di dalam aplikasi (tanpa pindah tab / unduh) ---- */
+const IMGRE=/googleusercontent\.com|drive\.google\.com\/(uc|thumbnail)|^data:image|\.(jpe?g|png|webp|gif)(\?|$)/i;
+let LB={l:[],i:0};
+function lbEl(){
+ let e=document.getElementById("lbx");if(e)return e;
+ e=document.createElement("div");e.id="lbx";
+ e.innerHTML='<button class=lb-x aria-label="Tutup">×</button><button class=lb-p aria-label="Sebelumnya">‹</button><button class=lb-n aria-label="Berikutnya">›</button><img alt=""><div class=lb-cap></div>';
+ e.addEventListener("click",ev=>{if(ev.target===e||ev.target.classList.contains("lb-x"))lbTutup();else if(ev.target.classList.contains("lb-p"))lbGo(-1);else if(ev.target.classList.contains("lb-n"))lbGo(1)});
+ let x0=null;e.addEventListener("touchstart",ev=>{x0=ev.touches[0].clientX},{passive:true});
+ e.addEventListener("touchend",ev=>{if(x0==null)return;const d=ev.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>60)lbGo(d<0?1:-1)},{passive:true});
+ e.querySelector("img").addEventListener("error",()=>{const c=e.querySelector(".lb-cap");c.innerHTML="Foto tidak dapat ditampilkan. <a target=_blank rel=noopener href=\""+esc(LB.l[LB.i].u)+"\">Buka di tab baru</a>"});
+ document.body.appendChild(e);return e;
+}
+function lbTampil(){
+ const e=lbEl(),it=LB.l[LB.i];e.classList.add("on");
+ const im=e.querySelector("img");im.src=it.u;
+ e.querySelector(".lb-cap").innerHTML=esc(it.c||"Foto")+(LB.l.length>1?" · "+(LB.i+1)+"/"+LB.l.length:"")+" <a target=_blank rel=noopener href=\""+esc(it.u)+"\">Buka di tab baru</a>";
+ e.querySelector(".lb-p").style.display=e.querySelector(".lb-n").style.display=LB.l.length>1?"":"none";
+}
+function lbGo(d){LB.i=(LB.i+d+LB.l.length)%LB.l.length;lbTampil()}
+function lbTutup(){const e=document.getElementById("lbx");if(e){e.classList.remove("on");e.querySelector("img").removeAttribute("src")}}
+document.addEventListener("keydown",e=>{const o=document.getElementById("lbx");if(!o||!o.classList.contains("on"))return;if(e.key==="Escape")lbTutup();else if(e.key==="ArrowLeft")lbGo(-1);else if(e.key==="ArrowRight")lbGo(1)});
+document.addEventListener("click",e=>{
+ const a=e.target.closest&&e.target.closest("a[href]");if(!a)return;
+ const u=a.getAttribute("href")||"";if(!IMGRE.test(u))return;
+ e.preventDefault();
+ const box=a.closest(".cd,.fcard,.pk")||document.body;
+ const as=[...box.querySelectorAll("a[href]")].filter(x=>IMGRE.test(x.getAttribute("href")||""));
+ LB={l:as.map(x=>({u:x.getAttribute("href"),c:x.dataset.cap||x.textContent.trim()||"Foto"})),i:Math.max(0,as.indexOf(a))};
+ lbTampil();
+},true);
 function picaRender(){
  const L=picaFiltered(),n=s=>L.filter(x=>x.s===s).length,tl=L.filter(x=>x.telat).length,pct=L.length?Math.round(n("Closed")*100/L.length):0;
  const sum=$("#pica-sum");if(sum)sum.innerHTML=`<div class=fcard style="margin-top:12px"><div class=cap-head><div><small>Tingkat penyelesaian</small><div class=big>${pct}%</div></div><small>${n("Closed")} dari ${L.length} temuan sudah Closed</small></div><div class=pb><i style="width:${pct}%;background:var(--grn)"></i></div><div class=st-tiles><div class=st-tile><b>${L.length}</b><span>Total</span></div><div class=st-tile><b style="color:var(--amb)">${n("Open")}</b><span>Open</span></div><div class=st-tile><b style="color:var(--blue)">${n("Progress")}</b><span>Progress</span></div><div class=st-tile><b style="color:var(--grn)">${n("Closed")}</b><span>Closed</span></div><div class=st-tile><b style="color:var(--red)">${tl}</b><span>Terlambat</span></div></div></div>`;
@@ -1803,14 +1852,15 @@ function picaRender(){
  const box=$("#pica-list");if(!box)return;
  box.innerHTML=L.length?L.map(x=>{
   const i=PICA.indexOf(x);
-  return `<div class="cd ${x.telat?"h":x.s=="Progress"?"b":x.s=="Open"?"m":""}" id=pk-${i}>
-  <div><span class="ev-pill ${PICA_PILL[x.s]||""}">${esc(x.s)}</span>${x.telat?`<span class="ev-pill ev-p-Dibatalkan">Terlambat ${x.telat} hari</span>`:""}<b>${esc(x.evJudul)}</b></div>
-  <span>${esc(x.d)}</span>
-  <small>Tindakan: ${esc(x.t||"-")}</small>
-  <small>PIC: ${esc(x.p||"-")}${x.dp?" · "+esc(x.dp):""} · Lokasi: ${esc(x.l||"-")}</small>
-  <small>Kegiatan ${esc(x.evTgl?fmtTglIndo(x.evTgl):"-")} · Rencana: ${esc(x.tr?fmtTglIndo(x.tr):"-")}${x.ta?" · Aktual: "+esc(fmtTglIndo(x.ta)):""}</small>
-  ${x.tu?`<small>Update terakhir: ${esc(x.tu)} oleh ${esc(x.oleh)}${x.cat?" · "+esc(x.cat):""}</small>`:""}
-  <div style="display:flex;gap:14px;flex-wrap:wrap">${x.foto?`<a class=lnk style="margin:0" href="${esc(x.foto)}" target=_blank rel=noopener>Foto temuan</a>`:""}${x.fp?`<a class=lnk style="margin:0" href="${esc(x.fp)}" target=_blank rel=noopener>Bukti perbaikan</a>`:""}${x.bisa&&(x.s!=="Closed"||PICA_HSE)?`<a class=lnk style="margin:0" onclick="picaEdit(${i})">Update status</a>`:""}</div>
+  const th=(u,c)=>u?`<a class=pk-th href="${esc(u)}" data-cap="${c}"><img src="${esc(u)}" alt="${c}" loading=lazy><span>${c}</span></a>`:"";
+  return `<div class="cd pk ${x.telat?"h":x.s=="Progress"?"b":x.s=="Open"?"m":""}" id=pk-${i}>
+  <div class=pk-h><span class="ev-pill ${PICA_PILL[x.s]||""}">${esc(x.s)}</span>${x.telat?`<span class="ev-pill ev-p-Dibatalkan">Terlambat ${x.telat} hari</span>`:""}<span class=ev>${esc(x.evJudul)}${x.evTgl?" · "+esc(fmtTglIndo(x.evTgl)):""}</span></div>
+  <div class=pk-t>${esc(x.d)}</div>
+  <div class=pk-ac><small>Tindakan perbaikan</small>${esc(x.t||"-")}</div>
+  <div class=kv><div><small>PIC</small><span>${esc(x.p||"-")}</span></div><div><small>Departemen</small><span>${esc(x.dp||"-")}</span></div><div class=w><small>Lokasi</small><span>${esc(x.l||"-")}</span></div><div><small>Rencana selesai</small><span class="${x.telat?"tl":""}">${esc(x.tr?fmtTglIndo(x.tr):"-")}</span></div><div><small>Aktual selesai</small><span>${esc(x.ta?fmtTglIndo(x.ta):"-")}</span></div></div>
+  ${x.tu?`<div class=pk-up>Update terakhir: <b>${esc(x.tu)}</b> oleh ${esc(x.oleh)}${x.cat?" · "+esc(x.cat):""}</div>`:""}
+  ${x.foto||x.fp?`<div class=pk-ph>${th(x.foto,"Foto temuan")}${th(x.fp,"Bukti perbaikan")}</div>`:""}
+  ${x.bisa&&(x.s!=="Closed"||PICA_HSE)?`<div class=pk-ac2><button type=button class="go sm-btn" onclick="picaEdit(${i})">Update status</button></div>`:""}
   <div id=pk-f-${i}></div></div>`;
  }).join(""):"<p class=note style=margin-top:12px>Tidak ada temuan yang sesuai dengan filter.</p>";
 }
