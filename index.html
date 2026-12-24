@@ -1670,26 +1670,28 @@ function aprAlert(n){
  el.innerHTML=n>0?`<a class=apr-alert onclick="approvalSaya()"><span class=ti style="background:#fff;color:#B26A00">${ic("check")}</span><div><b>${n} temuan menunggu approval Anda</b><small>Anda pelapor temuan ini. Ketuk untuk memeriksa bukti closing dari kontraktor.</small></div></a>`:"";
 }
 function kgAlert(){
- const el=$("#kg-alert");if(!el)return;const L=S.kg||[],O=S.kgo||[];
+ const el=$("#kg-alert");if(!el)return;const L=S.kg||[],O=S.kgo||[],PC=S.kgp||{n:0,telat:0};
+ const pcA=PC.n?`<a class="apr-alert kg" onclick="picaMon()" style="margin-top:8px"><span class=ti style="background:#fff;color:#B42318">${ic("clip")}</span><div><b>${PC.n} temuan inspeksi gabungan${PC.telat?` (${PC.telat} terlambat)`:""}</b><small>Menunggu tindak lanjut. Ketuk untuk membuka Monitoring PICA.</small></div></a>`:"";
  const ob=O.length?`<a class="apr-alert kg" onclick="obsForm(${esc(JSON.stringify(O[0]))})" style="margin-top:8px"><span class=ti style="background:#fff;color:#1D4ED8">${ic("eye")}</span><div><b>${O.length} observasi belum diisi</b><small>${esc(O[0].judul)} · ${esc(O[0].mulai.slice(5,10).split("-").reverse().join("/"))}. Ketuk untuk mengisi laporan observasi Anda.</small>${O.length>1?`<small>dan ${O.length-1} lainnya</small>`:""}</div></a>`:"";
- if(!L.length){el.innerHTML=ob;return}
+ if(!L.length){el.innerHTML=ob+pcA;return}
  const w=x=>x.mulai.slice(5,10).split("-").reverse().join("/")+" "+x.mulai.slice(11,16);
  const baris=L.slice(0,3).map(x=>`<small style="display:block">${x.tipe==="st"?"Safety talk":"Inspeksi gabungan"} · ${esc(x.judul)} · ${w(x)}${x.status==="Berlangsung"?" · <b>sedang berlangsung</b>":""}</small>`).join("");
- el.innerHTML=`<a class="apr-alert kg" onclick="kgBuka()"><span class=ti style="background:#fff;color:#0B6B5F">${ic("qr")}</span><div><b>${L.length} kegiatan QR${L.some(x=>x.status==="Berlangsung")?" berlangsung":" terjadwal"}</b>${baris}${L.length>3?`<small>dan ${L.length-3} lainnya</small>`:""}</div></a>`+ob;
+ el.innerHTML=`<a class="apr-alert kg" onclick="kgBuka()"><span class=ti style="background:#fff;color:#0B6B5F">${ic("qr")}</span><div><b>${L.length} kegiatan QR${L.some(x=>x.status==="Berlangsung")?" berlangsung":" terjadwal"}</b>${baris}${L.length>3?`<small>dan ${L.length-3} lainnya</small>`:""}</div></a>`+ob+pcA;
 }
 function kgBuka(){const L=S.kg||[],t=new Set(L.map(x=>x.tipe));if(t.size===1)(L[0].tipe==="st"?stQr:gabungan)();else kegiatan()}
 async function kgPoll(force){
  if(!force&&Date.now()-(S.kgt||0)<15e3){kgAlert();return}
  try{
   const r=await post({action:"sahabatKegiatanAktif",token:S.token},{quiet:true});
-  if(r.success){S.kg=r.data||[];S.kgo=r.obs||[];S.kgt=Date.now();save();kgAlert()}
+  if(r.success){S.kg=r.data||[];S.kgo=r.obs||[];S.kgp=r.pica||{n:0,telat:0};S.kgt=Date.now();save();kgAlert()}
  }catch(e){kgAlert()}
 }
 function dvAlert(){
  const el=$("#dv-alert");if(!el)return;const D=S.dv||{},tot=(D.akun||0)+(D.bnd||0);
  if(!DEV()||!tot){el.innerHTML="";return}
  const b=[D.akun?D.akun+" permohonan akun":"",D.bnd?D.bnd+" banding temuan":""].filter(Boolean).join(" · ");
- el.innerHTML=`<a class=apr-alert onclick="bukaDev()"><span class=ti style="background:#fff;color:#B26A00">${ic("dev")}</span><div><b>Perlu ditinjau (Developer)</b><small>${b}</small></div></a>`;
+ const tuju=D.akun&&!D.bnd?"'akun'":D.bnd&&!D.akun?"'bnd'":"";
+ el.innerHTML=`<a class=apr-alert onclick="bukaDev(${tuju})"><span class=ti style="background:#fff;color:#B26A00">${ic("dev")}</span><div><b>Perlu ditinjau (Developer)</b><small>${b}</small></div></a>`;
 }
 async function devPoll(force){
  if(!DEV())return;
