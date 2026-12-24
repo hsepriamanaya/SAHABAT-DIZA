@@ -1854,17 +1854,16 @@ async function picaExport(){
 }
 
 // ==================== MODE DEVELOPER (KHUSUS NIK 002.24.01287) ====================
-let DEV_TAB="akun",DEV_PICS=[],DEV_ANTREAN=[],DEV_APR_Q=[],DEV_AKUN=[],DEV_AKUN_FLASH=-1;
+let DEV_KAR_FL0="",DEV_TAB="kar",DEV_PICS=[],DEV_ANTREAN=[],DEV_APR_Q=[],DEV_AKUN=[],DEV_AKUN_FLASH=-1;
 function bukaDev(tab){
  if(!DEV())return menu();
+ if(tab==="akun"){DEV_KAR_FL0="tunggu";tab="kar"}else if(tab==="sap")tab="link";
  if(!tab){
   const D=S.dv||{},T=(i,t,sub,k,n)=>`<a class="tile cp${n>0?" has":""}" onclick="bukaDev('${k}')"><span class=ti>${ic(i)}</span><div><b>${t}</b><small>${sub}</small></div>${n>0?`<i class="tb tb3">${n}</i>`:""}</a>`;
   devPoll(true);
   return shell("Mode Developer",`<h3 class=sec style="margin-top:0">Pengaturan sistem</h3><div class="tiles cp">
-  ${T("users","Akun Pengawas","Setujui, email, PIN","akun",D.akun)}
-  ${T("clip","Data Karyawan","Tambah, ubah, impor dari HR","kar")}
+  ${T("clip","Data Karyawan","Karyawan, akun pengawas, Portal SAP","kar",D.akun)}
   ${T("list","Rapikan departemen","Samakan nama lama dengan nama baku","dept")}
-  ${T("chart","Pengawas Portal SAP","Tambah NIK pengawas wajib SAP","sap")}
   ${T("check","Keterkaitan data","Karyawan, akun, dan Portal SAP","link")}
   ${T("mail","Pengaturan email","Pilih jenis email yang dikirim","emset")}
   ${T("dev","Akun developer","Tambah atau cabut akses developer","devs")}
@@ -2451,11 +2450,12 @@ async function devRenderKar(soft){
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
     <input id=kar-q style="flex:2 1 200px;min-height:40px;padding:0 12px" placeholder="Cari nama, NIK, departemen, jabatan..." oninput="DEV_KAR_MAX=60;devFilterKar()">
     <select id=kar-dp style="flex:1 1 150px;min-height:40px;padding:0 10px" onchange="DEV_KAR_MAX=60;devFilterKar()"><option value="">Semua departemen</option>${dps.map(d=>`<option>${esc(d)}</option>`).join("")}</select>
-    <select id=kar-fl style="flex:1 1 150px;min-height:40px;padding:0 10px" onchange="DEV_KAR_MAX=60;devFilterKar()"><option value="">Semua status</option><option value="noakun">Belum punya akun</option><option value="tunggu">Akun menunggu konfirmasi</option><option value="saran">Disarankan masuk Portal SAP</option><option value="sap">Sudah di Portal SAP</option></select>
+    <select id=kar-fl style="flex:1 1 150px;min-height:40px;padding:0 10px" onchange="DEV_KAR_MAX=60;devFilterKar()" data-v="${DEV_KAR_FL0}"><option value="">Semua status</option><option value="noakun">Belum punya akun</option><option value="tunggu">Akun menunggu konfirmasi</option><option value="saran">Disarankan masuk Portal SAP</option><option value="sap">Sudah di Portal SAP</option></select>
    </div>
    <details style="margin-top:6px"><summary style="font-size:12.5px;color:var(--mut);cursor:pointer">Aturan saran Portal SAP</summary><p class=note style="margin:6px 0 0">Disarankan untuk No Lvl ${r.lvlMin} sampai ${r.lvlMax} (Staff sampai Asisten Manager). Keputusan akhir di HSE lewat tombol SAP di tiap baris; karyawan di luar level tetap bisa diatur manual.</p></details>
    <div id=kar-list></div>
   </div>`;
+  if(DEV_KAR_FL0&&$("#kar-fl"))$("#kar-fl").value=DEV_KAR_FL0;DEV_KAR_FL0="";
   devKarSum();devFilterKar();
  }catch(e){B.classList.remove("busy");B.innerHTML=`<p class=note>Gagal memuat data karyawan: ${esc(e.message)}</p>`}
 }
@@ -2477,7 +2477,7 @@ function devFilterKar(){
   const a=x.akun,pill=a==="Disetujui"?`<span class="ev-pill ev-p-Selesai">Akun aktif</span>`:a?`<span class="ev-pill ev-p-Terjadwal">Akun: ${esc(a)}</span>`:`<span class="ev-pill ev-p-Dibatalkan" style="background:#EEF1F6;color:var(--mut)">Belum punya akun</span>`;
   const sp=x.sap===true?`<span class="ev-pill ev-p-Selesai">Portal SAP</span>`:x.sap===false?(x.saran?`<span class="ev-pill" style="background:#FFF4E5;color:#B54708">Disarankan masuk Portal SAP</span>`:`<span class="ev-pill" style="background:#EEF1F6;color:var(--mut)">Tidak di Portal SAP</span>`):"";
   const sw=x.sap===null||x.sap===undefined?"":`<button type=button class="${x.sap?"go":"ghost"} sm-btn kr-b" title="${x.saran?"":"Di luar level saran"}" onclick="devKarSap(${idx},this)">SAP: ${x.sap?"Ya":"Tidak"}</button>`;
-  const akb=a?`${a!=="Disetujui"?`<button type=button class="grnb sm-btn kr-b" onclick="devKarAkun(${idx},'status')">✔ Setujui</button>`:""}<button type=button class="ghost sm-btn kr-b" onclick="devKarAkun(${idx},'resetPin')">Reset PIN</button><button type=button class="danb sm-btn kr-b" onclick="devKarAkun(${idx},'hapus')">Hapus akun</button>`:"";
+  const akb=a?`${a!=="Disetujui"?`<button type=button class="grnb sm-btn kr-b" onclick="devKarAkun(${idx},'status')">✔ Setujui</button>`:""}<button type=button class="ghost sm-btn kr-b" onclick="devKarAkun(${idx},'resetPin')">Reset PIN</button><button type=button class="ghost sm-btn kr-b" onclick="devKarAkun(${idx},'email')">${x.email?"Ubah email":"Isi email"}</button><button type=button class="ghost sm-btn kr-b" onclick="devKarAkun(${idx},'approval')">Approval: ${x.apr===false?"Tidak":"Ya"}</button><button type=button class="danb sm-btn kr-b" onclick="devKarAkun(${idx},'hapus')">Hapus akun</button>`:"";
   return `<div class="dev-card kr-card" id="kr-c-${idx}">
    <div><b>${esc(x.nama)}</b> <small>· ${esc(x.nik)}</small><br><small>${esc(x.dept)}${x.divisi?" - "+esc(x.divisi):""}${x.jabatan?" · "+esc(x.jabatan):""}${x.lvl?" · Lvl "+esc(x.lvl):""}${x.status?" · "+esc(x.status):""}</small></div>
    <div style="display:flex;gap:4px;flex-wrap:wrap">${pill}${sp}</div>
@@ -2537,18 +2537,22 @@ async function devKarSap(idx,el){
  el.disabled=false;devFilterKar();
 }
 async function devKarAkun(idx,aksi){
- const x=DEV_KAR[idx];if(!x||!x.akun)return;let pinBaru="";
- if(aksi==="resetPin"){
+ const x=DEV_KAR[idx];if(!x||!x.akun)return;let pinBaru="",emailBaru="";
+ if(aksi==="email"){
+  const v=await askText(x.nama+" ("+x.nik+"). Kosongkan untuk menghapus email.",{judul:"Email akun",label:"Alamat email",nilai:x.email||"",mode:"email",ok:"Simpan"});
+  if(v===null)return;emailBaru=v.trim();
+ }else if(aksi==="resetPin"){
   pinBaru=await askText(x.nama+" ("+x.nik+")",{judul:"Atur PIN baru",label:"PIN baru (4-6 angka)",mode:"numeric",maks:6,min:4,minPesan:"PIN harus 4-6 angka.",ok:"Simpan PIN"});
   if(!pinBaru)return;
  }else if(aksi==="hapus"){
   if(!await ask("Akun SAHABAT "+x.nama+" ("+x.nik+") dihapus permanen. Data karyawan dan status Portal SAP tidak ikut terhapus.",{judul:"Hapus akun?",ok:"Hapus akun",bahaya:1}))return;
  }
- const done=busy($("#kr-c-"+idx),aksi==="status"?"Menyetujui...":aksi==="hapus"?"Menghapus...":"Mereset PIN...");
+ const done=busy($("#kr-c-"+idx),aksi==="status"?"Menyetujui...":aksi==="hapus"?"Menghapus...":aksi==="email"?"Menyimpan email...":aksi==="approval"?"Menyimpan...":"Mereset PIN...");
  try{
-  const r=await post({action:"devUpdateAkun",token:S.token,nik:x.nik,aksi,status:"Disetujui",pinBaru});
+  const r=await post({action:"devUpdateAkun",token:S.token,nik:x.nik,aksi,status:"Disetujui",pinBaru,email:emailBaru,notif:x.notif!==false,terima:x.apr===false});
   if(!r.success)throw new Error(r.message);
   toast(r.message,"ok");
+  if(aksi==="email"){x.email=r.email;x.notif=r.notif}else if(aksi==="approval")x.apr=r.apr;
   if(r.hapus)x.akun="";else if(r.status)x.akun=r.status;
   DEV_KAR_FLASH=x.nik;devFilterKar();
  }catch(e){done();toast("Gagal: "+e.message,"err")}
