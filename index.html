@@ -1866,13 +1866,14 @@ function bukaDev(tab){
   ${T("chart","Pengawas Portal SAP","Tambah NIK pengawas wajib SAP","sap")}
   ${T("check","Keterkaitan data","Karyawan, akun, dan Portal SAP","link")}
   ${T("mail","Pengaturan email","Pilih jenis email yang dikirim","emset")}
+  ${T("dev","Akun developer","Tambah atau cabut akses developer","devs")}
   ${T("check","Approval temuan","Aturan & antrean closing","apr")}
   ${T("alert","Banding temuan","Keputusan banding closing","bnd",D.bnd)}
   ${T("mail","Email PIC & Log","Email departemen dan antrean","pic")}
   </div>`,"Mode Developer",1);
  }
  DEV_TAB=tab;
- const J={akun:"Akun Pengawas",kar:"Data Karyawan",sap:"Pengawas Portal SAP",link:"Keterkaitan data",emset:"Pengaturan email",dept:"Rapikan departemen",apr:"Approval temuan",bnd:"Banding temuan",pic:"Email PIC & Log"}[tab]||"Mode Developer";
+ const J={akun:"Akun Pengawas",kar:"Data Karyawan",sap:"Pengawas Portal SAP",link:"Keterkaitan data",emset:"Pengaturan email",devs:"Akun developer",dept:"Rapikan departemen",apr:"Approval temuan",bnd:"Banding temuan",pic:"Email PIC & Log"}[tab]||"Mode Developer";
  shell(J,`<div id=dev-body>${skelList(4)}</div>`,"Mode Developer","bukaDev()");
  if(DEV_TAB=="pic")devRenderPic();
  else if(DEV_TAB=="apr"||DEV_TAB=="bnd")devRenderApr();
@@ -1880,8 +1881,32 @@ function bukaDev(tab){
  else if(DEV_TAB=="sap")devRenderSap();
  else if(DEV_TAB=="link")devRenderLink();
  else if(DEV_TAB=="emset")devRenderEmSet();
+ else if(DEV_TAB=="devs")devRenderDevs();
  else if(DEV_TAB=="dept")devRenderDept();
  else devRenderAkun();
+}
+
+// --- AKUN DEVELOPER ---
+async function devRenderDevs(){
+ const B=$("#dev-body");if(!B)return;
+ try{
+  const r=await post({action:"devDevDaftar",token:S.token});
+  if(!r.success)throw new Error(r.message);
+  B.innerHTML=`<div class=fcard><b>Akun developer (${r.data.length})</b><br><small>Developer memiliki akses penuh Mode Developer. Developer permanen ada di kode dan tidak bisa dihapus dari sini. Developer baru harus ada di Data Karyawan, dan menu Mode Developer muncul setelah ia keluar lalu masuk lagi.</small>
+  <form class=tm style="margin-top:12px" onsubmit="devDevTambah(event)"><div class=grid><label>NIK karyawan<input id=dv-nik required inputmode=numeric placeholder="002.24.01287"></label></div><div class=dev-acts><button class="go sm-btn">+ Tambah developer</button></div></form>
+  <div style="margin-top:10px">${r.data.map(x=>`<div class="dev-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama||"(nama tidak ditemukan)")}</b><br><small>NIK: ${esc(x.nik)}${x.permanen?" · Permanen":x.oleh?" · Ditambahkan oleh "+esc(x.oleh):""}${x.waktu?" · "+esc(x.waktu):""}</small></div>${x.permanen||x.nik.replace(/\D/g,"")===S.profil.nik.replace(/\D/g,"")?`<span class=ev-pill style="background:#EEF1F6;color:var(--mut)">${x.permanen?"Permanen":"Anda"}</span>`:`<button type=button class="danb sm-btn" onclick="devDevHapus('${esc(x.nik)}','${esc(x.nama)}')">Cabut</button>`}</div></div>`).join("")}</div></div>`;
+ }catch(e){B.innerHTML=`<p class=note>Gagal memuat daftar developer: ${esc(e.message)}</p>`}
+}
+async function devDevTambah(e){
+ e.preventDefault();const done=btnLoad(e.target.querySelector("button.go"),"Menambah...");
+ try{const r=await post({action:"devDevTambah",token:S.token,nik:$("#dv-nik").value});done();
+  if(!r.success){toast(r.message,"err");return}toast(r.message,"ok");devRenderDevs()}
+ catch(err){done();toast("Gagal: "+err.message,"err")}
+}
+async function devDevHapus(nik,nama){
+ if(!await ask(nama+" ("+nik+") tidak lagi memiliki akses Mode Developer.",{judul:"Cabut akses developer?",ok:"Cabut",bahaya:1}))return;
+ try{const r=await post({action:"devDevHapus",token:S.token,nik});if(!r.success)throw new Error(r.message);toast(r.message,"ok");devRenderDevs()}
+ catch(err){toast("Gagal: "+err.message,"err")}
 }
 
 // --- PENGATURAN EMAIL ---
@@ -1951,7 +1976,7 @@ function devLinkList(){
  const bk=it.filter(x=>!x.sap);
  $("#lk-act").innerHTML=bk.length?`<div class=dev-acts style="margin-top:10px"><button type=button class="go sm-btn" onclick="devLinkSapBanyak()">+ Tambahkan ${Math.min(bk.length,100)} karyawan yang tampil ke Portal SAP</button></div>`:"";
  const bdg=(t,ok)=>`<span class=ev-pill style="${ok?"background:#E7F6EC;color:#067647":"background:#FEF3F2;color:#B42318"}">${t}</span>`;
- box.innerHTML=it.length?it.slice(0,200).map(x=>`<div class="dev-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)}${x.dept?" · "+esc(x.dept):""}${x.jabatan?" · "+esc(x.jabatan):""}</small><div style="margin-top:6px">${bdg(x.akun?"Akun: "+esc(x.akun):"Belum punya akun",!!x.akun)}${bdg(x.sap?"Portal SAP":"Belum di Portal SAP",x.sap)}</div></div>${x.sap?"":`<button type=button class="ghost sm-btn" onclick="devLinkSap('${esc(x.nik)}')">+ Portal SAP</button>`}</div></div>`).join("")+(it.length>200?`<p class=note>Menampilkan 200 pertama dari ${it.length}. Gunakan pencarian untuk mempersempit.</p>`:""):"<p class=note>Tidak ada data yang cocok.</p>";
+ box.innerHTML=it.length?it.slice(0,200).map(x=>`<div class="dev-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)}${x.dept?" · "+esc(x.dept)+(x.divisi?" - "+esc(x.divisi):""):""}${x.jabatan?" · "+esc(x.jabatan):""}</small><div style="margin-top:6px">${bdg(x.akun?"Akun: "+esc(x.akun):"Belum punya akun",!!x.akun)}${bdg(x.sap?"Portal SAP":"Belum di Portal SAP",x.sap)}</div></div>${x.sap?"":`<button type=button class="ghost sm-btn" onclick="devLinkSap('${esc(x.nik)}')">+ Portal SAP</button>`}</div></div>`).join("")+(it.length>200?`<p class=note>Menampilkan 200 pertama dari ${it.length}. Gunakan pencarian untuk mempersempit.</p>`:""):"<p class=note>Tidak ada data yang cocok.</p>";
 }
 async function devLinkSap(niks){
  try{
@@ -2443,14 +2468,14 @@ function devFilterKar(){
  box.innerHTML=(items.length?items.map(({x,idx})=>{
   const a=x.akun,pill=a==="Disetujui"?`<span class="ev-pill ev-p-Selesai">Akun aktif</span>`:a?`<span class="ev-pill ev-p-Terjadwal">Akun: ${esc(a)}</span>`:`<span class="ev-pill ev-p-Dibatalkan" style="background:#EEF1F6;color:var(--mut)">Belum punya akun</span>`;
   return `<div class="dev-card" id="kr-c-${idx}">
-   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)}${x.jabatan?" · "+esc(x.jabatan):""}${x.status?" · "+esc(x.status):""}${x.grup?" · "+esc(x.grup):""}${x.lvl?" · Lvl "+esc(x.lvl):""}</small></div>${pill}</div>
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)}${x.divisi?" - "+esc(x.divisi):""}${x.jabatan?" · "+esc(x.jabatan):""}${x.status?" · "+esc(x.status):""}${x.grup?" · "+esc(x.grup):""}${x.lvl?" · Lvl "+esc(x.lvl):""}</small></div>${pill}</div>
    <div class=dev-acts><button type=button class="ghost sm-btn" onclick="devKarForm(${idx})">Edit</button><button type=button class="danb sm-btn" onclick="devKarHapus(${idx})">Hapus</button></div>
   </div>`;
  }).join(""):"<p class=note>Tidak ada karyawan yang cocok dengan filter.</p>")+(all.length>items.length?`<button type=button class="ghost" style="width:100%;margin-top:10px" onclick="DEV_KAR_MAX+=60;devFilterKar()">Tampilkan lebih banyak (${all.length-items.length} lagi)</button>`:"");
  if(DEV_KAR_FLASH){const i=DEV_KAR.findIndex(x=>x.nik===DEV_KAR_FLASH),el=$("#kr-c-"+i);if(el){el.classList.add("flash");el.scrollIntoView({block:"center",behavior:"smooth"})}DEV_KAR_FLASH=""}
 }
 function devKarForm(idx){
- const x=idx>=0?DEV_KAR[idx]:{nik:"",nama:"",status:"",grup:"",lvl:"",dept:"",jabatan:""},dps=[...new Set([...(S.masters?.dept||[]),...DEV_KAR.map(k=>k.dept)].filter(Boolean))].sort();
+ const x=idx>=0?DEV_KAR[idx]:{nik:"",nama:"",status:"",grup:"",lvl:"",dept:"",jabatan:"",divisi:""},dps=[...new Set([...(S.masters?.dept||[]),...DEV_KAR.map(k=>k.dept)].filter(Boolean))].sort();
  $("#kar-form").innerHTML=`<form class=tm style="margin-top:12px" onsubmit="devKarSimpan(event,${idx})">
   <b>${idx>=0?"Edit data karyawan":"Tambah karyawan baru"}</b>
   <div class=grid>
@@ -2459,7 +2484,8 @@ function devKarForm(idx){
    <label>Status<input id=kr-st list=dl-kst value="${esc(x.status)}" placeholder="Permanent / Contractual / Harian"></label>
    <label>Position group<input id=kr-grup list=dl-kgr value="${esc(x.grup)}" placeholder="Pilih atau ketik"></label>
    <label>No level<input id=kr-lvl inputmode=numeric value="${esc(x.lvl)}" placeholder="1 - 8"></label>
-   <label>Departemen<input id=kr-dept required list=dl-kdept value="${esc(x.dept)}" placeholder="Pilih atau ketik departemen"></label>
+   <label>Departemen<input id=kr-dept required list=dl-kdept value="${esc(x.dept)}" placeholder="Pilih atau ketik departemen" oninput="devKarDiv()"></label>
+   <label id=kr-divw hidden>Divisi<select id=kr-div data-v="${esc(x.divisi||"")}"></select></label>
    <label>Job title (jabatan)<input id=kr-jab value="${esc(x.jabatan)}"></label>
   </div>
   <datalist id=dl-kdept>${dps.map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
@@ -2468,15 +2494,22 @@ function devKarForm(idx){
   ${idx>=0?`<small>NIK tidak dapat diubah karena terhubung ke akun SAHABAT. Untuk salah NIK, hapus lalu tambahkan ulang.</small>`:""}
   <div class=dev-acts><button class="go sm-btn">Simpan</button><button type=button class="ghost sm-btn" onclick="$('#kar-form').innerHTML=''">Batal</button></div>
  </form>`;
- $("#kr-nama").focus();
+ devKarDiv();$("#kr-nama").focus();
+}
+// Divisi mengikuti departemen yang dipilih (struktur resmi); dikosongkan bila departemen tidak punya divisi
+function devKarDiv(){
+ const w=$("#kr-divw"),s=$("#kr-div");if(!w||!s)return;
+ const dv=$("#kr-dept").value.trim().toUpperCase(),x=picTree().find(y=>y[0].toUpperCase()===dv),L=x?x[1]:[],lama=s.value||s.dataset.v||"";
+ s.innerHTML=`<option value="">(tanpa divisi)</option>`+L.map(d=>`<option${d===lama?" selected":""}>${esc(d)}</option>`).join("");
+ w.hidden=!L.length;if(!L.length)s.value="";
 }
 async function devKarSimpan(e,idx){
  e.preventDefault();const tambah=idx<0,done=btnLoad(e.target.querySelector("button.go"),"Menyimpan...");
  try{
-  const r=await post({action:"devSaveKaryawan",token:S.token,mode:tambah?"tambah":"ubah",nik:$("#kr-nik").value,nama:$("#kr-nama").value,status:$("#kr-st").value,grup:$("#kr-grup").value,lvl:$("#kr-lvl").value,dept:$("#kr-dept").value,jabatan:$("#kr-jab").value});
+  const r=await post({action:"devSaveKaryawan",token:S.token,mode:tambah?"tambah":"ubah",nik:$("#kr-nik").value,nama:$("#kr-nama").value,status:$("#kr-st").value,grup:$("#kr-grup").value,lvl:$("#kr-lvl").value,dept:$("#kr-dept").value,jabatan:$("#kr-jab").value,divisi:$("#kr-div")?$("#kr-div").value:""});
   if(!r.success){done();toast(r.message||"Gagal menyimpan","err");return}
   const it=Object.assign({akun:""},r.item);
-  if(tambah)DEV_KAR.push(it);else Object.assign(DEV_KAR[idx],{nama:it.nama,status:it.status,grup:it.grup,lvl:it.lvl,dept:it.dept,jabatan:it.jabatan});
+  if(tambah)DEV_KAR.push(it);else Object.assign(DEV_KAR[idx],{nama:it.nama,status:it.status,grup:it.grup,lvl:it.lvl,dept:it.dept,jabatan:it.jabatan,divisi:it.divisi||""});
   DEV_KAR_FLASH=it.nik;
   if(tambah&&$("#kar-q"))$("#kar-q").value=it.nik;
   $("#kar-form").innerHTML="";devKarSum();devFilterKar();toast(r.message,"ok");devSegarMasters();
