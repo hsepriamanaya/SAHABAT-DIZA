@@ -1948,20 +1948,20 @@ async function devRenderLink(){
  }catch(e){B.innerHTML=`<p class=note>Gagal memuat keterkaitan data: ${esc(e.message)}</p>`}
 }
 function devLinkSel(){const d=DEV_LINK.data;return{
- semua:d,noakun:d.filter(x=>!x.akun),nosap:d.filter(x=>!x.sap),
- keduanya:d.filter(x=>!x.akun&&!x.sap),lengkap:d.filter(x=>x.akun&&x.sap),
- akunsap:d.filter(x=>x.akun&&!x.sap),sapnoakun:d.filter(x=>x.sap&&!x.akun)}}
+ semua:d,noakun:d.filter(x=>!x.akun),nosap:d.filter(x=>!x.sap&&x.saran),
+ keduanya:d.filter(x=>!x.akun&&!x.sap&&x.saran),lengkap:d.filter(x=>x.akun&&x.sap),
+ akunsap:d.filter(x=>x.akun&&!x.sap&&x.saran),sapnoakun:d.filter(x=>x.sap&&!x.akun)}}
 function devLinkDraw(){
  const B=$("#dev-body");if(!B||!DEV_LINK)return;
  const g=devLinkSel(),Y=DEV_LINK.yatimAkun.length+DEV_LINK.yatimSap.length;
- const F=[["semua","Semua"],["noakun","Belum punya akun"],["nosap","Belum di Portal SAP"],["keduanya","Belum keduanya"],["akunsap","Punya akun, belum di SAP"],["sapnoakun","Di SAP, belum punya akun"],["lengkap","Lengkap"]];
+ const F=[["semua","Semua"],["noakun","Belum punya akun"],["nosap","Disarankan masuk SAP"],["keduanya","Belum keduanya"],["akunsap","Punya akun, disarankan SAP"],["sapnoakun","Di SAP, belum punya akun"],["lengkap","Lengkap"]];
  B.innerHTML=`<div class=fcard>
-  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px"><div><b>Keterkaitan data (${g.semua.length} karyawan)</b><br><small>Dicocokkan lewat NIK dari Data Karyawan, tab AKUN SAHABAT, dan tab SUMMARY PERFORMANCE.</small></div><button type=button class="ghost sm-btn" onclick="devRenderLink()">Segarkan</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px"><div><b>Keterkaitan data (${g.semua.length} karyawan)</b><br><small>Saran Portal SAP: No Lvl ${DEV_LINK.lvlMin}-${DEV_LINK.lvlMax}; yang di luar level itu disembunyikan dari saran. Pengaturan per orang ada di menu Data Karyawan.</small></div><button type=button class="ghost sm-btn" onclick="devRenderLink()">Segarkan</button></div>
   <div class=tiles style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:12px">
    <div class=cd><b>${g.semua.length-g.noakun.length}</b><small>punya akun SAHABAT</small></div>
-   <div class=cd><b>${g.semua.length-g.nosap.length}</b><small>terdaftar Portal SAP</small></div>
+   <div class=cd><b>${g.semua.filter(x=>x.sap).length}</b><small>terdaftar Portal SAP</small></div>
    <div class=cd><b style="color:#B42318">${g.noakun.length}</b><small>belum punya akun</small></div>
-   <div class=cd><b style="color:#B42318">${g.nosap.length}</b><small>belum di Portal SAP</small></div>
+   <div class=cd><b style="color:#B42318">${g.nosap.length}</b><small>disarankan SAP, belum terdaftar</small></div>
   </div>
   ${Y?`<p class=note style="margin-top:10px"><b>${Y} NIK tidak ada di Data Karyawan:</b> ${DEV_LINK.yatimAkun.map(x=>esc(x.nik)+" (akun)").concat(DEV_LINK.yatimSap.map(x=>esc(x.nik)+" (Portal SAP)")).join(", ")}. Periksa salah ketik NIK atau tambahkan ke Data Karyawan.</p>`:""}
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">${F.map(([k,l])=>`<button type=button class="${DEV_LF==k?"go":"ghost"} sm-btn" onclick="DEV_LF='${k}';devLinkDraw()">${l} (${g[k].length})</button>`).join("")}</div>
@@ -1973,8 +1973,8 @@ function devLinkList(){
  const box=$("#lk-list");if(!box||!DEV_LINK)return;
  const q=($("#lk-q")?.value||"").toLowerCase(),all=devLinkSel()[DEV_LF]||[];
  const it=all.filter(x=>!q||(x.nama+" "+x.nik+" "+x.dept).toLowerCase().includes(q));
- const bk=it.filter(x=>!x.sap);
- $("#lk-act").innerHTML=bk.length?`<div class=dev-acts style="margin-top:10px"><button type=button class="go sm-btn" onclick="devLinkSapBanyak()">+ Tambahkan ${Math.min(bk.length,100)} karyawan yang tampil ke Portal SAP</button></div>`:"";
+ const bk=it.filter(x=>!x.sap&&x.saran);
+ $("#lk-act").innerHTML=bk.length?`<div class=dev-acts style="margin-top:10px"><button type=button class="go sm-btn" onclick="devLinkSapBanyak()">+ Tambahkan ${Math.min(bk.length,100)} karyawan yang disarankan ke Portal SAP</button></div>`:"";
  const bdg=(t,ok)=>`<span class=ev-pill style="${ok?"background:#E7F6EC;color:#067647":"background:#FEF3F2;color:#B42318"}">${t}</span>`;
  box.innerHTML=it.length?it.slice(0,200).map(x=>`<div class="dev-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)}${x.dept?" · "+esc(x.dept)+(x.divisi?" - "+esc(x.divisi):""):""}${x.jabatan?" · "+esc(x.jabatan):""}</small><div style="margin-top:6px">${bdg(x.akun?"Akun: "+esc(x.akun):"Belum punya akun",!!x.akun)}${bdg(x.sap?"Portal SAP":"Belum di Portal SAP",x.sap)}</div></div>${x.sap?"":`<button type=button class="ghost sm-btn" onclick="devLinkSap('${esc(x.nik)}')">+ Portal SAP</button>`}</div></div>`).join("")+(it.length>200?`<p class=note>Menampilkan 200 pertama dari ${it.length}. Gunakan pencarian untuk mempersempit.</p>`:""):"<p class=note>Tidak ada data yang cocok.</p>";
 }
@@ -1988,14 +1988,14 @@ async function devLinkSap(niks){
  }catch(e){info(e.message,{judul:"Gagal",bahaya:1})}
 }
 async function devLinkSapBanyak(){
- const q=($("#lk-q")?.value||"").toLowerCase(),L=(devLinkSel()[DEV_LF]||[]).filter(x=>!x.sap&&(!q||(x.nama+" "+x.nik+" "+x.dept).toLowerCase().includes(q))).slice(0,100);
+ const q=($("#lk-q")?.value||"").toLowerCase(),L=(devLinkSel()[DEV_LF]||[]).filter(x=>!x.sap&&x.saran&&(!q||(x.nama+" "+x.nik+" "+x.dept).toLowerCase().includes(q))).slice(0,100);
  if(!L.length)return;
  if(!await ask(L.length+" karyawan akan ditambahkan sebagai pengawas Portal SAP. Mereka akan punya target dan capaian SAP.",{judul:"Tambahkan ke Portal SAP?",ok:"Tambahkan"}))return;
  devLinkSap(L.map(x=>x.nik).join("\n"));
 }
 
 // --- PENGAWAS PORTAL SAP ---
-let DEV_SAP=[];
+let DEV_SAP=[],DEV_KAR_SAP=true;
 async function devRenderSap(){
  const B=$("#dev-body");if(!B)return;
  try{
@@ -2438,7 +2438,7 @@ async function devRenderKar(soft){
   const r=await post({action:"devGetKaryawan",token:S.token});
   B.classList.remove("busy");
   if(!r.success)throw new Error(r.message);
-  DEV_KAR=r.data||[];DEV_KAR_MAX=60;
+  DEV_KAR=r.data||[];DEV_KAR_MAX=60;DEV_KAR_SAP=r.sapAda!==false;
   const dps=[...new Set(DEV_KAR.map(x=>x.dept).filter(Boolean))].sort();
   B.innerHTML=`<div class=fcard>
    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px">
@@ -2450,7 +2450,9 @@ async function devRenderKar(soft){
    <div class=grid style="margin-top:12px">
     <input id=kar-q placeholder="Cari nama, NIK, departemen, atau jabatan..." oninput="DEV_KAR_MAX=60;devFilterKar()">
     <select id=kar-dp onchange="DEV_KAR_MAX=60;devFilterKar()"><option value="">Semua departemen</option>${dps.map(d=>`<option>${esc(d)}</option>`).join("")}</select>
+    <select id=kar-fl onchange="DEV_KAR_MAX=60;devFilterKar()"><option value="">Semua status</option><option value="noakun">Belum punya akun</option><option value="tunggu">Akun menunggu konfirmasi</option><option value="saran">Disarankan masuk Portal SAP (belum terdaftar)</option><option value="sap">Sudah di Portal SAP</option></select>
    </div>
+   <p class=note id=kar-info style="margin-top:8px">Pengawas Portal SAP disarankan untuk No Lvl ${r.lvlMin} sampai ${r.lvlMax} (Staff sampai Asisten Manager). Keputusan akhir tetap di HSE: sakelar di tiap kartu menambah atau menghapus NIK dari daftar Portal SAP. Karyawan di luar level itu tidak muncul di saran, tetapi tetap bisa diatur manual.</p>
    <div id=kar-list></div>
   </div>`;
   devKarSum();devFilterKar();
@@ -2462,14 +2464,23 @@ function devFilterKar(){
  const all=DEV_KAR.map((x,idx)=>({x,idx})).filter(({x})=>{
   if(q&&!(x.nama+" "+x.nik+" "+x.dept+" "+x.jabatan).toLowerCase().includes(q))return false;
   if(dp&&x.dept!==dp)return false;
+  const fl=$("#kar-fl")?.value||"";
+  if(fl==="noakun"&&x.akun)return false;
+  if(fl==="tunggu"&&!(x.akun&&x.akun!=="Disetujui"))return false;
+  if(fl==="saran"&&!(x.saran&&x.sap===false))return false;
+  if(fl==="sap"&&x.sap!==true)return false;
   return true;
  });
  const items=all.slice(0,DEV_KAR_MAX);
  box.innerHTML=(items.length?items.map(({x,idx})=>{
   const a=x.akun,pill=a==="Disetujui"?`<span class="ev-pill ev-p-Selesai">Akun aktif</span>`:a?`<span class="ev-pill ev-p-Terjadwal">Akun: ${esc(a)}</span>`:`<span class="ev-pill ev-p-Dibatalkan" style="background:#EEF1F6;color:var(--mut)">Belum punya akun</span>`;
+  const sp=x.sap===true?`<span class="ev-pill ev-p-Selesai">Portal SAP</span>`:x.sap===false?(x.saran?`<span class="ev-pill" style="background:#FFF4E5;color:#B54708">Disarankan masuk Portal SAP</span>`:`<span class="ev-pill" style="background:#EEF1F6;color:var(--mut)">Tidak di Portal SAP</span>`):"";
+  const akb=a?`${a!=="Disetujui"?`<button type=button class="grnb sm-btn" onclick="devKarAkun(${idx},'status')">✔ Setujui akun</button>`:""}<button type=button class="ghost sm-btn" onclick="devKarAkun(${idx},'resetPin')">Reset PIN</button><button type=button class="danb sm-btn" onclick="devKarAkun(${idx},'hapus')">Hapus akun</button>`:"";
+  const sw=x.sap===null||x.sap===undefined?"":`<label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px"><input type=checkbox ${x.sap?"checked":""} onchange="devKarSap(${idx},this)" style="width:auto"> Pengawas Portal SAP${x.saran?"":` <small>(Lvl ${esc(x.lvl||"-")}, di luar saran)</small>`}</label>`;
   return `<div class="dev-card" id="kr-c-${idx}">
-   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)}${x.divisi?" - "+esc(x.divisi):""}${x.jabatan?" · "+esc(x.jabatan):""}${x.status?" · "+esc(x.status):""}${x.grup?" · "+esc(x.grup):""}${x.lvl?" · Lvl "+esc(x.lvl):""}</small></div>${pill}</div>
-   <div class=dev-acts><button type=button class="ghost sm-btn" onclick="devKarForm(${idx})">Edit</button><button type=button class="danb sm-btn" onclick="devKarHapus(${idx})">Hapus</button></div>
+   <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap"><div><b>${esc(x.nama)}</b><br><small>NIK: ${esc(x.nik)} · ${esc(x.dept)}${x.divisi?" - "+esc(x.divisi):""}${x.jabatan?" · "+esc(x.jabatan):""}${x.status?" · "+esc(x.status):""}${x.grup?" · "+esc(x.grup):""}${x.lvl?" · Lvl "+esc(x.lvl):""}</small><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${pill}${sp}</div></div></div>
+   ${sw}
+   <div class=dev-acts><button type=button class="ghost sm-btn" onclick="devKarForm(${idx})">Edit</button>${akb}<button type=button class="danb sm-btn" onclick="devKarHapus(${idx})">Hapus karyawan</button></div>
   </div>`;
  }).join(""):"<p class=note>Tidak ada karyawan yang cocok dengan filter.</p>")+(all.length>items.length?`<button type=button class="ghost" style="width:100%;margin-top:10px" onclick="DEV_KAR_MAX+=60;devFilterKar()">Tampilkan lebih banyak (${all.length-items.length} lagi)</button>`:"");
  if(DEV_KAR_FLASH){const i=DEV_KAR.findIndex(x=>x.nik===DEV_KAR_FLASH),el=$("#kr-c-"+i);if(el){el.classList.add("flash");el.scrollIntoView({block:"center",behavior:"smooth"})}DEV_KAR_FLASH=""}
@@ -2514,6 +2525,32 @@ async function devKarSimpan(e,idx){
   if(tambah&&$("#kar-q"))$("#kar-q").value=it.nik;
   $("#kar-form").innerHTML="";devKarSum();devFilterKar();toast(r.message,"ok");devSegarMasters();
  }catch(err){done();toast("Gagal: "+err.message,"err")}
+}
+async function devKarSap(idx,el){
+ const x=DEV_KAR[idx];if(!x)return;const on=el.checked;el.disabled=true;
+ try{
+  const r=await post({action:"devSetSap",token:S.token,nik:x.nik,on});
+  if(!r.success)throw new Error(r.message);
+  x.sap=!!r.sap;toast(r.message,"ok");
+ }catch(e){el.checked=!on;toast("Gagal: "+e.message,"err")}
+ el.disabled=false;devFilterKar();
+}
+async function devKarAkun(idx,aksi){
+ const x=DEV_KAR[idx];if(!x||!x.akun)return;let pinBaru="";
+ if(aksi==="resetPin"){
+  pinBaru=await askText(x.nama+" ("+x.nik+")",{judul:"Atur PIN baru",label:"PIN baru (4-6 angka)",mode:"numeric",maks:6,min:4,minPesan:"PIN harus 4-6 angka.",ok:"Simpan PIN"});
+  if(!pinBaru)return;
+ }else if(aksi==="hapus"){
+  if(!await ask("Akun SAHABAT "+x.nama+" ("+x.nik+") dihapus permanen. Data karyawan dan status Portal SAP tidak ikut terhapus.",{judul:"Hapus akun?",ok:"Hapus akun",bahaya:1}))return;
+ }
+ const done=busy($("#kr-c-"+idx),aksi==="status"?"Menyetujui...":aksi==="hapus"?"Menghapus...":"Mereset PIN...");
+ try{
+  const r=await post({action:"devUpdateAkun",token:S.token,nik:x.nik,aksi,status:"Disetujui",pinBaru});
+  if(!r.success)throw new Error(r.message);
+  toast(r.message,"ok");
+  if(r.hapus)x.akun="";else if(r.status)x.akun=r.status;
+  DEV_KAR_FLASH=x.nik;devFilterKar();
+ }catch(e){done();toast("Gagal: "+e.message,"err")}
 }
 async function devKarHapus(idx){
  const x=DEV_KAR[idx];if(!x)return;
