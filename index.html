@@ -2474,6 +2474,8 @@ function devFilterKar(){
   if(fl==="sap"&&x.sap!==true)return false;
   return true;
  });
+ const rk=x=>x.akun&&x.akun!=="Disetujui"?0:x.akun&&x.sap?1:x.akun?2:x.sap?3:4;
+ all.sort((a,b)=>rk(a.x)-rk(b.x)||String(a.x.nama).localeCompare(String(b.x.nama),"id"));
  const items=all.slice(0,DEV_KAR_MAX);
  box.innerHTML=(items.length?items.map(({x,idx})=>{
   const a=x.akun,pill=a==="Disetujui"?`<span class="ev-pill ev-p-Selesai">Akun aktif</span>`:a?`<span class="ev-pill ev-p-Terjadwal">Akun: ${esc(a)}</span>`:`<span class="ev-pill ev-p-Dibatalkan" style="background:#EEF1F6;color:var(--mut)">Belum punya akun</span>`;
