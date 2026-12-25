@@ -184,6 +184,26 @@ body.dlg-on{overflow:hidden}
 .pk-ph2 .pk-em{display:grid;place-items:center;aspect-ratio:4/3;border:2px dashed #BCC8DF;border-radius:10px;background:#F6F8FC;color:var(--mut);font-size:12px;font-weight:600;text-align:center;padding:6px;cursor:pointer}
 .pk-ph2 figcaption{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:5px}.pk-ph2 figure{margin:0}
 .pk-full{width:100%;margin-top:12px;min-height:44px!important}
+
+/* ---- kartu temuan gaya Hazard Tracker ---- */
+#tm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:14px}
+.hz{display:flex;flex-direction:column;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.06);cursor:pointer;position:relative;text-decoration:none;color:inherit;padding:0!important;border:0!important}
+.hz:active{transform:scale(.99)}
+.hz-img{position:relative;height:200px;background:#222;display:flex;align-items:center;justify-content:center}
+.hz-img img{max-width:100%;max-height:100%;object-fit:contain}
+.hz-img .nf{color:#9AA4B5;font-size:13px;font-weight:600}
+.hz-st{position:absolute;top:10px;right:10px;padding:5px 14px;border-radius:20px;color:#fff;font-size:12px;font-weight:700;box-shadow:0 2px 5px rgba(0,0,0,.3);z-index:2}
+.hz-st.Open{background:#DC3545}.hz-st.Progress{background:#FFC107;color:#222}.hz-st.Menunggu{background:#FF851B}.hz-st.Closed{background:#28A745}
+.hz-bd{position:absolute;top:44px;right:10px;background:#FFC107;color:#000;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;box-shadow:0 2px 5px rgba(0,0,0,.3);z-index:2}
+.hz-tolak{position:absolute;left:10px;top:10px;background:#fff;color:#B42318;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800;z-index:2}
+.hz-c{padding:16px 18px 14px;flex:1}
+.hz-t{font-weight:700;font-size:15px;color:var(--navy);text-transform:uppercase;line-height:1.3;margin-bottom:6px}
+.hz-r{display:inline-flex;align-items:center;gap:5px;font-size:11px;background:#E2E8F0;color:#334155;padding:3px 9px;border-radius:12px;font-weight:700;margin-bottom:10px}
+.hz-r svg{width:12px;height:12px;flex:none}
+.hz-l{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#667085;margin-bottom:5px;line-height:1.35}
+.hz-l svg{width:14px;height:14px;flex:none;margin-top:2px;color:#98A2B3}
+.hz-d{font-size:13.5px;color:#344054;margin-top:8px;line-height:1.45}
+.hz-f{margin-top:10px;font-size:11.5px;color:#98A2B3;display:flex;align-items:center;gap:6px}.hz-f svg{width:13px;height:13px}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:12px}.kv>div{min-width:0}.kv>.w{grid-column:1/-1}
 .kv span{display:block;font-size:14px;color:var(--ink);font-weight:600;overflow-wrap:anywhere;line-height:1.4}.kv span.tl{color:var(--red)}
 .pk-up{margin-top:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}.pk-up b{color:var(--ink);font-size:13px}
@@ -812,7 +832,15 @@ async function temuan(d){
   shell("Temuan departemen",`<small>Departemen Anda di Data Karyawan: ${esc(r.deptSaya||"-")}</small>
 <label style="margin-top:10px">Departemen PIC<select onchange="temuan(this.value)"><option value="">Pilih departemen</option>${K.map(x=>`<option value="${esc(x)}"${x==r.dept?" selected":""}>${esc(x)} (${r.ringkas[x]})</option>`).join("")}</select></label>
 <input id=cari placeholder="Cari ID, lokasi, atau uraian bahaya" oninput=saring() style="margin-top:12px">
-<div id=tm-list>${r.data.length?r.data.map((t,i)=>`<a class="cd pk ${/high/i.test(t.risiko)?"h":/med/i.test(t.risiko)?"m":""}" onclick="detail(${i})"><div class=pk-h><span class="ev-pill ${/high/i.test(t.risiko)?"ev-p-Dibatalkan":/med/i.test(t.risiko)?"ev-p-Terjadwal":"ev-p-Selesai"}">${esc(t.risiko||"-")}</span><span class="ev-pill ev-p-Berlangsung">${esc(t.status)}</span>${t.tolak?` <em class=tolak>Ditolak - revisi</em>`:""}<span class=ev>${esc(t.tgl)}</span></div><div class=pk-t>${esc(t.bahaya)}</div><div class=kv><div><small>Lokasi</small><span>${esc(t.area)} / ${esc(t.lokasi)}</span></div><div><small>Perusahaan</small><span>${esc(t.perusahaan)}</span></div><div><small>Pelapor</small><span>${esc(t.pelapor)}</span></div><div><small>ID</small><span>${esc(t.id)}</span></div></div></a>`).join(""):"<p class=note>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}</div><p id=tm-empty class=note hidden>Tidak ada temuan yang cocok dengan kata kunci pencarian.</p>`,"Temuan departemen",1);badge(S.tot);
+<div id=tm-list>${r.data.length?r.data.map((t,i)=>{
+ const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`,stc=String(t.status||"").split(" ")[0],ds=String(t.bahaya||""),sh=ds.length>80?ds.slice(0,80)+"...":ds;
+ return `<a class="cd hz" onclick="detail(${i})"><div class=hz-img><span class="hz-st ${esc(stc)}">${esc(t.status)}</span>${t.banding&&t.banding.status==="Pending"?`<span class=hz-bd>BANDING</span>`:""}${t.tolak?`<span class=hz-tolak>Ditolak - revisi</span>`:""}${t.foto?`<img src="${esc(t.foto)}" loading=lazy alt="Foto temuan" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'nf',textContent:'Foto tidak tersedia'}))">`:`<span class=nf>Tidak ada foto</span>`}</div>
+ <div class=hz-c><div class=hz-t>${esc(t.kategori||"Temuan")}</div><span class=hz-r>${I('<path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/>')}Tingkat Risiko: ${esc(t.risiko||"-")}</span>
+ <div class=hz-l>${I('<path d="M2 18a10 10 0 0 1 20 0"/><path d="M12 8v6M6 18v-4a6 6 0 0 1 12 0v4"/>')}<span>PIC: ${esc(t.deptPic||"-")}${t.perusahaan?" · "+esc(t.perusahaan):""}</span></div>
+ <div class=hz-l>${I('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>')}<span>Pelapor: ${esc(t.pelapor||"-")}${t.deptPelapor?" ("+esc(t.deptPelapor)+")":""}</span></div>
+ <div class=hz-l>${I('<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>')}<span>${esc(t.area||"")}${t.area&&t.lokasi?" / ":""}${esc(t.lokasi||"-")}</span></div>
+ <div class=hz-d>${esc(sh)}</div>
+ <div class=hz-f>${I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}${esc(t.tgl)} · ${esc(t.id)}</div></div></a>`}).join(""):"<p class=note>"+(r.dept?"Tidak ada temuan terbuka untuk departemen ini.":"Departemen Anda tidak cocok otomatis. Pilih departemen di atas.")+"</p>"}</div><p id=tm-empty class=note hidden>Tidak ada temuan yang cocok dengan kata kunci pencarian.</p>`,"Temuan departemen",1);badge(S.tot);
  }catch(e){$("#m0").innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)}</p>`}
 }
 
