@@ -1640,45 +1640,69 @@ function pad(c){if(!c)return;const g=c.getContext("2d");clr();g.lineWidth=3;g.li
 
 
 /* ================= CHECKLIST INSPEKSI ONLINE ================= */
-let CL={tpl:null,nama:"",ans:{},done:false};
+let CL={tpl:null,peta:null,nama:"",ans:{},done:false,_c:0};
 const CL_OP=[["tidak","Tidak ada"],["rusak","Rusak / Kurang"],["baik","Baik"],["na","N/A"]],CL_KODE=["AA","A","B","C"];
 async function clMuat(){
  if(CL.tpl)return CL.tpl;
  try{
   const r=await post({action:"sahabatChecklist",token:S.token});
   if(r.auth===false){login();return null}
-  if(r.success&&r.data&&r.data.length){CL.tpl=r.data;try{localStorage.setItem("sahabat_cl",JSON.stringify(r.data))}catch(e){}return CL.tpl}
+  if(r.success&&r.data&&r.data.length){CL.tpl=r.data;CL.peta=r.peta||null;try{localStorage.setItem("sahabat_cl2",JSON.stringify({d:r.data,p:CL.peta}))}catch(e){}return CL.tpl}
  }catch(e){}
- try{const c=JSON.parse(localStorage.getItem("sahabat_cl")||"null");if(c&&c.length){CL.tpl=c;return c}}catch(e){}
+ try{const c=JSON.parse(localStorage.getItem("sahabat_cl2")||"null");if(c&&c.d&&c.d.length){CL.tpl=c.d;CL.peta=c.p||null;return c.d}}catch(e){}
  return null;
 }
+/* Form checklist yang relevan dengan Area kerja yang dipilih di form inspeksi.
+   null = area belum dipilih; [] = belum ada form untuk area itu */
+function clBoleh(){
+ const T=CL.tpl||[],a=($("#f_area")?.value||"").trim().toUpperCase(),P=CL.peta;
+ if(!a)return null;
+ if(!P||!Object.keys(P).length||!P[a])return T;
+ if(P[a].includes("*"))return T;
+ const k=P[a].map(x=>x.toLowerCase());
+ return T.filter(x=>k.includes(x.n.toLowerCase()));
+}
+function clAreaUbah(){
+ if(!$("#cl-box"))return;
+ const ok=clBoleh();
+ if(CL.done&&(!ok||!ok.some(x=>x.n===CL.nama))){clHapus();CL.nama="";toast("Area kerja diubah. Checklist online dikosongkan karena formnya tidak sesuai area baru.","err")}
+ else if(CL.nama&&(!ok||!ok.some(x=>x.n===CL.nama)))CL.nama="";
+ clBox();
+}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="f_area")clAreaUbah()});
 function clBox(){
  const b=$("#cl-box");if(!b)return;
+ if(!CL.tpl&&!CL._c){CL._c=1;clMuat().then(()=>clBox())}
  const t=CL.done&&CL.tpl?CL.tpl.find(x=>x.n===CL.nama):null;
  if(t){
   const c=clHitung(t);
   b.innerHTML=`<div class=cl-box style="border-style:solid;background:#EAFBF1;border-color:#7AD6A0"><b>✓ Checklist online: ${esc(t.n)}</b><small>${c.baik} baik · ${c.rusak} rusak/kurang · ${c.tidak} tidak ada · ${c.na} N/A. Gambar checklist dibuat otomatis saat inspeksi dikirim.</small><div class=dev-acts><button type=button class="ghost sm-btn" onclick="clBuka()">Ubah checklist</button><button type=button class="danb sm-btn" onclick="clHapus()">Hapus</button></div></div>`;
- }else b.innerHTML=`<div class=cl-box><b>Lupa membawa checklist kertas?</b><small>Isi checklist langsung di HP. Hasilnya otomatis menjadi lampiran checklist inspeksi.</small><button type=button class="go sm-btn" onclick="clBuka()">Isi checklist online</button></div>`;
+  return;
+ }
+ const ar=($("#f_area")?.value||""),ok=CL.tpl?clBoleh():undefined;
+ if(ok===null||(ok===undefined&&!ar)){b.innerHTML=`<div class=cl-box><b>Lupa membawa checklist kertas?</b><small>Pilih <b>Area kerja</b> di atas, lalu form checklist yang sesuai akan muncul di sini.</small></div>`;return}
+ if(ok&&!ok.length){b.innerHTML=`<div class=cl-box><b>Checklist online belum tersedia untuk area ${esc(ar)}</b><small>Belum ada form checklist untuk area ini. Silakan lampirkan foto checklist kertas.</small></div>`;return}
+ const dft=ok?`<small>Form untuk area ${esc(ar)}: ${ok.length>6?"semua form ("+ok.length+")":ok.map(x=>esc(x.n)).join(", ")}.</small>`:"";
+ b.innerHTML=`<div class=cl-box><b>Lupa membawa checklist kertas?</b><small>Isi checklist langsung di HP. Hasilnya otomatis menjadi lampiran checklist inspeksi.</small>${dft}<button type=button class="go sm-btn" onclick="clBuka()">Isi checklist online</button></div>`;
 }
 function clHitung(t){const c={baik:0,rusak:0,tidak:0,na:0};t.i.forEach((_,i)=>{const a=CL.ans[i];if(a&&c[a.s]!=null)c[a.s]++});return c}
 function clHapus(){CL.done=false;CL.ans={};clBox();const f=$("#f_foto2");if(f)f.disabled=false}
 async function clBuka(){
  const T=await clMuat();
  if(!T){toast("Daftar checklist belum bisa dimuat. Periksa koneksi lalu coba lagi.","err");return}
- if(!CL.nama){
-  const ar=($("#f_area")?.value||"").toLowerCase();
-  const m=T.find(x=>ar&&(x.n.toLowerCase().includes(ar)||ar.includes(x.n.toLowerCase())));
-  CL.nama=(m||T[0]).n;
- }
+ const ok=clBoleh();
+ if(ok===null){toast("Pilih Area kerja dulu.","err");return}
+ if(!ok.length){toast("Belum ada form checklist online untuk area ini. Lampirkan foto checklist kertas.","err");clBox();return}
+ if(!ok.some(x=>x.n===CL.nama))CL.nama=ok[0].n;
  let o=$("#clov");if(!o){o=document.createElement("div");o.id="clov";document.body.appendChild(o)}
  clGambarUI();o.classList.add("on");document.body.style.overflow="hidden";
 }
 function clTutup(){const o=$("#clov");if(o)o.classList.remove("on");document.body.style.overflow=""}
 function clGambarUI(){
- const o=$("#clov"),T=CL.tpl,t=T.find(x=>x.n===CL.nama)||T[0];
+ const o=$("#clov"),T=clBoleh()||CL.tpl,t=T.find(x=>x.n===CL.nama)||T[0];
  const isi=Object.keys(CL.ans).filter(i=>CL.ans[i].s).length;
  o.innerHTML=`<div class=cl-top><b>Checklist inspeksi</b><button type=button onclick="clTutup()">Tutup</button></div>
- <div class=cl-bd><label>Area / form<select onchange="clGanti(this.value)">${T.map(x=>`<option value="${esc(x.n)}"${x.n===t.n?" selected":""}>${esc(x.n)}</option>`).join("")}</select></label>
+ <div class=cl-bd><label>Form checklist · area ${esc($("#f_area")?.value||"")}<select onchange="clGanti(this.value)">${T.map(x=>`<option value="${esc(x.n)}"${x.n===t.n?" selected":""}>${esc(x.n)}</option>`).join("")}</select></label>
  <p class=note style="margin:6px 0 0">${esc(t.j)} · ${t.i.length} butir. Kode bahaya: AA kritikal (stop & perbaiki segera) · A tinggi (12 jam) · B sedang (3 hari) · C rendah (7 hari).</p>
  ${t.i.map((it,i)=>{const a=CL.ans[i]||{};return `<div class="cl-it" id=cli-${i}><b>${i+1}. ${esc(it[0])}</b>${it[1]?`<small>${esc(it[1])}</small>`:`<small></small>`}
   <div class=cl-sg>${CL_OP.map(([k,l])=>`<button type=button class="${k}${a.s===k?" on":""}" onclick="clJawab(${i},'${k}')">${l}</button>`).join("")}</div>
@@ -1765,7 +1789,7 @@ async function clGambar(ttdCanvas){
  return imgs.slice(0,3);
 }
 let OBS_EVID="";
-function bukaForm(n){OBS_EVID="";CL.done=false;CL.ans={};CL.nama="";cur=n;const F=FORMS[n],fields=getEffectiveFields(n),P=S.profil;shell(F.t,`<form class=fcard onsubmit="kirimF(event,'${n}')"><div class=ident>${esc(P.nama)} · NIK ${esc(P.nik)} · ${esc(P.jabatan)}</div><div class=grid>${fields.map(fld).join("")}</div>${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<div class=bar><button class=go>Kirim laporan</button><p id=msg></p></div></form>`,F.t,1);
+function bukaForm(n){OBS_EVID="";CL.done=false;CL.ans={};CL.nama="";CL._c=0;cur=n;const F=FORMS[n],fields=getEffectiveFields(n),P=S.profil;shell(F.t,`<form class=fcard onsubmit="kirimF(event,'${n}')"><div class=ident>${esc(P.nama)} · NIK ${esc(P.nik)} · ${esc(P.jabatan)}</div><div class=grid>${fields.map(fld).join("")}</div>${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<div class=bar><button class=go>Kirim laporan</button><p id=msg></p></div></form>`,F.t,1);
  const f=$("form");f.addEventListener("input",upd);f.addEventListener("change",upd);
  fields.forEach(x=>{if(x.d&&$("#f_"+x.k))$("#f_"+x.k).value=x.d()});const dp=$("#f_dept");if(dp&&dp.value){dp.style.pointerEvents="none";dp.tabIndex=-1;dp.style.background="#F2F5FA";dp.insertAdjacentHTML("afterend","<small>Otomatis dari Data Karyawan</small>")}pad($("#f_ttd"));if(n=="inspeksi"&&$("#tm"))tmb(false);if(n=="inspeksi"){const fo=$("#f_foto2");const lb=fo&&fo.closest("label");if(lb){lb.insertAdjacentHTML("beforebegin","<div id=cl-box class=w style=\"grid-column:1/-1\"></div>");clBox();clMuat()}}upd()}
 
@@ -1800,7 +1824,7 @@ async function kirimF(e,n){S.kgt=0;
   };
   const fotos=await fl("foto","Memproses foto dokumentasi...",10,35);
   let fotos2=await fl("foto2","Memproses bukti checklist...",35,50);
-  if(n==="inspeksi"){if(CL.done){fotos2=await clGambar(tt)}else if(!fotos2.length){done();return msg("Lampirkan foto checklist atau isi checklist online.")}}
+  if(n==="inspeksi"){if(CL.done){const ok=clBoleh();if(!ok||!ok.some(x=>x.n===CL.nama)){done();return msg("Form checklist tidak sesuai dengan area kerja. Isi ulang checklist atau lampirkan foto.")}fotos2=await clGambar(tt)}else if(!fotos2.length){done();return msg("Lampirkan foto checklist atau isi checklist online.")}}
   const fotoc=await fl("fotoc","Memproses foto closing...",50,65);
   getEffectiveFields(n).forEach(x=>{const t=x.t||"text",el=$("#f_"+x.k);
    if(t=="temuan")f.temuan=[...document.querySelectorAll(".tm")].map(m=>({d:m.querySelector(".d").value,t:m.querySelector(".t").value,p:m.querySelector(".p").value,dp:m.querySelector(".dp").value,s:m.querySelector(".s2").value}));
