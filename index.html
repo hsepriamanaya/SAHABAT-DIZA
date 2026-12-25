@@ -164,6 +164,26 @@ body.dlg-on{overflow:hidden}
 .pk-t{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.45;margin-top:10px}
 .pk-ac{background:#F3F7FD;border:1px solid #D8E3F5;border-radius:10px;padding:9px 12px;margin-top:10px;font-size:14px;line-height:1.5;color:var(--ink)}
 .pk-ac small,.kv small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+
+/* ---- timeline PICA (gaya asli SAHABAT) ---- */
+.tl-d{display:flex;align-items:center;gap:10px;margin:18px 0 10px}.tl-d b{font-size:16px;color:var(--ink)}.tl-d small{color:var(--mut);font-weight:600}
+.tl-d .tl-dc{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;flex:none}
+.tlw{position:relative;padding-left:46px;margin-bottom:14px}
+.tlw::before{content:"";position:absolute;left:15px;top:34px;bottom:-14px;width:3px;border-radius:3px;background:var(--lc,#C9D3E6)}
+.tlw.last::before{display:none}
+.tl-n{position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--lc);box-shadow:0 0 0 4px var(--bg)}
+.tl-n svg{width:17px;height:17px}
+.tlw.s-Open{--lc:var(--amb)}.tlw.s-Progress{--lc:var(--blue)}.tlw.s-Closed{--lc:var(--grn)}
+.pk-au{margin-top:12px;background:#F6F8FC;border-radius:10px;padding:10px 12px}.pk-au>small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.pk-au ol{list-style:none;margin:0;padding:0}.pk-au li{display:flex;gap:9px;margin-top:7px;font-size:13px;line-height:1.35}.pk-au li:first-child{margin-top:0}
+.pk-au li i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--lc);color:#fff;display:grid;place-items:center;font-size:11px;font-style:normal;margin-top:1px}
+.pk-au li.p i{background:#fff;border:2px dashed #9AA8C0;color:transparent}.pk-au li.p b{color:var(--mut);font-weight:600;font-style:italic}
+.pk-au li b{display:block;color:var(--ink);font-weight:600}.pk-au li span{color:var(--mut);font-size:12px}
+.tlw .pk-h .ev{flex-basis:100%;margin-left:0;text-align:left;font-size:12.5px}
+.pk-ph2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pk-ph2 .pk-th,.pk-ph2 .pk-em{width:100%}.pk-ph2 .pk-th img{width:100%;height:auto;aspect-ratio:4/3}
+.pk-ph2 .pk-em{display:grid;place-items:center;aspect-ratio:4/3;border:2px dashed #BCC8DF;border-radius:10px;background:#F6F8FC;color:var(--mut);font-size:12px;font-weight:600;text-align:center;padding:6px;cursor:pointer}
+.pk-ph2 figcaption{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:5px}.pk-ph2 figure{margin:0}
+.pk-full{width:100%;margin-top:12px;min-height:44px!important}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:12px}.kv>div{min-width:0}.kv>.w{grid-column:1/-1}
 .kv span{display:block;font-size:14px;color:var(--ink);font-weight:600;overflow-wrap:anywhere;line-height:1.4}.kv span.tl{color:var(--red)}
 .pk-up{margin-top:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}.pk-up b{color:var(--ink);font-size:13px}
@@ -1016,7 +1036,7 @@ function evtRender(){
  if(info)info.innerHTML=`Menampilkan <b>${filtered.length}</b> dari ${EV_DATA.length} jadwal${hasF?` · <a class=lnk style="margin:0" onclick="evResetFilter()">Reset filter</a>`:""}`;
  box.innerHTML=filtered.length?filtered.map(e=>{
   const pCls="ev-p-"+String(e.status).split(" ")[0],isCancel=e.status==="Dibatalkan";
-  return `<a id="evc-${esc(e.id)}" class="cd ${W[e.status]||""}" ${isCancel?`style="background:#FFF8F8;opacity:.88"`:""} ${e.kelola?`onclick="evtKelola('${esc(e.id)}')"`:""}><div><span class="ev-pill ${pCls}">${esc(e.status)}</span><b>${esc(e.judul)}</b>${e.obs?` <span class="ev-pill" style="background:#E8F1FF;color:#1D4ED8;margin:0 0 0 6px">+ Observasi</span>`:""}</div><span>${esc(e.mulai)} s/d ${esc(e.selesai.slice(11))} · ${esc(e.area)} / ${esc(e.lokasi)}</span><small>${e.hadir} hadir${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh):""}${e.saya?" · Anda sudah hadir ✓":""}${e.kelola?" · Ketuk untuk kelola":""}</small>${e.obs&&e.saya&&e.status!=="Dibatalkan"?(e.obsOk?`<small style="color:#067647;font-weight:600">Observasi sudah diisi ✓</small>`:`<span class=lnk role=button style="cursor:pointer;display:inline-block;margin-top:4px" onclick="event.stopPropagation();obsEvt('${esc(e.id)}')">Isi observasi</span>`):""}${isCancel&&e.catatan?`<small style="color:var(--red);font-weight:600">${esc(e.catatan)}</small>`:""}</a>`;
+  return `<a id="evc-${esc(e.id)}" class="cd ${W[e.status]||""}" ${isCancel?`style="background:#FFF8F8;opacity:.88"`:""} ${e.kelola?`onclick="evtKelola('${esc(e.id)}')"`:""}><div><span class="ev-pill ${pCls}">${esc(e.status)}</span><b>${esc(e.judul)}</b>${e.obs?` <span class="ev-pill" style="background:#E8F1FF;color:#1D4ED8;margin:0 0 0 6px">+ Observasi</span>`:""}</div><span>${esc(e.mulai)} s/d ${esc(e.selesai.slice(11))} · ${esc(e.area)} / ${esc(e.lokasi)}</span><small>${e.hadir} hadir${TP=="st"||e.oleh?" · Penyelenggara: "+esc(e.oleh):""}${e.saya?" · Anda sudah hadir ✓":""}${e.kelola?" · Ketuk untuk kelola":""}</small>${e.obs&&e.saya&&e.status!=="Dibatalkan"?(e.obsOk?`<small style="color:#067647;font-weight:600">Observasi sudah diisi ✓</small>`:e.obsLewat?`<small style="color:var(--red);font-weight:600">Observasi tidak dilaporkan (batas 2x24 jam sudah lewat)</small>`:`<span class=lnk role=button style="cursor:pointer;display:inline-block;margin-top:4px" onclick="event.stopPropagation();obsEvt('${esc(e.id)}')">Isi observasi</span>`):""}${isCancel&&e.catatan?`<small style="color:var(--red);font-weight:600">${esc(e.catatan)}</small>`:""}</a>`;
  }).join(""):"<p class=note style=margin-top:12px>Tidak ada jadwal yang sesuai dengan filter.</p>";
  if(EV_NEW){const el=document.getElementById("evc-"+EV_NEW);if(el){el.classList.add("flash");el.scrollIntoView({block:"center",behavior:"smooth"})}EV_NEW=""}
 }
@@ -1045,7 +1065,7 @@ function evtBaru(){const st=TP=="st",n=new Date(),t=d=>d.getFullYear()+"-"+p2(d.
 function obsEvt(id){const e=(EV_DATA||[]).find(x=>x.id===id);if(e)obsForm(e)}
 function obsForm(e){bukaForm("observasi");
  const set=(k,v)=>{const el=$("#f_"+k);if(!el||!v)return;if(el.tagName=="SELECT"&&![...el.options].some(o=>o.value===v)){el.add(new Option(v,v))}el.value=v};
- set("tanggal",e.mulai.slice(0,10));set("area",e.area);set("lokasi",e.lokasi)}
+ set("tanggal",e.mulai.slice(0,10));OBS_EVID=e.id;set("area",e.area);set("lokasi",e.lokasi)}
 async function evtSimpan(e){
  e.preventDefault();const b=$("button.go"),done=btnLoad(b,"Menyimpan jadwal...");msg("");
  procShow("Menyimpan jadwal","Mencatat "+TN().toLowerCase()+" baru...","Menyimpan ke Google Sheets",55);
@@ -1068,7 +1088,7 @@ async function evtKelola(id){
   B.innerHTML=`<div class=fcard><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><b>${esc(e.judul)}</b>${aktif?`<span class="live-pill"><i class="live-dot"></i>Live</span>`:""}</div><small>${esc(e.mulai)} s/d ${esc(e.selesai)} · ${esc(e.area)} / ${esc(e.lokasi)}${TP=="st"?" · Pemateri: "+esc(e.oleh||"-"):e.oleh?" · Penyelenggara: "+esc(e.oleh):""}</small><div class="r ${rCls}" style="margin-top:10px">${esc(e.status)} · ${ada.length} hadir</div>
 ${e.catatan?`<p class=note style="margin-top:10px;${e.status=="Dibatalkan"?"color:var(--red);font-weight:600":""}">${esc(e.catatan)}</p>`:""}
 ${r.kode?`<div style="text-align:center;margin-top:14px"><canvas id=qr style="max-width:100%;border-radius:12px;border:1px solid var(--line)"></canvas>${r.tetap?`<p class=note>QR ini <b>tetap</b> (tidak berganti) dan berlaku sampai sesi ditutup. Cetak lalu tempel di lokasi safety talk.</p><button type=button class=go style="width:100%" onclick="qrCetak()">Cetak QR (A4)</button>`:`<p class=note>Kode berganti tiap 30 detik. Minta peserta scan melalui aplikasi SAHABAT atau kamera HP.</p>`}</div>`:""}</div>
-<h3 class=sec>Daftar hadir (${ada.length})</h3>${ada.length?ada.map(x=>`<div class=cd><b>${esc(x.nama)}</b><small>${esc(x.dept)} · ${esc(x.waktu)}${e.obs?(x.obs?" · Observasi ✓":" · Observasi belum"):""}</small>${aktif?`<a class=lnk onclick="evtCoret('${esc(id)}','${esc(x.nik)}')">Coret dari daftar</a>`:""}</div>`).join(""):"<p class=note>Belum ada yang hadir.</p>"}
+<h3 class=sec>Daftar hadir (${ada.length})</h3>${ada.length?ada.map(x=>`<div class=cd><b>${esc(x.nama)}</b><small>${esc(x.dept)} · ${esc(x.waktu)}${e.obs?(x.obs?" · Observasi ✓":x.obsSt==="tidak"?` · <b style="color:var(--red)">Tidak melaporkan observasi</b>`:" · Observasi belum"):""}</small>${aktif?`<a class=lnk onclick="evtCoret('${esc(id)}','${esc(x.nik)}')">Coret dari daftar</a>`:""}</div>`).join(""):"<p class=note>Belum ada yang hadir.</p>"}
 ${e.status=="Berlangsung"||e.status=="Menunggu penutupan"?`<button class=go style="width:100%;margin-top:14px" onclick="evtTutup('${esc(id)}')">${TP=="gab"?"Tutup & Buat PICA Otomatis (.xlsx)":"Tutup dan isi hasil"}</button>`:""}
 ${TP=="gab"&&e.status!=="Dibatalkan"?`<button id=btn-pica-dl class=grnb style="width:100%;margin-top:10px" onclick="evtUnduhPica('${esc(id)}')">Download Format PICA & Daftar Hadir (.xlsx)</button>`:""}
 ${aktif?`<button class=warnb style="width:100%;margin-top:10px" onclick="evtBatal('${esc(id)}')">Batalkan jadwal</button>`:""}
@@ -1526,7 +1546,8 @@ function pad(c){if(!c)return;const g=c.getContext("2d");clr();g.lineWidth=3;g.li
  c.onpointerdown=e=>{on=1;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...P(e))};
  c.onpointermove=e=>{if(on){g.lineTo(...P(e));g.stroke();c.dataset.d=1}};c.onpointerup=()=>on=0}
 
-function bukaForm(n){cur=n;const F=FORMS[n],fields=getEffectiveFields(n),P=S.profil;shell(F.t,`<form class=fcard onsubmit="kirimF(event,'${n}')"><div class=ident>${esc(P.nama)} · NIK ${esc(P.nik)} · ${esc(P.jabatan)}</div><div class=grid>${fields.map(fld).join("")}</div>${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<div class=bar><button class=go>Kirim laporan</button><p id=msg></p></div></form>`,F.t,1);
+let OBS_EVID="";
+function bukaForm(n){OBS_EVID="";cur=n;const F=FORMS[n],fields=getEffectiveFields(n),P=S.profil;shell(F.t,`<form class=fcard onsubmit="kirimF(event,'${n}')"><div class=ident>${esc(P.nama)} · NIK ${esc(P.nik)} · ${esc(P.jabatan)}</div><div class=grid>${fields.map(fld).join("")}</div>${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<div class=bar><button class=go>Kirim laporan</button><p id=msg></p></div></form>`,F.t,1);
  const f=$("form");f.addEventListener("input",upd);f.addEventListener("change",upd);
  fields.forEach(x=>{if(x.d&&$("#f_"+x.k))$("#f_"+x.k).value=x.d()});const dp=$("#f_dept");if(dp&&dp.value){dp.style.pointerEvents="none";dp.tabIndex=-1;dp.style.background="#F2F5FA";dp.insertAdjacentHTML("afterend","<small>Otomatis dari Data Karyawan</small>")}pad($("#f_ttd"));if(n=="inspeksi"&&$("#tm"))tmb(false);upd()}
 
@@ -1569,6 +1590,7 @@ async function kirimF(e,n){S.kgt=0;
    else if(!["file","ttd","risk"].includes(t)&&el&&!el.disabled)f[x.k]=el.value});
   if(f.deptpic){const dv=$("#f_divpic");if(dv&&!dv.disabled&&dv.value)f.deptpic+=" - "+dv.value}
   if(n=="hazard"){const T=v("kategori")[0]=="T";f.tta=T?f.sub:[];f.kta=T?[]:f.sub;delete f.sub}
+  if(n==="observasi"&&OBS_EVID)f.evId=OBS_EVID;
   setQ([...Q(),{action:"sahabatForm",form:n,id:newId(),fotos,fotos2,fotoc,ttd:tt?tt.toDataURL("image/png"):"",f}]);
   procShow("Langkah 2 dari 2","Mengirim laporan ke server...","Menyinkronkan data & tanda tangan",82);
   const okSync=await kirimAntrian(true);
@@ -1689,7 +1711,7 @@ function aprAlert(n){
 function kgAlert(){
  const el=$("#kg-alert");if(!el)return;const L=S.kg||[],O=S.kgo||[],PC=S.kgp||{n:0,telat:0,me:0,meTelat:0};
  const pcA=(PC.me||PC.n)?`<a class="apr-alert kg" onclick="picaMon()" style="margin-top:8px"><span class=ti style="background:#fff;color:#B42318">${ic("clip")}</span><div>${PC.me?`<b>${PC.me} temuan inspeksi gabungan atas nama Anda${PC.meTelat?` (${PC.meTelat} terlambat)`:""}</b><small>Anda tercatat sebagai PIC. Ketuk untuk membuka Monitoring PICA.</small>`:""}${PC.n>PC.me||(!PC.me&&PC.n)?`<b${PC.me?` style="font-weight:600;font-size:13px;margin-top:6px;display:block"`:""}>${PC.n} temuan ${HSE()?"terlambat ":"departemen "}inspeksi gabungan${PC.telat?` (${PC.telat} terlambat)`:""}</b>${PC.me?"":"<small>Menunggu tindak lanjut. Ketuk untuk membuka Monitoring PICA.</small>"}`:""}</div></a>`:"";
- const ob=O.length?`<a class="apr-alert kg" onclick="obsForm(${esc(JSON.stringify(O[0]))})" style="margin-top:8px"><span class=ti style="background:#fff;color:#1D4ED8">${ic("eye")}</span><div><b>${O.length} observasi belum diisi</b><small>${esc(O[0].judul)} · ${esc(O[0].mulai.slice(5,10).split("-").reverse().join("/"))}. Ketuk untuk mengisi laporan observasi Anda.</small>${O.length>1?`<small>dan ${O.length-1} lainnya</small>`:""}</div></a>`:"";
+ const ob=O.length?`<a class="apr-alert kg" onclick="obsForm(${esc(JSON.stringify(O[0]))})" style="margin-top:8px"><span class=ti style="background:#fff;color:#1D4ED8">${ic("eye")}</span><div><b>${O.length} observasi belum diisi</b><small>${esc(O[0].judul)} · ${esc(O[0].mulai.slice(5,10).split("-").reverse().join("/"))}. Ketuk untuk mengisi laporan observasi Anda.${O[0].batas?` Batas isi: ${esc(O[0].batas.slice(8,10)+"/"+O[0].batas.slice(5,7)+" "+O[0].batas.slice(11))}.`:""}</small>${O.length>1?`<small>dan ${O.length-1} lainnya</small>`:""}</div></a>`:"";
  if(!L.length){el.innerHTML=ob+pcA;return}
  const w=x=>x.mulai.slice(5,10).split("-").reverse().join("/")+" "+x.mulai.slice(11,16);
  const baris=L.slice(0,3).map(x=>`<small style="display:block">${x.tipe==="st"?"Safety talk":"Inspeksi gabungan"} · ${esc(x.judul)} · ${w(x)}${x.status==="Berlangsung"?" · <b>sedang berlangsung</b>":""}</small>`).join("");
@@ -1850,19 +1872,29 @@ function picaRender(){
  const sum=$("#pica-sum");if(sum)sum.innerHTML=`<div class=fcard style="margin-top:12px"><div class=cap-head><div><small>Tingkat penyelesaian</small><div class=big>${pct}%</div></div><small>${n("Closed")} dari ${L.length} temuan sudah Closed</small></div><div class=pb><i style="width:${pct}%;background:var(--grn)"></i></div><div class=st-tiles><div class=st-tile><b>${L.length}</b><span>Total</span></div><div class=st-tile><b style="color:var(--amb)">${n("Open")}</b><span>Open</span></div><div class=st-tile><b style="color:var(--blue)">${n("Progress")}</b><span>Progress</span></div><div class=st-tile><b style="color:var(--grn)">${n("Closed")}</b><span>Closed</span></div><div class=st-tile><b style="color:var(--red)">${tl}</b><span>Terlambat</span></div></div></div>`;
  const cnt=$("#pk-count");if(cnt)cnt.innerHTML=`Menampilkan <b>${L.length}</b> dari ${PICA.length} temuan`;
  const box=$("#pica-list");if(!box)return;
- box.innerHTML=L.length?L.map(x=>{
-  const i=PICA.indexOf(x);
-  const th=(u,c)=>u?`<a class=pk-th href="${esc(u)}" data-cap="${c}"><img src="${esc(u)}" alt="${c}" loading=lazy><span>${c}</span></a>`:"";
-  return `<div class="cd pk ${x.telat?"h":x.s=="Progress"?"b":x.s=="Open"?"m":""}" id=pk-${i}>
-  <div class=pk-h><span class="ev-pill ${PICA_PILL[x.s]||""}">${esc(x.s)}</span>${x.telat?`<span class="ev-pill ev-p-Dibatalkan">Terlambat ${x.telat} hari</span>`:""}<span class=ev>${esc(x.evJudul)}${x.evTgl?" · "+esc(fmtTglIndo(x.evTgl)):""}</span></div>
+ const IC={Open:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',Progress:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',Closed:'<path d="M20 6 9 17l-5-5"/>'};
+ const sv=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+ const grp={};L.forEach(x=>{const d=x.evTgl||"-";(grp[d]=grp[d]||[]).push(x)});
+ const kartu=(x,last)=>{
+  const i=PICA.indexOf(x),T=fmtTglIndo;
+  const th=(u,c)=>`<a class=pk-th href="${esc(u)}" data-cap="${c}"><img src="${esc(u)}" alt="${c}" loading=lazy><span>Ketuk untuk perbesar</span></a>`;
+  const bisa=x.bisa&&(x.s!=="Closed"||PICA_HSE);
+  const trail=[`<li><i>✓</i><div><b>Temuan dicatat</b><span>${esc(x.evJudul)}${x.evTgl?" · "+esc(T(x.evTgl)):""}</span></div></li>`,
+   `<li><i>✓</i><div><b>Ditugaskan ke ${esc(x.p||"PIC")}</b><span>${esc(x.dp||"-")}</span></div></li>`];
+  if(x.tu)trail.push(`<li><i>✓</i><div><b>Status ${esc(x.s==="Progress"?"In Progress":x.s)}${x.cat?": "+esc(x.cat):""}</b><span>${esc(x.tu)} · ${esc(x.oleh||"-")}</span></div></li>`);
+  if(x.s==="Closed")trail.push(`<li><i>✓</i><div><b>Closed</b><span>${x.ta?esc(T(x.ta)):"-"}</span></div></li>`);
+  else trail.push(`<li class=p><i></i><div><b>Menunggu bukti perbaikan / verifikasi</b><span>Target ${x.tr?esc(T(x.tr)):"-"}</span></div></li>`);
+  return `<div class="tlw s-${x.s}${last?" last":""}"><span class=tl-n>${sv(IC[x.s]||IC.Open)}</span>
+  <div class="cd pk ${x.telat?"h":x.s=="Progress"?"b":x.s=="Open"?"m":""}" id=pk-${i}>
+  <div class=pk-h><span class="ev-pill ${PICA_PILL[x.s]||""}">${esc(x.s==="Progress"?"In Progress":x.s)}</span>${x.telat?`<span class="ev-pill ev-p-Dibatalkan">Terlambat ${x.telat} hari</span>`:""}<span class=ev>${esc(x.evJudul)}</span></div>
   <div class=pk-t>${esc(x.d)}</div>
   <div class=pk-ac><small>Tindakan perbaikan</small>${esc(x.t||"-")}</div>
-  <div class=kv><div><small>PIC</small><span>${esc(x.p||"-")}</span></div><div><small>Departemen</small><span>${esc(x.dp||"-")}</span></div><div class=w><small>Lokasi</small><span>${esc(x.l||"-")}</span></div><div><small>Rencana selesai</small><span class="${x.telat?"tl":""}">${esc(x.tr?fmtTglIndo(x.tr):"-")}</span></div><div><small>Aktual selesai</small><span>${esc(x.ta?fmtTglIndo(x.ta):"-")}</span></div></div>
-  ${x.tu?`<div class=pk-up>Update terakhir: <b>${esc(x.tu)}</b> oleh ${esc(x.oleh)}${x.cat?" · "+esc(x.cat):""}</div>`:""}
-  ${x.foto||x.fp?`<div class=pk-ph>${th(x.foto,"Foto temuan")}${th(x.fp,"Bukti perbaikan")}</div>`:""}
-  ${x.bisa&&(x.s!=="Closed"||PICA_HSE)?`<div class=pk-ac2><button type=button class="go sm-btn" onclick="picaEdit(${i})">Update status</button></div>`:""}
-  <div id=pk-f-${i}></div></div>`;
- }).join(""):"<p class=note style=margin-top:12px>Tidak ada temuan yang sesuai dengan filter.</p>";
+  <div class=kv><div><small>PIC</small><span>${esc(x.p||"-")}</span></div><div><small>Departemen</small><span>${esc(x.dp||"-")}</span></div><div class=w><small>Lokasi</small><span>${esc(x.l||"-")}</span></div><div><small>Rencana selesai</small><span class="${x.telat?"tl":""}">${esc(x.tr?T(x.tr):"-")}</span></div><div><small>Aktual selesai</small><span>${esc(x.ta?T(x.ta):"-")}</span></div></div>
+  <div class=pk-au><small>Jejak audit</small><ol>${trail.join("")}</ol></div>
+  <div class=pk-ph2><figure><figcaption>Foto temuan</figcaption>${x.foto?th(x.foto,"Foto temuan"):`<div class=pk-em>Tidak ada foto</div>`}</figure><figure><figcaption>Bukti perbaikan</figcaption>${x.fp?th(x.fp,"Bukti perbaikan"):`<div class=pk-em ${bisa?`onclick="picaEdit(${i})"`:""}>${bisa?"+ Unggah bukti":"Belum ada bukti"}</div>`}</figure></div>
+  ${bisa?`<button type=button class="go pk-full" onclick="picaEdit(${i})">Update status</button>`:""}
+  <div id=pk-f-${i}></div></div></div>`};
+ box.innerHTML=L.length?Object.keys(grp).sort().reverse().map(d=>`<div class=tl-d><span class=tl-dc>${sv('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>')}</span><div><b>${d==="-"?"Tanpa tanggal":esc(fmtTglIndo(d))}</b><br><small>Tanggal inspeksi · ${grp[d].length} temuan</small></div></div>`+grp[d].map((x,k)=>kartu(x,k===grp[d].length-1)).join("")).join(""):"<p class=note style=margin-top:12px>Tidak ada temuan yang sesuai dengan filter.</p>";
 }
 function picaEdit(i){
  const x=PICA[i],b=$("#pk-f-"+i);if(!x||!b)return;
