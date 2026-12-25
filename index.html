@@ -1640,6 +1640,7 @@ function pad(c){if(!c)return;const g=c.getContext("2d");clr();g.lineWidth=3;g.li
 
 
 /* ================= CHECKLIST INSPEKSI ONLINE ================= */
+const CL_PETA_DEF={"OFFICE":["Office","Klinik","Parkiran"],"PIT":["Pit Stop","Overburden","Top Soil","Jalan Tambang","Sump"],"DISPOSAL":["Disposal"],"ROM":["ROM / Stock Yard","Conveyor Crusher"],"JALAN HAULING":["Jalan Hauling"],"TPS LB3":[],"WORKSHOP / PIT SHOP":["Plant Workshop"],"WAREHOUSE":["Gudang"],"SETLING POND":["Settling Pond (KPL)","Liming"],"MESS":["MESS"],"KANTIN":["Dapur dan Kantin"],"TANGKI TIMBUN":["Fuel Maintank","Unloading Fuel"],"CONTAINER YARD (CY)":[],"NURSERY":[],"LAINNYA":["*"]};
 let CL={tpl:null,peta:null,nama:"",ans:{},done:false,_c:0};
 const CL_OP=[["tidak","Tidak ada"],["rusak","Rusak / Kurang"],["baik","Baik"],["na","N/A"]],CL_KODE=["AA","A","B","C"];
 async function clMuat(){
@@ -1647,9 +1648,9 @@ async function clMuat(){
  try{
   const r=await post({action:"sahabatChecklist",token:S.token});
   if(r.auth===false){login();return null}
-  if(r.success&&r.data&&r.data.length){CL.tpl=r.data;CL.peta=r.peta||null;try{localStorage.setItem("sahabat_cl2",JSON.stringify({d:r.data,p:CL.peta}))}catch(e){}return CL.tpl}
+  if(r.success&&r.data&&r.data.length){CL.tpl=r.data;CL.peta=r.peta||CL_PETA_DEF;try{localStorage.setItem("sahabat_cl2",JSON.stringify({d:r.data,p:CL.peta}))}catch(e){}return CL.tpl}
  }catch(e){}
- try{const c=JSON.parse(localStorage.getItem("sahabat_cl2")||"null");if(c&&c.d&&c.d.length){CL.tpl=c.d;CL.peta=c.p||null;return c.d}}catch(e){}
+ try{const c=JSON.parse(localStorage.getItem("sahabat_cl2")||"null");if(c&&c.d&&c.d.length){CL.tpl=c.d;CL.peta=c.p||CL_PETA_DEF;return c.d}}catch(e){}
  return null;
 }
 /* Form checklist yang relevan dengan Area kerja yang dipilih di form inspeksi.
