@@ -204,6 +204,7 @@ body.dlg-on{overflow:hidden}
 .hz-l svg{width:14px;height:14px;flex:none;margin-top:2px;color:#98A2B3}
 .hz-d{font-size:13.5px;color:#344054;margin-top:8px;line-height:1.45}
 .hz-f{margin-top:10px;font-size:11.5px;color:#98A2B3;display:flex;align-items:center;gap:6px}.hz-f svg{width:13px;height:13px}
+.ac-wrap{position:relative}.ac-list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(15,27,51,.14);z-index:20;overflow:hidden}.ac-it{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #EEF1F6;padding:11px 14px;font-size:14px;color:var(--ink);cursor:pointer;min-height:44px}.ac-it:last-child{border-bottom:0}.ac-it:active{background:#EEF3FF}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:12px}.kv>div{min-width:0}.kv>.w{grid-column:1/-1}
 .kv span{display:block;font-size:14px;color:var(--ink);font-weight:600;overflow-wrap:anywhere;line-height:1.4}.kv span.tl{color:var(--red)}
 .pk-up{margin-top:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}.pk-up b{color:var(--ink);font-size:13px}
@@ -573,9 +574,9 @@ ${waBlok((window._wa||{}).kontak,`Halo ${((window._wa||{}).kontak||{}).nama||"Ad
 <p class=alt2 style="margin-top:14px"><a onclick="login('masuk')">Kembali ke Masuk</a></p>`,
 nikbaru:`<h2>NIK belum terdaftar</h2><p class=sub>NIK <b>${esc((window._nb||{}).nik||"")}</b> belum ada di Data Karyawan. Isi data berikut agar admin HSE dapat mendaftarkannya.</p>
 <label>Nama lengkap<input id=nb-nama autocomplete=name placeholder="Sesuai data kepegawaian"></label>
-<label>Departemen<input id=nb-dept list=dl-nbd placeholder="Pilih atau ketik departemen" oninput="nbDiv()"></label><datalist id=dl-nbd>${picTree().map(x=>`<option value="${esc(x[0])}">`).join("")}</datalist>
+<label>Departemen<select id=nb-dept onchange="nbDiv()"><option value="">Pilih departemen</option>${nbDeptList().map(d=>`<option>${esc(d)}</option>`).join("")}</select></label>
 <label id=nb-divw hidden>Divisi<select id=nb-div></select></label>
-<label>Jabatan<input id=nb-jab placeholder="Contoh: Supervisor Safety"></label>
+<label>Jabatan<div class=ac-wrap><input id=nb-jab autocomplete=off placeholder="Ketik untuk melihat saran jabatan" oninput="nbJab()" onfocus="nbJab()" onblur="setTimeout(()=>{const b=$('#nb-jabl');if(b)b.hidden=true},180)"><div id=nb-jabl class=ac-list hidden></div></div></label>
 <label>Status karyawan<select id=nb-st><option value="">(pilih)</option><option>Permanent</option><option>Contractual</option><option>Harian</option><option>Lainnya</option></select></label>
 <label>Nomor WhatsApp Anda<input id=nb-wa type=tel inputmode=tel placeholder="08xxxxxxxxxx" onkeydown="if(event.key=='Enter')nikBaruKirim()"></label>
 <button id=btn-nb class=go onclick="nikBaruKirim()">Kirim permohonan NIK</button>
@@ -602,6 +603,19 @@ function waBlok(k,pesan){
  if(!n)return `<div class=fcard style="margin-top:14px"><small>Hubungi admin HSE agar permohonan Anda diproses. Nomor kontak belum diatur.</small></div>`;
  return `<div class=sos-card style="margin-top:14px"><b>${esc(k.nama||"Admin HSE")}</b><small>+${esc(n)} · Kabari lewat WhatsApp agar cepat diproses</small><div class=sos-acts style="grid-template-columns:1fr"><a class="sos-btn sos-wa" href="https://wa.me/${esc(n)}?text=${encodeURIComponent(pesan)}" target=_blank rel=noopener>${ic("wa")}Hubungi via WhatsApp</a></div></div>`;
 }
+function nbDeptList(){
+ const nb=window._nb||{},ref=(nb.ref&&nb.ref.dept)||[],seen={},out=[];
+ [...ref,...picTree().map(x=>x[0])].forEach(d=>{const k=String(d).trim().toLowerCase();if(k&&!seen[k]){seen[k]=1;out.push(String(d).trim())}});
+ return out.sort((a,b)=>a.localeCompare(b));
+}
+function nbJab(){
+ const i=$("#nb-jab"),l=$("#nb-jabl");if(!i||!l)return;
+ const q=i.value.trim().toLowerCase(),all=((window._nb||{}).ref||{}).jabatan||[];
+ const m=(q?all.filter(j=>j.toLowerCase().includes(q)):all).slice(0,6);
+ l.innerHTML=m.map(j=>`<button type=button class=ac-it onmousedown="event.preventDefault()" onclick="nbJabPilih(this.dataset.v)" data-v="${esc(j)}">${esc(j)}</button>`).join("");
+ l.hidden=!m.length||(m.length===1&&m[0].toLowerCase()===q);
+}
+function nbJabPilih(v){const i=$("#nb-jab");if(i)i.value=v;const l=$("#nb-jabl");if(l)l.hidden=true}
 function nbDiv(){
  const w=$("#nb-divw"),s=$("#nb-div");if(!w||!s)return;
  const dv=($("#nb-dept").value||"").trim().toUpperCase(),x=picTree().find(y=>y[0].toUpperCase()===dv),L=x?x[1]:[];
@@ -616,7 +630,7 @@ async function nikBaruKirim(){
  try{
   const r=await post({action:"sahabatMintaNik",nik:nb.nik,nama,dept,divisi:g("#nb-div"),jabatan:g("#nb-jab"),status:g("#nb-st"),wa});
   if(!r.success){done();return msg(r.message)}
-  window._nb={nik:nb.nik,nama,kontak:r.kontak};login("terkirim");
+  window._nb={nik:nb.nik,nama,kontak:r.kontak,ref:nb.ref};login("terkirim");
  }catch(e){done();msg("Tidak ada koneksi. Coba lagi.")}
 }
 async function auth(a){
@@ -632,7 +646,7 @@ async function auth(a){
  msg(isReg?"Mengirim permohonan pendaftaran akun...":"Langkah 1/2: Memverifikasi NIK & PIN...");
  try{
   const r=await post({action:a,nik,pin,email:isReg?em:undefined});
-  if(!r.success){done();if(r.nikBaru){window._nb={nik:r.nik,kontak:r.kontak};return login("nikbaru")}return msg(r.message)}
+  if(!r.success){done();if(r.nikBaru){window._nb={nik:r.nik,kontak:r.kontak,ref:r.ref};return login("nikbaru")}return msg(r.message)}
   if(isReg){done();if(r.autoApprove)return msg("Akun Developer aktif! Silakan kembali ke Masuk.");window._wa={nama:r.nama,nik,kontak:r.kontak};return login("tunggu")}
   S.token=r.token;S.profil=r.profil;
   let md=r.masters;
@@ -2618,7 +2632,7 @@ async function devReqNik(){
 function devReqTambah(i){
  const q=DEV_REQ[i];if(!q)return;devKarForm(-1);
  const set=(id,v)=>{const e=$(id);if(e)e.value=v||""};
- set("#kr-nik",q.nik);set("#kr-nama",q.nama);set("#kr-st",q.status);set("#kr-dept",q.dept);set("#kr-jab",q.jabatan);
+ set("#kr-nik",q.nik);set("#kr-nama",q.nama);set("#kr-st",q.status);{const sd=$("#kr-dept");if(sd&&q.dept&&![...sd.options].some(o=>o.value.toLowerCase()===q.dept.toLowerCase()))sd.add(new Option(q.dept,q.dept));const m=sd&&[...sd.options].find(o=>o.value.toLowerCase()===String(q.dept).toLowerCase());if(m)sd.value=m.value}set("#kr-jab",q.jabatan);
  const d=$("#kr-div");if(d)d.dataset.v=q.divisi||"";devKarDiv();
  $("#kar-form").scrollIntoView({behavior:"smooth",block:"center"});
 }
@@ -2656,7 +2670,7 @@ function devFilterKar(){
  if(DEV_KAR_FLASH){const i=DEV_KAR.findIndex(x=>x.nik===DEV_KAR_FLASH),el=$("#kr-c-"+i);if(el){el.classList.add("flash");el.scrollIntoView({block:"center",behavior:"smooth"})}DEV_KAR_FLASH=""}
 }
 function devKarForm(idx){
- const x=idx>=0?DEV_KAR[idx]:{nik:"",nama:"",status:"",grup:"",lvl:"",dept:"",jabatan:"",divisi:""},dps=[...new Set([...(S.masters?.dept||[]),...DEV_KAR.map(k=>k.dept)].filter(Boolean))].sort();
+ const x=idx>=0?DEV_KAR[idx]:{nik:"",nama:"",status:"",grup:"",lvl:"",dept:"",jabatan:"",divisi:""},dps=(()=>{const seen={},o=[];[...(S.masters?.dept||[]),...DEV_KAR.map(k=>k.dept),...picTree().map(t=>t[0])].forEach(d=>{const k=String(d||"").trim().toLowerCase();if(k&&!seen[k]){seen[k]=1;o.push(String(d).trim())}});return o.sort((a,b)=>a.localeCompare(b))})();
  $("#kar-form").innerHTML=`<form class=tm style="margin-top:12px" onsubmit="devKarSimpan(event,${idx})">
   <b>${idx>=0?"Edit data karyawan":"Tambah karyawan baru"}</b>
   <div class=grid>
@@ -2665,11 +2679,10 @@ function devKarForm(idx){
    <label>Status<input id=kr-st list=dl-kst value="${esc(x.status)}" placeholder="Permanent / Contractual / Harian"></label>
    <label>Position group<input id=kr-grup list=dl-kgr value="${esc(x.grup)}" placeholder="Pilih atau ketik"></label>
    <label>No level<input id=kr-lvl inputmode=numeric value="${esc(x.lvl)}" placeholder="1 - 8"></label>
-   <label>Departemen<input id=kr-dept required list=dl-kdept value="${esc(x.dept)}" placeholder="Pilih atau ketik departemen" oninput="devKarDiv()"></label>
+   <label>Departemen<select id=kr-dept required onchange="devKarDiv()"><option value="">Pilih departemen</option>${[...new Set([...dps,x.dept].filter(Boolean))].sort((a,b)=>a.localeCompare(b)).map(d=>`<option${d===x.dept?" selected":""}>${esc(d)}</option>`).join("")}</select></label>
    <label id=kr-divw hidden>Divisi<select id=kr-div data-v="${esc(x.divisi||"")}"></select></label>
    <label>Job title (jabatan)<input id=kr-jab value="${esc(x.jabatan)}"></label>
   </div>
-  <datalist id=dl-kdept>${dps.map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
   <datalist id=dl-kst>${[...new Set(["Permanent","Contractual","Harian",...DEV_KAR.map(k=>k.status)].filter(Boolean))].map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
   <datalist id=dl-kgr>${[...new Set(DEV_KAR.map(k=>k.grup).filter(Boolean))].sort().map(d=>`<option value="${esc(d)}">`).join("")}</datalist>
   ${idx>=0?`<small>NIK tidak dapat diubah karena terhubung ke akun SAHABAT. Untuk salah NIK, hapus lalu tambahkan ulang.</small>`:""}
