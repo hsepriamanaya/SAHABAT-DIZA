@@ -568,6 +568,21 @@ daftar:`<h2>Daftar akun baru</h2><p class=sub>Gunakan NIK karyawan. Akun aktif s
 <label>Ulangi PIN<input id=pin2 type=password inputmode=numeric maxlength=6 autocomplete=new-password placeholder="Ketik ulang PIN" onkeydown="if(event.key=='Enter')auth('sahabatDaftar')"></label>
 <button id=btn-reg class=go onclick="auth('sahabatDaftar')">Daftar</button>
 <p id=msg></p><p class=alt2>Sudah punya akun? <a onclick="login('masuk')">Masuk</a></p>`,
+tunggu:`<h2>Pendaftaran terkirim</h2><p class=sub>Akun ${esc((window._wa||{}).nama||"Anda")} sedang menunggu persetujuan admin HSE. Hubungi admin agar segera diproses, lalu masuk dengan NIK dan PIN.</p>
+${waBlok((window._wa||{}).kontak,`Halo ${((window._wa||{}).kontak||{}).nama||"Admin HSE"}, saya ${(window._wa||{}).nama||""} (NIK ${(window._wa||{}).nik||""}) sudah mendaftar akun SAHABAT dan menunggu persetujuan HSE. Mohon dibantu. Terima kasih.`)}
+<p class=alt2 style="margin-top:14px"><a onclick="login('masuk')">Kembali ke Masuk</a></p>`,
+nikbaru:`<h2>NIK belum terdaftar</h2><p class=sub>NIK <b>${esc((window._nb||{}).nik||"")}</b> belum ada di Data Karyawan. Isi data berikut agar admin HSE dapat mendaftarkannya.</p>
+<label>Nama lengkap<input id=nb-nama autocomplete=name placeholder="Sesuai data kepegawaian"></label>
+<label>Departemen<input id=nb-dept list=dl-nbd placeholder="Pilih atau ketik departemen" oninput="nbDiv()"></label><datalist id=dl-nbd>${picTree().map(x=>`<option value="${esc(x[0])}">`).join("")}</datalist>
+<label id=nb-divw hidden>Divisi<select id=nb-div></select></label>
+<label>Jabatan<input id=nb-jab placeholder="Contoh: Supervisor Safety"></label>
+<label>Status karyawan<select id=nb-st><option value="">(pilih)</option><option>Permanent</option><option>Contractual</option><option>Harian</option><option>Lainnya</option></select></label>
+<label>Nomor WhatsApp Anda<input id=nb-wa type=tel inputmode=tel placeholder="08xxxxxxxxxx" onkeydown="if(event.key=='Enter')nikBaruKirim()"></label>
+<button id=btn-nb class=go onclick="nikBaruKirim()">Kirim permohonan NIK</button>
+<p id=msg></p><p class=alt2><a onclick="login('daftar')">Kembali</a></p>`,
+terkirim:`<h2>Permohonan terkirim</h2><p class=sub>Data NIK <b>${esc((window._nb||{}).nik||"")}</b> sudah masuk ke admin HSE. Kabari admin agar segera ditambahkan, lalu daftar akun dengan NIK tersebut.</p>
+${waBlok((window._nb||{}).kontak,`Halo ${((window._nb||{}).kontak||{}).nama||"Admin HSE"}, saya ${(window._nb||{}).nama||""} sudah mengirim permohonan pendaftaran NIK ${(window._nb||{}).nik||""} di SAHABAT. Mohon diproses. Terima kasih.`)}
+<p class=alt2 style="margin-top:14px"><a onclick="login('daftar')">Kembali ke Daftar akun</a></p>`,
 lupa:`<h2>Lupa PIN</h2><p class=sub>Masukkan NIK. Kode reset 6 angka dikirim ke email yang terdaftar pada akun Anda.</p>
 <label>NIK<input id=nik autocomplete=username placeholder="002.24.01287" onkeydown="if(event.key=='Enter')lupaKirim()"></label>
 <button id=btn-lp class=go onclick="lupaKirim()">Kirim kode ke email</button>
@@ -582,6 +597,28 @@ $("#app").innerHTML=`<div class=lg><section class=lh><div class=lgc><img alt="SA
 const n=$("#nik");if(n&&window._lpNik)n.value=window._lpNik;pwaRender();
 if(mode==="kode"&&window._lpMail)$("#lp-info").textContent="Kode dikirim ke "+window._lpMail+". Berlaku 15 menit.";
 }
+function waBlok(k,pesan){
+ const n=k&&k.nomor;
+ if(!n)return `<div class=fcard style="margin-top:14px"><small>Hubungi admin HSE agar permohonan Anda diproses. Nomor kontak belum diatur.</small></div>`;
+ return `<div class=sos-card style="margin-top:14px"><b>${esc(k.nama||"Admin HSE")}</b><small>+${esc(n)} · Kabari lewat WhatsApp agar cepat diproses</small><div class=sos-acts style="grid-template-columns:1fr"><a class="sos-btn sos-wa" href="https://wa.me/${esc(n)}?text=${encodeURIComponent(pesan)}" target=_blank rel=noopener>${ic("wa")}Hubungi via WhatsApp</a></div></div>`;
+}
+function nbDiv(){
+ const w=$("#nb-divw"),s=$("#nb-div");if(!w||!s)return;
+ const dv=($("#nb-dept").value||"").trim().toUpperCase(),x=picTree().find(y=>y[0].toUpperCase()===dv),L=x?x[1]:[];
+ s.innerHTML=`<option value="">(tanpa divisi)</option>`+L.map(d=>`<option>${esc(d)}</option>`).join("");w.hidden=!L.length;
+}
+async function nikBaruKirim(){
+ const g=i=>($(i)?.value||"").trim(),nb=window._nb||{},nama=g("#nb-nama"),dept=g("#nb-dept"),wa=g("#nb-wa");
+ if(nama.length<3)return msg("Nama lengkap wajib diisi.");
+ if(!dept)return msg("Departemen wajib diisi.");
+ if(String(wa).replace(/\D/g,"").length<8)return msg("Nomor WhatsApp wajib diisi.");
+ const done=btnLoad($("#btn-nb"),"Mengirim...");msg("Mengirim permohonan...");
+ try{
+  const r=await post({action:"sahabatMintaNik",nik:nb.nik,nama,dept,divisi:g("#nb-div"),jabatan:g("#nb-jab"),status:g("#nb-st"),wa});
+  if(!r.success){done();return msg(r.message)}
+  window._nb={nik:nb.nik,nama,kontak:r.kontak};login("terkirim");
+ }catch(e){done();msg("Tidak ada koneksi. Coba lagi.")}
+}
 async function auth(a){
  const isReg=a=="sahabatDaftar",btn=$(isReg?"#btn-reg":"#btn-login");
  const nik=($("#nik")?.value||"").trim(),pin=$("#pin")?.value||"",em=($("#em")?.value||"").trim();
@@ -595,8 +632,8 @@ async function auth(a){
  msg(isReg?"Mengirim permohonan pendaftaran akun...":"Langkah 1/2: Memverifikasi NIK & PIN...");
  try{
   const r=await post({action:a,nik,pin,email:isReg?em:undefined});
-  if(!r.success){done();return msg(r.message)}
-  if(isReg){done();return msg(r.autoApprove?"Akun Developer aktif! Silakan kembali ke Masuk.":"Pendaftaran terkirim. Tunggu persetujuan admin HSE, lalu masuk dengan NIK dan PIN.")}
+  if(!r.success){done();if(r.nikBaru){window._nb={nik:r.nik,kontak:r.kontak};return login("nikbaru")}return msg(r.message)}
+  if(isReg){done();if(r.autoApprove)return msg("Akun Developer aktif! Silakan kembali ke Masuk.");window._wa={nama:r.nama,nik,kontak:r.kontak};return login("tunggu")}
   S.token=r.token;S.profil=r.profil;
   let md=r.masters;
   if(!md){
@@ -1756,7 +1793,7 @@ async function kgPoll(force){
 function dvAlert(){
  const el=$("#dv-alert");if(!el)return;const D=S.dv||{},tot=(D.akun||0)+(D.bnd||0);
  if(!DEV()||!tot){el.innerHTML="";return}
- const b=[D.akun?D.akun+" permohonan akun":"",D.bnd?D.bnd+" banding temuan":""].filter(Boolean).join(" · ");
+ const b=[D.akun?D.akun+" permohonan akun / NIK baru":"",D.bnd?D.bnd+" banding temuan":""].filter(Boolean).join(" · ");
  const tuju=D.akun&&!D.bnd?"'akun'":D.bnd&&!D.akun?"'bnd'":"";
  el.innerHTML=`<a class=apr-alert onclick="bukaDev(${tuju})"><span class=ti style="background:#fff;color:#B26A00">${ic("dev")}</span><div><b>Perlu ditinjau (Developer)</b><small>${b}</small></div></a>`;
 }
@@ -2559,6 +2596,7 @@ async function devRenderKar(soft){
    </div>
    <div class=dev-acts><button type=button class="go sm-btn" onclick="devKarForm(-1)">+ Tambah karyawan</button><button type=button class="ghost sm-btn" onclick="devKarImportForm()">Impor dari Excel</button></div>
    <div id=kar-form></div>
+   <div id=kar-req></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
     <input id=kar-q style="flex:2 1 200px;min-height:40px;padding:0 12px" placeholder="Cari nama, NIK, departemen, jabatan..." oninput="DEV_KAR_MAX=60;devFilterKar()">
     <select id=kar-dp style="flex:1 1 150px;min-height:40px;padding:0 10px" onchange="DEV_KAR_MAX=60;devFilterKar()"><option value="">Semua departemen</option>${dps.map(d=>`<option>${esc(d)}</option>`).join("")}</select>
@@ -2568,8 +2606,25 @@ async function devRenderKar(soft){
    <div id=kar-list></div>
   </div>`;
   if(DEV_KAR_FL0&&$("#kar-fl"))$("#kar-fl").value=DEV_KAR_FL0;DEV_KAR_FL0="";
-  devKarSum();devFilterKar();
+  devKarSum();devFilterKar();devReqNik();
  }catch(e){B.classList.remove("busy");B.innerHTML=`<p class=note>Gagal memuat data karyawan: ${esc(e.message)}</p>`}
+}
+let DEV_REQ=[];
+async function devReqNik(){
+ const b=$("#kar-req");if(!b)return;
+ try{const r=await post({action:"devNikMinta",token:S.token});if(!r.success)return;DEV_REQ=r.data||[]}catch(e){return}
+ b.innerHTML=DEV_REQ.length?`<div style="margin-top:12px;border:1.5px solid #F7B86B;background:#FFF8EC;border-radius:14px;padding:12px"><b style="color:#7A4B00">Permintaan NIK baru (${DEV_REQ.length})</b><small style="display:block;color:#8A5A10;margin-bottom:6px">Pemohon belum ada di Data Karyawan. Tambahkan lalu mereka dapat mendaftar akun.</small>${DEV_REQ.map((q,i)=>`<div class=cd style="margin-top:8px;padding:10px 12px"><b>${esc(q.nama)}</b> <small>· ${esc(q.nik)}</small><br><small>${esc(q.dept)}${q.divisi?" - "+esc(q.divisi):""}${q.jabatan?" · "+esc(q.jabatan):""}${q.status?" · "+esc(q.status):""}</small><div class=dev-acts><button type=button class="go sm-btn kr-b" onclick="devReqTambah(${i})">Tambahkan karyawan</button>${waNum(q.wa)?`<a class="ghost sm-btn kr-b" style="display:inline-flex;align-items:center;text-decoration:none" target=_blank rel=noopener href="https://wa.me/${waNum(q.wa)}?text=${encodeURIComponent("Halo "+q.nama+", permohonan NIK "+q.nik+" Anda di SAHABAT sudah kami terima.")}">Chat WA</a>`:""}<button type=button class="danb sm-btn kr-b" onclick="devReqTolak(${i})">Tolak</button></div></div>`).join("")}</div>`:"";
+}
+function devReqTambah(i){
+ const q=DEV_REQ[i];if(!q)return;devKarForm(-1);
+ const set=(id,v)=>{const e=$(id);if(e)e.value=v||""};
+ set("#kr-nik",q.nik);set("#kr-nama",q.nama);set("#kr-st",q.status);set("#kr-dept",q.dept);set("#kr-jab",q.jabatan);
+ const d=$("#kr-div");if(d)d.dataset.v=q.divisi||"";devKarDiv();
+ $("#kar-form").scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function devReqTolak(i){
+ const q=DEV_REQ[i];if(!q||!await ask("Tolak permintaan NIK "+q.nik+" ("+q.nama+")?",{judul:"Tolak permintaan?",ok:"Tolak",bahaya:1}))return;
+ try{const r=await post({action:"devNikMintaTutup",token:S.token,nik:q.nik,hasil:"Ditolak"});if(!r.success)throw new Error(r.message);toast(r.message,"ok");devReqNik()}catch(e){toast("Gagal: "+e.message,"err")}
 }
 function devFilterKar(){
  const box=$("#kar-list");if(!box)return;
@@ -2638,7 +2693,7 @@ async function devKarSimpan(e,idx){
   if(tambah)DEV_KAR.push(it);else Object.assign(DEV_KAR[idx],{nama:it.nama,status:it.status,grup:it.grup,lvl:it.lvl,dept:it.dept,jabatan:it.jabatan,divisi:it.divisi||""});
   DEV_KAR_FLASH=it.nik;
   if(tambah&&$("#kar-q"))$("#kar-q").value=it.nik;
-  $("#kar-form").innerHTML="";devKarSum();devFilterKar();toast(r.message,"ok");devSegarMasters();
+  $("#kar-form").innerHTML="";devKarSum();devFilterKar();toast(r.message,"ok");devSegarMasters();if(tambah)devReqNik();
  }catch(err){done();toast("Gagal: "+err.message,"err")}
 }
 async function devKarSap(idx,el){
