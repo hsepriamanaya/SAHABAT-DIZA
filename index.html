@@ -205,6 +205,19 @@ body.dlg-on{overflow:hidden}
 .hz-d{font-size:13.5px;color:#344054;margin-top:8px;line-height:1.45}
 .hz-f{margin-top:10px;font-size:11.5px;color:#98A2B3;display:flex;align-items:center;gap:6px}.hz-f svg{width:13px;height:13px}
 .ac-wrap{position:relative}.ac-list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(15,27,51,.14);z-index:20;overflow:hidden}.ac-it{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #EEF1F6;padding:11px 14px;font-size:14px;color:var(--ink);cursor:pointer;min-height:44px}.ac-it:last-child{border-bottom:0}.ac-it:active{background:#EEF3FF}
+
+/* ---- checklist online ---- */
+#clov{position:fixed;inset:0;z-index:9000;background:var(--bg);display:none;flex-direction:column}#clov.on{display:flex}
+.cl-top{background:var(--navy);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;flex:none}.cl-top b{font-size:16px;flex:1}.cl-top button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;min-height:36px;padding:0 12px;font-weight:700}
+.cl-bd{flex:1;overflow-y:auto;padding:12px 14px 90px;max-width:760px;width:100%;margin:0 auto}
+.cl-it{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}.cl-it.err{border-color:var(--red);background:#FFF8F8}
+.cl-it b{display:block;font-size:14.5px;color:var(--ink);line-height:1.35}.cl-it small{display:block;color:var(--mut);font-size:12.5px;margin:3px 0 9px;line-height:1.4}
+.cl-sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cl-sg button{min-height:42px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-size:12px;font-weight:700;color:var(--mut);padding:2px}
+.cl-sg button.on.tidak{background:#FEE4E2;border-color:#D92D20;color:#B42318}.cl-sg button.on.rusak{background:#FFF1D6;border-color:#F79009;color:#B54708}.cl-sg button.on.baik{background:#DCFAE6;border-color:#12B76A;color:#067647}.cl-sg button.on.na{background:#EEF1F6;border-color:#98A2B3;color:#344054}
+.cl-ex{margin-top:9px;display:grid;gap:8px}.cl-kd{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mut);font-weight:700}.cl-kd button{min-width:46px;min-height:36px;border:1.5px solid var(--line);background:#fff;border-radius:9px;font-weight:800;color:var(--ink)}.cl-kd button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cl-ex input{min-height:40px}
+.cl-ft{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center}.cl-ft span{flex:1;font-size:13px;font-weight:700;color:var(--ink)}.cl-ft button{min-height:46px;padding:0 18px}
+.cl-box{border:1.5px dashed #9CB7F0;background:#F3F7FF;border-radius:14px;padding:12px}.cl-box b{display:block;color:var(--navy)}.cl-box small{display:block;color:var(--mut);margin:3px 0 8px}
 .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:12px}.kv>div{min-width:0}.kv>.w{grid-column:1/-1}
 .kv span{display:block;font-size:14px;color:var(--ink);font-weight:600;overflow-wrap:anywhere;line-height:1.4}.kv span.tl{color:var(--red)}
 .pk-up{margin-top:10px;font-size:13px;color:var(--mut);border-top:1px dashed var(--line);padding-top:8px}.pk-up b{color:var(--ink);font-size:13px}
@@ -1508,7 +1521,7 @@ hazard:{t:"Hazard report",f:[DEPT(D10),{k:"tanggal",l:"Tanggal kejadian",t:"date
  {k:"foto",l:"Dokumentasi pelaporan (maks. 3 foto)",t:"file"},{k:"status",l:"Status temuan",t:"sel",op:ST},
  {k:"fotoc",l:"Foto closing",t:"file",w:()=>v("status")=="Closed"},{k:"closedby",l:"Di closing oleh",w:()=>v("status")=="Closed",d:()=>S.profil.nama},TTD]},
 inspeksi:{t:"Inspeksi",f:[DEPT(D11),{k:"judul",l:"Judul inspeksi"},{k:"tanggal",l:"Tanggal inspeksi",t:"date"},{k:"area",l:"Area kerja",t:"sel",op:()=>AR("inspeksi")},{k:"lokasi",l:"Detail lokasi inspeksi"},{k:"temuan",t:"temuan"},
- {k:"foto",l:"Dokumentasi pelaksanaan inspeksi",t:"file"},{k:"foto2",l:"Bukti checklist inspeksi",t:"file"},TTD]},
+ {k:"foto",l:"Dokumentasi pelaksanaan inspeksi",t:"file"},{k:"foto2",l:"Bukti checklist inspeksi (foto checklist kertas)",t:"file",o:1},TTD]},
 observasi:{t:"Observasi",f:[DEPT(D11),{k:"tanggal",l:"Tanggal observasi",t:"date"},{k:"area",l:"Area kerja",t:"sel",op:()=>AR("observasi")},{k:"lokasi",l:"Detail lokasi observasi"},
  {k:"nama",l:"Objek yang diobservasi: nama karyawan",t:"emp"},{k:"jabatan",l:"Objek yang diobservasi: jabatan"},{k:"deskripsi",l:"Deskripsi temuan observasi (jelaskan penyimpangan dari pekerjaan yang dilakukan)",t:"ta",o:1},
  {k:"tindakan",l:"Tindakan perbaikan",t:"ta",o:1},{k:"foto",l:"Dokumentasi pelaksanaan observasi",t:"file",o:1},TTD]},
@@ -1625,10 +1638,136 @@ function pad(c){if(!c)return;const g=c.getContext("2d");clr();g.lineWidth=3;g.li
  c.onpointerdown=e=>{on=1;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...P(e))};
  c.onpointermove=e=>{if(on){g.lineTo(...P(e));g.stroke();c.dataset.d=1}};c.onpointerup=()=>on=0}
 
+
+/* ================= CHECKLIST INSPEKSI ONLINE ================= */
+let CL={tpl:null,nama:"",ans:{},done:false};
+const CL_OP=[["tidak","Tidak ada"],["rusak","Rusak / Kurang"],["baik","Baik"],["na","N/A"]],CL_KODE=["AA","A","B","C"];
+async function clMuat(){
+ if(CL.tpl)return CL.tpl;
+ try{
+  const r=await post({action:"sahabatChecklist",token:S.token});
+  if(r.auth===false){login();return null}
+  if(r.success&&r.data&&r.data.length){CL.tpl=r.data;try{localStorage.setItem("sahabat_cl",JSON.stringify(r.data))}catch(e){}return CL.tpl}
+ }catch(e){}
+ try{const c=JSON.parse(localStorage.getItem("sahabat_cl")||"null");if(c&&c.length){CL.tpl=c;return c}}catch(e){}
+ return null;
+}
+function clBox(){
+ const b=$("#cl-box");if(!b)return;
+ const t=CL.done&&CL.tpl?CL.tpl.find(x=>x.n===CL.nama):null;
+ if(t){
+  const c=clHitung(t);
+  b.innerHTML=`<div class=cl-box style="border-style:solid;background:#EAFBF1;border-color:#7AD6A0"><b>✓ Checklist online: ${esc(t.n)}</b><small>${c.baik} baik · ${c.rusak} rusak/kurang · ${c.tidak} tidak ada · ${c.na} N/A. Gambar checklist dibuat otomatis saat inspeksi dikirim.</small><div class=dev-acts><button type=button class="ghost sm-btn" onclick="clBuka()">Ubah checklist</button><button type=button class="danb sm-btn" onclick="clHapus()">Hapus</button></div></div>`;
+ }else b.innerHTML=`<div class=cl-box><b>Lupa membawa checklist kertas?</b><small>Isi checklist langsung di HP. Hasilnya otomatis menjadi lampiran checklist inspeksi.</small><button type=button class="go sm-btn" onclick="clBuka()">Isi checklist online</button></div>`;
+}
+function clHitung(t){const c={baik:0,rusak:0,tidak:0,na:0};t.i.forEach((_,i)=>{const a=CL.ans[i];if(a&&c[a.s]!=null)c[a.s]++});return c}
+function clHapus(){CL.done=false;CL.ans={};clBox();const f=$("#f_foto2");if(f)f.disabled=false}
+async function clBuka(){
+ const T=await clMuat();
+ if(!T){toast("Daftar checklist belum bisa dimuat. Periksa koneksi lalu coba lagi.","err");return}
+ if(!CL.nama){
+  const ar=($("#f_area")?.value||"").toLowerCase();
+  const m=T.find(x=>ar&&(x.n.toLowerCase().includes(ar)||ar.includes(x.n.toLowerCase())));
+  CL.nama=(m||T[0]).n;
+ }
+ let o=$("#clov");if(!o){o=document.createElement("div");o.id="clov";document.body.appendChild(o)}
+ clGambarUI();o.classList.add("on");document.body.style.overflow="hidden";
+}
+function clTutup(){const o=$("#clov");if(o)o.classList.remove("on");document.body.style.overflow=""}
+function clGambarUI(){
+ const o=$("#clov"),T=CL.tpl,t=T.find(x=>x.n===CL.nama)||T[0];
+ const isi=Object.keys(CL.ans).filter(i=>CL.ans[i].s).length;
+ o.innerHTML=`<div class=cl-top><b>Checklist inspeksi</b><button type=button onclick="clTutup()">Tutup</button></div>
+ <div class=cl-bd><label>Area / form<select onchange="clGanti(this.value)">${T.map(x=>`<option value="${esc(x.n)}"${x.n===t.n?" selected":""}>${esc(x.n)}</option>`).join("")}</select></label>
+ <p class=note style="margin:6px 0 0">${esc(t.j)} · ${t.i.length} butir. Kode bahaya: AA kritikal (stop & perbaiki segera) · A tinggi (12 jam) · B sedang (3 hari) · C rendah (7 hari).</p>
+ ${t.i.map((it,i)=>{const a=CL.ans[i]||{};return `<div class="cl-it" id=cli-${i}><b>${i+1}. ${esc(it[0])}</b>${it[1]?`<small>${esc(it[1])}</small>`:`<small></small>`}
+  <div class=cl-sg>${CL_OP.map(([k,l])=>`<button type=button class="${k}${a.s===k?" on":""}" onclick="clJawab(${i},'${k}')">${l}</button>`).join("")}</div>
+  ${a.s==="tidak"||a.s==="rusak"?`<div class=cl-ex><div class=cl-kd>Kode bahaya ${CL_KODE.map(k=>`<button type=button class="${a.k===k?"on":""}" onclick="clKode(${i},'${k}')">${k}</button>`).join("")}</div><input placeholder="Catatan (opsional)" value="${esc(a.c||"")}" oninput="clCat(${i},this.value)"></div>`:""}</div>`}).join("")}</div>
+ <div class=cl-ft><span id=cl-prog>${isi} dari ${t.i.length} butir terisi</span><button type=button class=go onclick="clSelesai()">Simpan checklist</button></div>`;
+}
+function clProg(){const t=CL.tpl.find(x=>x.n===CL.nama),n=Object.keys(CL.ans).filter(i=>CL.ans[i].s).length,p=$("#cl-prog");if(p)p.textContent=n+" dari "+t.i.length+" butir terisi"}
+async function clGanti(n){
+ if(Object.keys(CL.ans).length&&!await ask("Jawaban checklist yang sudah diisi akan dikosongkan.",{judul:"Ganti area?",ok:"Ganti"})){clGambarUI();return}
+ CL.nama=n;CL.ans={};clGambarUI();
+}
+function clJawab(i,k){
+ const a=CL.ans[i]=CL.ans[i]||{};a.s=k;if(k==="baik"||k==="na"){delete a.k;delete a.c}
+ const y=window.scrollY,bd=$(".cl-bd"),st=bd?bd.scrollTop:0;clGambarUI();const b2=$(".cl-bd");if(b2)b2.scrollTop=st;
+}
+function clKode(i,k){const a=CL.ans[i];a.k=k;const st=$(".cl-bd").scrollTop;clGambarUI();$(".cl-bd").scrollTop=st}
+function clCat(i,v){CL.ans[i].c=v}
+function clSelesai(){
+ const t=CL.tpl.find(x=>x.n===CL.nama);let pertama=-1,pesan="";
+ t.i.forEach((_,i)=>{const a=CL.ans[i],el=$("#cli-"+i);let bad=false;
+  if(!a||!a.s){bad=true;pesan=pesan||"Masih ada butir yang belum dijawab."}
+  else if((a.s==="tidak"||a.s==="rusak")&&!a.k){bad=true;pesan="Butir Tidak ada / Rusak wajib diberi kode bahaya (AA, A, B, atau C)."}
+  if(el)el.classList.toggle("err",bad);if(bad&&pertama<0)pertama=i});
+ if(pertama>=0){toast(pesan,"warn");$("#cli-"+pertama)?.scrollIntoView({behavior:"smooth",block:"center"});return}
+ CL.done=true;clTutup();clBox();const f=$("#f_foto2");if(f){f.required=false}
+ toast("Checklist tersimpan. Lanjutkan mengisi form inspeksi.","ok");
+}
+// ---- membuat gambar checklist terisi (1-3 halaman JPEG) ----
+async function clGambar(ttdCanvas){
+ const t=CL.tpl.find(x=>x.n===CL.nama),W=1100,M=30,FS=15,LH=20,P=S.profil||{};
+ const col=[["No",40],["HAL YANG DIPERIKSA",230],["STANDAR REFERENSI",370],["TIDAK ADA",70],["RUSAK/KURANG",90],["BAIK",60],["N/A",50],["KODE",50]];
+ const sum=col.reduce((s,c)=>s+c[1],0),sc=(W-2*M)/sum;col.forEach(c=>c[1]=Math.round(c[1]*sc));
+ const m=document.createElement("canvas").getContext("2d");m.font=`${FS}px Arial`;
+ const wrap=(ctx,tx,w)=>{const out=[];String(tx||"").split("\n").forEach(par=>{let ln="";par.split(" ").forEach(wd=>{const tt=ln?ln+" "+wd:wd;if(ctx.measureText(tt).width>w&&ln){out.push(ln);ln=wd}else ln=tt});out.push(ln)});return out};
+ const rows=t.i.map((it,i)=>{const a=CL.ans[i]||{};const hl=wrap(m,it[0],col[1][1]-14),sl=wrap(m,it[1],col[2][1]-14),cl=a.c?wrap(m,"Catatan: "+a.c,col[1][1]-14):[];
+  const n=Math.max(hl.length+cl.length,sl.length,1);return {i,a,hl,sl,cl,h:n*LH+14}});
+ const tgl=($("#f_tanggal")?.value||ymd(new Date())),tg=new Date(tgl+"T00:00:00"),HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+ const tglT=HARI[tg.getDay()]+", "+tg.getDate()+" "+["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"][tg.getMonth()]+" "+tg.getFullYear();
+ const dept=$("#f_dept")?.value||P.dept||"-",lok=$("#f_lokasi")?.value||"-",judulF=$("#f_judul")?.value||"";
+ const HEAD=170,THEAD=44,FOOT=190,MAXH=1750;
+ const pages=[];let cur={rows:[],h:HEAD+THEAD};
+ rows.forEach(r=>{if(cur.h+r.h>MAXH&&cur.rows.length){pages.push(cur);cur={rows:[],h:60+THEAD}}cur.rows.push(r);cur.h+=r.h});
+ pages.push(cur);const last=pages[pages.length-1];
+ if(last.h+FOOT>MAXH+FOOT-40){}
+ const c0=clHitung(t),imgs=[];
+ for(let p=0;p<pages.length;p++){
+  const pg=pages[p],isLast=p===pages.length-1,H=pg.h+(isLast?FOOT:30),cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="top";
+  let y=M-6;
+  if(p===0){
+   x.fillStyle="#0B2559";x.font="bold 22px Arial";x.fillText("CEKLIS INSPEKSI TERENCANA (KONDISI FISIK)",M,y);y+=32;
+   x.font="bold 19px Arial";x.fillStyle="#1747A8";x.fillText(t.j,M,y);y+=30;
+   x.font=`${FS}px Arial`;x.fillStyle="#0F1B33";
+   x.fillText("Hari/Tanggal : "+tglT,M,y);x.fillText("Departemen : "+dept,M+420,y);y+=LH+4;
+   x.fillText("Lokasi : "+lok,M,y);x.fillText("Inspektur : "+(P.nama||"-")+" (NIK "+(P.nik||"-")+")",M+420,y);y+=LH+8;
+   x.font="13px Arial";x.fillStyle="#475467";x.fillText("Kode bahaya: AA Kritikal (stop & perbaiki segera) | A Tinggi (perbaiki 12 jam) | B Sedang (3 hari) | C Rendah (7 hari)",M,y);y+=24;
+  }else{x.fillStyle="#0B2559";x.font="bold 17px Arial";x.fillText(t.j+" (lanjutan, halaman "+(p+1)+")",M,y);y+=34}
+  // header tabel
+  x.fillStyle="#0B2559";x.fillRect(M,y,W-2*M,THEAD);x.fillStyle="#fff";x.font="bold 12px Arial";
+  let cx=M;col.forEach(c=>{const ls=wrap(x,c[0],c[1]-8);ls.forEach((l,k)=>x.fillText(l,cx+(c[1]>100?8:Math.max(4,(c[1]-x.measureText(l).width)/2)),y+(THEAD-ls.length*14)/2+k*14));cx+=c[1]});y+=THEAD;
+  pg.rows.forEach((r,k)=>{
+   x.fillStyle=k%2?"#F6F8FC":"#fff";x.fillRect(M,y,W-2*M,r.h);
+   const bad=r.a.s==="tidak"||r.a.s==="rusak";if(bad){x.fillStyle="#FFF1F0";x.fillRect(M,y,W-2*M,r.h)}
+   x.strokeStyle="#C9D3E6";x.lineWidth=1;x.strokeRect(M+.5,y+.5,W-2*M-1,r.h-1);
+   let cx=M;col.forEach((c,ci)=>{if(ci>0){x.beginPath();x.moveTo(cx+.5,y);x.lineTo(cx+.5,y+r.h);x.stroke()}cx+=c[1]});
+   x.font=`${FS}px Arial`;cx=M;
+   x.fillStyle="#0F1B33";x.fillText(String(r.i+1),cx+10,y+7);cx+=col[0][1];
+   x.font=`bold ${FS}px Arial`;r.hl.forEach((l,j)=>x.fillText(l,cx+7,y+7+j*LH));
+   if(r.cl.length){x.font=`italic 13px Arial`;x.fillStyle="#B42318";r.cl.forEach((l,j)=>x.fillText(l,cx+7,y+7+(r.hl.length+j)*LH))}
+   cx+=col[1][1];x.font=`${FS-1}px Arial`;x.fillStyle="#344054";r.sl.forEach((l,j)=>x.fillText(l,cx+7,y+7+j*LH));cx+=col[2][1];
+   ["tidak","rusak","baik","na"].forEach((k2,j)=>{const w=col[3+j][1];if(r.a.s===k2){const mx=cx+w/2,my=y+r.h/2;x.strokeStyle=k2==="baik"?"#12B76A":k2==="na"?"#667085":"#D92D20";x.lineWidth=3.5;x.beginPath();x.moveTo(mx-8,my);x.lineTo(mx-2,my+7);x.lineTo(mx+9,my-8);x.stroke();x.lineWidth=1}cx+=w});
+   x.font=`bold ${FS+1}px Arial`;x.fillStyle="#B42318";if(r.a.k){const w2=x.measureText(r.a.k).width;x.fillText(r.a.k,cx+(col[7][1]-w2)/2,y+r.h/2-9)}
+   y+=r.h;
+  });
+  if(isLast){
+   y+=18;x.fillStyle="#0F1B33";x.font="bold 14px Arial";
+   x.fillText(`Ringkasan: Baik ${c0.baik} | Rusak/Kurang ${c0.rusak} | Tidak ada ${c0.tidak} | N/A ${c0.na}`,M,y);y+=28;
+   x.font=`${FS}px Arial`;x.fillText("Diinspeksi oleh : "+(P.nama||"-"),M,y);x.fillText("Tanda tangan :",M+470,y);
+   if(ttdCanvas&&ttdCanvas.width){const r2=Math.min(220/ttdCanvas.width,80/ttdCanvas.height);x.drawImage(ttdCanvas,M+600,y-18,ttdCanvas.width*r2,ttdCanvas.height*r2)}
+   y+=70;x.font="12px Arial";x.fillStyle="#667085";x.fillText("Dibuat melalui aplikasi SAHABAT pada "+new Date().toLocaleString("id-ID")+(judulF?" | "+judulF:""),M,y);
+  }
+  imgs.push(cv.toDataURL("image/jpeg",.82));cv.width=cv.height=0;
+ }
+ return imgs.slice(0,3);
+}
 let OBS_EVID="";
-function bukaForm(n){OBS_EVID="";cur=n;const F=FORMS[n],fields=getEffectiveFields(n),P=S.profil;shell(F.t,`<form class=fcard onsubmit="kirimF(event,'${n}')"><div class=ident>${esc(P.nama)} · NIK ${esc(P.nik)} · ${esc(P.jabatan)}</div><div class=grid>${fields.map(fld).join("")}</div>${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<div class=bar><button class=go>Kirim laporan</button><p id=msg></p></div></form>`,F.t,1);
+function bukaForm(n){OBS_EVID="";CL.done=false;CL.ans={};CL.nama="";cur=n;const F=FORMS[n],fields=getEffectiveFields(n),P=S.profil;shell(F.t,`<form class=fcard onsubmit="kirimF(event,'${n}')"><div class=ident>${esc(P.nama)} · NIK ${esc(P.nik)} · ${esc(P.jabatan)}</div><div class=grid>${fields.map(fld).join("")}</div>${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<div class=bar><button class=go>Kirim laporan</button><p id=msg></p></div></form>`,F.t,1);
  const f=$("form");f.addEventListener("input",upd);f.addEventListener("change",upd);
- fields.forEach(x=>{if(x.d&&$("#f_"+x.k))$("#f_"+x.k).value=x.d()});const dp=$("#f_dept");if(dp&&dp.value){dp.style.pointerEvents="none";dp.tabIndex=-1;dp.style.background="#F2F5FA";dp.insertAdjacentHTML("afterend","<small>Otomatis dari Data Karyawan</small>")}pad($("#f_ttd"));if(n=="inspeksi"&&$("#tm"))tmb(false);upd()}
+ fields.forEach(x=>{if(x.d&&$("#f_"+x.k))$("#f_"+x.k).value=x.d()});const dp=$("#f_dept");if(dp&&dp.value){dp.style.pointerEvents="none";dp.tabIndex=-1;dp.style.background="#F2F5FA";dp.insertAdjacentHTML("afterend","<small>Otomatis dari Data Karyawan</small>")}pad($("#f_ttd"));if(n=="inspeksi"&&$("#tm"))tmb(false);if(n=="inspeksi"){const fo=$("#f_foto2");const lb=fo&&fo.closest("label");if(lb){lb.insertAdjacentHTML("beforebegin","<div id=cl-box class=w style=\"grid-column:1/-1\"></div>");clBox();clMuat()}}upd()}
 
 async function kirimF(e,n){S.kgt=0;
  e.preventDefault();const b=$("button.go"),tt=$("#f_ttd");
@@ -1660,7 +1799,8 @@ async function kirimF(e,n){S.kgt=0;
    return files.length?await compressBatch(files,"Langkah 1 dari 2",lbl,p0,p1):[];
   };
   const fotos=await fl("foto","Memproses foto dokumentasi...",10,35);
-  const fotos2=await fl("foto2","Memproses bukti checklist...",35,50);
+  let fotos2=await fl("foto2","Memproses bukti checklist...",35,50);
+  if(n==="inspeksi"){if(CL.done){fotos2=await clGambar(tt)}else if(!fotos2.length){done();return msg("Lampirkan foto checklist atau isi checklist online.")}}
   const fotoc=await fl("fotoc","Memproses foto closing...",50,65);
   getEffectiveFields(n).forEach(x=>{const t=x.t||"text",el=$("#f_"+x.k);
    if(t=="temuan")f.temuan=[...document.querySelectorAll(".tm")].map(m=>({d:m.querySelector(".d").value,t:m.querySelector(".t").value,p:m.querySelector(".p").value,dp:m.querySelector(".dp").value,s:m.querySelector(".s2").value}));
