@@ -1499,7 +1499,7 @@ const DEPT_BASE=["Angkutan & Stasiun","Technical Service","Produksi","HSE","Plan
 // Departemen pelapor = 10 departemen Portal SAP (Produksi dipisah QC) + HSE. Departemen PIC = struktur dua tingkat dari tab STRUKTUR DEPARTEMEN.
 const PELAPOR_DEPT=["Angkutan & Stasiun","Civil","External Relation & CSR","Finance, Accounting & Budgeting","Government Relations & Reporting","HRGA","Plant Maintenance & Logistic","Produksi","Produksi (QC)","Technical Services","HSE"];
 const D11=PELAPOR_DEPT,D10=PELAPOR_DEPT;
-const PIC_DEF=[["HRGA",["HR","GA","IT"]],["Plant Maintenance & Logistic",["Mobile Plant","Fixed Plant","Electrical","Logistic"]],["Produksi",["Produksi","QC"]],["HSE",["Safety","Environment","Reklamasi"]],["Angkutan & Stasiun",[]],["Civil",[]],["External Relation & CSR",[]],["Finance, Accounting & Budgeting",[]],["Government Relations & Reporting",[]],["Technical Services",[]]];
+const PIC_DEF=[["HRGA",["HR","GA","IT"]],["Plant Maintenance & Logistic",["Mobile Plant","Fixed Plant","Electrical","Logistic"]],["Produksi",[]],["Produksi (QC)",[]],["HSE",["Safety","Environment","Reklamasi"]],["Angkutan & Stasiun",[]],["Civil",[]],["External Relation & CSR",[]],["Finance, Accounting & Budgeting",[]],["Government Relations & Reporting",[]],["Technical Services",[]]];
 const picTree=()=>{const t=(S.masters||{}).picTree;return Array.isArray(t)&&t.length?t:PIC_DEF};
 const DP=()=>picTree().map(x=>x[0]);
 function picDiv(){
