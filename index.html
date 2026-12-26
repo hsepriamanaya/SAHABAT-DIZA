@@ -1521,7 +1521,7 @@ hazard:{t:"Hazard report",f:[DEPT(D10),{k:"tanggal",l:"Tanggal kejadian",t:"date
  {k:"foto",l:"Dokumentasi pelaporan (maks. 3 foto)",t:"file"},{k:"status",l:"Status temuan",t:"sel",op:ST},
  {k:"fotoc",l:"Foto closing",t:"file",w:()=>v("status")=="Closed"},{k:"closedby",l:"Di closing oleh",w:()=>v("status")=="Closed",d:()=>S.profil.nama},TTD]},
 inspeksi:{t:"Inspeksi",f:[DEPT(D11),{k:"judul",l:"Judul inspeksi"},{k:"tanggal",l:"Tanggal inspeksi",t:"date"},{k:"area",l:"Area kerja",t:"sel",op:()=>AR("inspeksi")},{k:"lokasi",l:"Detail lokasi inspeksi"},{k:"temuan",t:"temuan"},
- {k:"foto",l:"Dokumentasi pelaksanaan inspeksi",t:"file"},{k:"foto2",l:"Bukti checklist inspeksi (foto checklist kertas)",t:"file",o:1},TTD]},
+ {k:"foto",l:"Dokumentasi pelaksanaan inspeksi",t:"file"},{k:"foto2",l:"Bukti checklist inspeksi (foto kertas, khusus area tanpa form online)",t:"file",o:1},TTD]},
 observasi:{t:"Observasi",f:[DEPT(D11),{k:"tanggal",l:"Tanggal observasi",t:"date"},{k:"area",l:"Area kerja",t:"sel",op:()=>AR("observasi")},{k:"lokasi",l:"Detail lokasi observasi"},
  {k:"nama",l:"Objek yang diobservasi: nama karyawan",t:"emp"},{k:"jabatan",l:"Objek yang diobservasi: jabatan"},{k:"deskripsi",l:"Deskripsi temuan observasi (jelaskan penyimpangan dari pekerjaan yang dilakukan)",t:"ta",o:1},
  {k:"tindakan",l:"Tindakan perbaikan",t:"ta",o:1},{k:"foto",l:"Dokumentasi pelaksanaan observasi",t:"file",o:1},TTD]},
@@ -1640,7 +1640,7 @@ function pad(c){if(!c)return;const g=c.getContext("2d");clr();g.lineWidth=3;g.li
 
 
 /* ================= CHECKLIST INSPEKSI ONLINE ================= */
-const CL_PETA_DEF={"OFFICE":["Office","Klinik","Parkiran"],"PIT":["Pit Stop","Overburden","Top Soil","Jalan Tambang","Sump"],"DISPOSAL":["Disposal"],"ROM":["ROM / Stock Yard","Conveyor Crusher"],"JALAN HAULING":["Jalan Hauling"],"TPS LB3":[],"WORKSHOP / PIT SHOP":["Plant Workshop"],"WAREHOUSE":["Gudang"],"SETLING POND":["Settling Pond (KPL)","Liming"],"MESS":["MESS"],"KANTIN":["Dapur dan Kantin"],"TANGKI TIMBUN":["Fuel Maintank","Unloading Fuel"],"CONTAINER YARD (CY)":[],"NURSERY":[],"LAINNYA":["*"]};
+const CL_PETA_DEF={"OFFICE":["Office","Klinik","Parkiran"],"PIT":["Pit Stop","Overburden","Top Soil","Jalan Tambang","Sump"],"DISPOSAL":["Disposal"],"ROM":["ROM / Stock Yard","Conveyor Crusher"],"JALAN HAULING":["Jalan Hauling"],"TPS LB3":["TPS LB3"],"WORKSHOP / PIT SHOP":["Plant Workshop"],"WAREHOUSE":["Gudang"],"SETLING POND":["Settling Pond (KPL)","Liming"],"MESS":["MESS"],"KANTIN":["Dapur dan Kantin"],"TANGKI TIMBUN":["Fuel Maintank","Unloading Fuel"],"CONTAINER YARD (CY)":["Container Yard"],"NURSERY":["Nursery"],"LAINNYA":["*"]};
 let CL={tpl:null,peta:null,nama:"",ans:{},done:false,_c:0};
 const CL_OP=[["tidak","Tidak ada"],["rusak","Rusak / Kurang"],["baik","Baik"],["na","N/A"]],CL_KODE=["AA","A","B","C"];
 async function clMuat(){
@@ -1668,12 +1668,12 @@ function clAreaUbah(){
  const ok=clBoleh();
  if(CL.done&&(!ok||!ok.some(x=>x.n===CL.nama))){clHapus();CL.nama="";toast("Area kerja diubah. Checklist online dikosongkan karena formnya tidak sesuai area baru.","err")}
  else if(CL.nama&&(!ok||!ok.some(x=>x.n===CL.nama)))CL.nama="";
- clBox();
+ clBox();clFotoUpd();
 }
 document.addEventListener("change",e=>{if(e.target&&e.target.id==="f_area")clAreaUbah()});
 function clBox(){
  const b=$("#cl-box");if(!b)return;
- if(!CL.tpl&&!CL._c){CL._c=1;clMuat().then(()=>clBox())}
+ if(!CL.tpl&&!CL._c){CL._c=1;clMuat().then(()=>{clBox();clFotoUpd()})}
  const t=CL.done&&CL.tpl?CL.tpl.find(x=>x.n===CL.nama):null;
  if(t){
   const c=clHitung(t);
@@ -1681,20 +1681,39 @@ function clBox(){
   return;
  }
  const ar=($("#f_area")?.value||""),ok=CL.tpl?clBoleh():undefined;
- if(ok===null||(ok===undefined&&!ar)){b.innerHTML=`<div class=cl-box><b>Lupa membawa checklist kertas?</b><small>Pilih <b>Area kerja</b> di atas, lalu form checklist yang sesuai akan muncul di sini.</small></div>`;return}
- if(ok&&!ok.length){b.innerHTML=`<div class=cl-box><b>Checklist online belum tersedia untuk area ${esc(ar)}</b><small>Belum ada form checklist untuk area ini. Silakan lampirkan foto checklist kertas.</small></div>`;return}
+ if(ok===null||(ok===undefined&&!ar)){b.innerHTML=`<div class=cl-box><b>Checklist inspeksi online</b><small>Pilih <b>Area kerja</b> di atas, lalu form checklist yang sesuai akan muncul di sini.</small></div>`;return}
+ if(ok&&!ok.length){b.innerHTML=`<div class=cl-box><b>Form online belum tersedia untuk area ${esc(ar)}</b><small>Untuk sementara lampirkan foto checklist kertas pada kolom "Bukti checklist" di bawah.</small></div>`;return}
  const dft=ok?`<small>Form untuk area ${esc(ar)}: ${ok.length>6?"semua form ("+ok.length+")":ok.map(x=>esc(x.n)).join(", ")}.</small>`:"";
- b.innerHTML=`<div class=cl-box><b>Lupa membawa checklist kertas?</b><small>Isi checklist langsung di HP. Hasilnya otomatis menjadi lampiran checklist inspeksi.</small>${dft}<button type=button class="go sm-btn" onclick="clBuka()">Isi checklist online</button></div>`;
+ const dr=Object.keys(clDraf()).filter(k=>k.startsWith(ar+"|")).length;
+ b.innerHTML=`<div class=cl-box><b>Checklist inspeksi online <span style="color:#B42318">(wajib)</span></b><small>Isi langsung di HP, tanpa kertas. Hasilnya otomatis menjadi lampiran inspeksi, dan butir yang rusak/tidak ada masuk ke Temuan.</small>${dft}${dr?`<small style="color:#9A6700">Ada draf checklist yang belum selesai, akan dilanjutkan.</small>`:""}<button type=button class="go sm-btn" onclick="clBuka()">${dr?"Lanjutkan checklist":"Isi checklist"}</button></div>`;
 }
 function clHitung(t){const c={baik:0,rusak:0,tidak:0,na:0};t.i.forEach((_,i)=>{const a=CL.ans[i];if(a&&c[a.s]!=null)c[a.s]++});return c}
-function clHapus(){CL.done=false;CL.ans={};clBox();const f=$("#f_foto2");if(f)f.disabled=false}
+function clDK(){return ($("#f_area")?.value||"")+"|"+CL.nama}
+function clDraf(){try{return JSON.parse(localStorage.getItem("sahabat_cl_draf_"+((S.profil||{}).nik||""))||"{}")}catch(e){return{}}}
+function clSimpanDraf(){
+ try{if(!CL.nama||!Object.keys(CL.ans).length)return;const d=clDraf();d[clDK()]={ans:CL.ans,t:Date.now()};
+  const ks=Object.keys(d).sort((a,b)=>d[b].t-d[a].t).slice(0,6),o={};ks.forEach(k=>o[k]=d[k]);
+  localStorage.setItem("sahabat_cl_draf_"+((S.profil||{}).nik||""),JSON.stringify(o))}catch(e){}
+}
+function clHapusDraf(){try{const d=clDraf();delete d[clDK()];localStorage.setItem("sahabat_cl_draf_"+((S.profil||{}).nik||""),JSON.stringify(d))}catch(e){}}
+function clAmbilDraf(){
+ const d=clDraf()[clDK()];
+ if(d&&d.ans&&Date.now()-d.t<864e5&&!Object.keys(CL.ans).length){CL.ans=d.ans;return Object.keys(d.ans).filter(i=>d.ans[i].s).length}
+ return 0;
+}
+function clHapus(){CL.done=false;CL.ans={};clHapusDraf();clTemuanBersih();clBox();clFotoUpd()}
 async function clBuka(){
  const T=await clMuat();
  if(!T){toast("Daftar checklist belum bisa dimuat. Periksa koneksi lalu coba lagi.","err");return}
  const ok=clBoleh();
  if(ok===null){toast("Pilih Area kerja dulu.","err");return}
  if(!ok.length){toast("Belum ada form checklist online untuk area ini. Lampirkan foto checklist kertas.","err");clBox();return}
- if(!ok.some(x=>x.n===CL.nama))CL.nama=ok[0].n;
+ if(!ok.some(x=>x.n===CL.nama)){
+  const ar=$("#f_area")?.value||"",d=clDraf();
+  const k=Object.keys(d).filter(k=>k.startsWith(ar+"|")&&ok.some(x=>x.n===k.slice(ar.length+1))).sort((a,b)=>d[b].t-d[a].t)[0];
+  CL.nama=k?k.slice(ar.length+1):ok[0].n;
+ }
+ const rs=clAmbilDraf();if(rs)toast("Draf checklist dilanjutkan ("+rs+" butir terisi).","ok");
  let o=$("#clov");if(!o){o=document.createElement("div");o.id="clov";document.body.appendChild(o)}
  clGambarUI();o.classList.add("on");document.body.style.overflow="hidden";
 }
@@ -1713,14 +1732,14 @@ function clGambarUI(){
 function clProg(){const t=CL.tpl.find(x=>x.n===CL.nama),n=Object.keys(CL.ans).filter(i=>CL.ans[i].s).length,p=$("#cl-prog");if(p)p.textContent=n+" dari "+t.i.length+" butir terisi"}
 async function clGanti(n){
  if(Object.keys(CL.ans).length&&!await ask("Jawaban checklist yang sudah diisi akan dikosongkan.",{judul:"Ganti area?",ok:"Ganti"})){clGambarUI();return}
- CL.nama=n;CL.ans={};clGambarUI();
+ CL.nama=n;CL.ans={};clAmbilDraf();clGambarUI();
 }
 function clJawab(i,k){
- const a=CL.ans[i]=CL.ans[i]||{};a.s=k;if(k==="baik"||k==="na"){delete a.k;delete a.c}
+ const a=CL.ans[i]=CL.ans[i]||{};a.s=k;clSimpanDraf();if(k==="baik"||k==="na"){delete a.k;delete a.c}
  const y=window.scrollY,bd=$(".cl-bd"),st=bd?bd.scrollTop:0;clGambarUI();const b2=$(".cl-bd");if(b2)b2.scrollTop=st;
 }
-function clKode(i,k){const a=CL.ans[i];a.k=k;const st=$(".cl-bd").scrollTop;clGambarUI();$(".cl-bd").scrollTop=st}
-function clCat(i,v){CL.ans[i].c=v}
+function clKode(i,k){const a=CL.ans[i];a.k=k;clSimpanDraf();const st=$(".cl-bd").scrollTop;clGambarUI();$(".cl-bd").scrollTop=st}
+function clCat(i,v){CL.ans[i].c=v;clSimpanDraf()}
 function clSelesai(){
  const t=CL.tpl.find(x=>x.n===CL.nama);let pertama=-1,pesan="";
  t.i.forEach((_,i)=>{const a=CL.ans[i],el=$("#cli-"+i);let bad=false;
@@ -1728,8 +1747,34 @@ function clSelesai(){
   else if((a.s==="tidak"||a.s==="rusak")&&!a.k){bad=true;pesan="Butir Tidak ada / Rusak wajib diberi kode bahaya (AA, A, B, atau C)."}
   if(el)el.classList.toggle("err",bad);if(bad&&pertama<0)pertama=i});
  if(pertama>=0){toast(pesan,"warn");$("#cli-"+pertama)?.scrollIntoView({behavior:"smooth",block:"center"});return}
- CL.done=true;clTutup();clBox();const f=$("#f_foto2");if(f){f.required=false}
- toast("Checklist tersimpan. Lanjutkan mengisi form inspeksi.","ok");
+ CL.done=true;clSimpanDraf();clTutup();const nt=clTemuan(t);clBox();clFotoUpd();
+ toast(nt?"Checklist tersimpan. "+nt+" butir rusak/tidak ada sudah masuk ke Temuan, lengkapi tindakan dan PIC-nya.":"Checklist tersimpan. Lanjutkan mengisi form inspeksi.","ok",4200);
+ if(nt)$("#tm")?.scrollIntoView({behavior:"smooth",block:"center"});
+}
+// ---- butir Rusak/Tidak ada -> otomatis menjadi kartu Temuan ----
+function clTemuanBersih(){document.querySelectorAll(".tm[data-cl]").forEach(m=>{const kosong=!m.querySelector(".t").value&&!m.querySelector(".p").value;if(kosong)m.remove()});clNomor()}
+function clNomor(){document.querySelectorAll("#tm .tm").forEach((m,i)=>{const sp=m.querySelector(".tm-hd span");if(sp)sp.textContent="Temuan #"+(i+1)})}
+function clTemuan(t){
+ const bad=[];t.i.forEach((it,i)=>{const a=CL.ans[i];if(a&&(a.s==="tidak"||a.s==="rusak"))bad.push([i,it,a])});
+ const key=i=>t.n+"#"+i;let n=0;
+ document.querySelectorAll(".tm[data-cl]").forEach(m=>{if(!bad.some(b=>key(b[0])===m.dataset.cl)&&!m.querySelector(".t").value&&!m.querySelector(".p").value)m.remove()});
+ bad.forEach(([i,it,a])=>{
+  const txt=`${it[0]} - ${a.s==="tidak"?"Tidak ada":"Rusak/Kurang"} (kode bahaya ${a.k})${a.c?". Catatan: "+a.c:""}`;
+  let m=[...document.querySelectorAll("#tm .tm")].find(x=>x.dataset.cl===key(i));
+  if(!m){
+   m=[...document.querySelectorAll("#tm .tm")].find(x=>!x.dataset.cl&&!x.querySelector(".d").value&&!x.querySelector(".t").value&&!x.querySelector(".p").value);
+   if(!m){if($("#tm").children.length>=15)return;tmb(false);m=$("#tm").lastElementChild}
+   n++;
+  }
+  m.dataset.cl=key(i);m.querySelector(".d").value=txt;
+ });
+ clNomor();return n;
+}
+// ---- foto checklist kertas hanya untuk area yang belum punya form online ----
+function clFotoUpd(){
+ const w=document.querySelector("[data-k=foto2]");if(!w)return;
+ const ok=clBoleh(),perlu=!CL.tpl||(ok&&ok.length===0);
+ w.hidden=!perlu;const f=$("#f_foto2");if(f)f.disabled=!perlu;
 }
 // ---- membuat gambar checklist terisi (1-3 halaman JPEG) ----
 async function clGambar(ttdCanvas){
@@ -1792,7 +1837,7 @@ async function clGambar(ttdCanvas){
 let OBS_EVID="";
 function bukaForm(n){OBS_EVID="";CL.done=false;CL.ans={};CL.nama="";CL._c=0;cur=n;const F=FORMS[n],fields=getEffectiveFields(n),P=S.profil;shell(F.t,`<form class=fcard onsubmit="kirimF(event,'${n}')"><div class=ident>${esc(P.nama)} · NIK ${esc(P.nik)} · ${esc(P.jabatan)}</div><div class=grid>${fields.map(fld).join("")}</div>${n=="observasi"?`<datalist id=dl>${(S.masters.emp||[]).map(e=>`<option value="${esc(e[0])}">`).join("")}</datalist>`:""}<div class=bar><button class=go>Kirim laporan</button><p id=msg></p></div></form>`,F.t,1);
  const f=$("form");f.addEventListener("input",upd);f.addEventListener("change",upd);
- fields.forEach(x=>{if(x.d&&$("#f_"+x.k))$("#f_"+x.k).value=x.d()});const dp=$("#f_dept");if(dp&&dp.value){dp.style.pointerEvents="none";dp.tabIndex=-1;dp.style.background="#F2F5FA";dp.insertAdjacentHTML("afterend","<small>Otomatis dari Data Karyawan</small>")}pad($("#f_ttd"));if(n=="inspeksi"&&$("#tm"))tmb(false);if(n=="inspeksi"){const fo=$("#f_foto2");const lb=fo&&fo.closest("label");if(lb){lb.insertAdjacentHTML("beforebegin","<div id=cl-box class=w style=\"grid-column:1/-1\"></div>");clBox();clMuat()}}upd()}
+ fields.forEach(x=>{if(x.d&&$("#f_"+x.k))$("#f_"+x.k).value=x.d()});const dp=$("#f_dept");if(dp&&dp.value){dp.style.pointerEvents="none";dp.tabIndex=-1;dp.style.background="#F2F5FA";dp.insertAdjacentHTML("afterend","<small>Otomatis dari Data Karyawan</small>")}pad($("#f_ttd"));if(n=="inspeksi"&&$("#tm"))tmb(false);if(n=="inspeksi"){const lk=document.querySelector("[data-k=lokasi]")||(()=>{const fo=$("#f_foto2");return fo&&fo.closest("[data-k]")})();if(lk){lk.insertAdjacentHTML("afterend","<div id=cl-box class=w style=\"grid-column:1/-1\"></div>");clBox();clFotoUpd();clMuat().then(()=>{clBox();clFotoUpd()})}}upd()}
 
 async function kirimF(e,n){S.kgt=0;
  e.preventDefault();const b=$("button.go"),tt=$("#f_ttd");
@@ -1825,7 +1870,14 @@ async function kirimF(e,n){S.kgt=0;
   };
   const fotos=await fl("foto","Memproses foto dokumentasi...",10,35);
   let fotos2=await fl("foto2","Memproses bukti checklist...",35,50);
-  if(n==="inspeksi"){if(CL.done){const ok=clBoleh();if(!ok||!ok.some(x=>x.n===CL.nama)){done();return msg("Form checklist tidak sesuai dengan area kerja. Isi ulang checklist atau lampirkan foto.")}fotos2=await clGambar(tt)}else if(!fotos2.length){done();return msg("Lampirkan foto checklist atau isi checklist online.")}}
+  if(n==="inspeksi"){
+   const ok=clBoleh(),wajibOn=!!(CL.tpl&&ok&&ok.length);
+   if(wajibOn){
+    if(!CL.done){done();return msg("Checklist online wajib diisi untuk area ini. Tekan tombol Isi checklist.")}
+    if(!ok.some(x=>x.n===CL.nama)){done();return msg("Form checklist tidak sesuai dengan area kerja. Isi ulang checklist.")}
+    fotos2=await clGambar(tt);
+   }else if(!fotos2.length){done();return msg("Lampirkan foto checklist kertas (form online belum tersedia untuk area ini).")}
+  }
   const fotoc=await fl("fotoc","Memproses foto closing...",50,65);
   getEffectiveFields(n).forEach(x=>{const t=x.t||"text",el=$("#f_"+x.k);
    if(t=="temuan")f.temuan=[...document.querySelectorAll(".tm")].map(m=>({d:m.querySelector(".d").value,t:m.querySelector(".t").value,p:m.querySelector(".p").value,dp:m.querySelector(".dp").value,s:m.querySelector(".s2").value}));
@@ -1834,8 +1886,10 @@ async function kirimF(e,n){S.kgt=0;
    else if(!["file","ttd","risk"].includes(t)&&el&&!el.disabled)f[x.k]=el.value});
   if(f.deptpic){const dv=$("#f_divpic");if(dv&&!dv.disabled&&dv.value)f.deptpic+=" - "+dv.value}
   if(n=="hazard"){const T=v("kategori")[0]=="T";f.tta=T?f.sub:[];f.kta=T?[]:f.sub;delete f.sub}
+  if(n==="inspeksi"&&CL.done){const tp=CL.tpl.find(x=>x.n===CL.nama);if(tp)f.cl={n:tp.n,r:tp.i.map((it,i)=>{const a=CL.ans[i]||{};return[it[0],a.s||"",a.k||"",a.c||""]})}}
   if(n==="observasi"&&OBS_EVID)f.evId=OBS_EVID;
   setQ([...Q(),{action:"sahabatForm",form:n,id:newId(),fotos,fotos2,fotoc,ttd:tt?tt.toDataURL("image/png"):"",f}]);
+  if(n==="inspeksi"&&CL.done)clHapusDraf();
   procShow("Langkah 2 dari 2","Mengirim laporan ke server...","Menyinkronkan data & tanda tangan",82);
   const okSync=await kirimAntrian(true);
   procHide();
