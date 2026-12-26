@@ -151,6 +151,7 @@ body.dlg-on{overflow:hidden}
 .sos-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:12px;font-weight:700;font-size:13.5px;padding:0 12px;transition:transform .12s,filter .15s}.sos-btn:active{transform:scale(.97)}
 .sos-wa{background:#E7F8EE;color:#0E7A3E;border:1.5px solid #9EE2BA}.sos-call{background:#FEECEA;color:#B42318;border:1.5px solid #F5B5AF}
 .cap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.sd-row{background:var(--bg);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}.sd-row.me{box-shadow:inset 0 0 0 2px var(--navy)}.sd-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:700}.sd-top small{font-weight:500;color:var(--mut,#667085)}.sd-det{display:none;margin-top:8px;grid-template-columns:1fr 1fr;gap:8px}.sd-row.open .sd-det{display:grid}.sd-det div{font-size:12px}
 .cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cap-item{background:var(--bg);border-radius:12px;padding:10px 12px}
 .cap-item-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700}
 .scan-wrap{position:relative;width:100%;max-width:440px;aspect-ratio:1/1;margin:0 auto;border-radius:20px;overflow:hidden;background:#09183A;box-shadow:var(--sh-md)}
@@ -750,6 +751,41 @@ function renderCapHome(d,a,b,t,segarkan){
  <small style="display:flex;align-items:center;gap:6px;margin-top:10px">${segarkan?`<span class="spin" style="width:12px;height:12px"></span><span>Memperbarui data terbaru...</span>`:`<span>Diperbarui ${Math.max(0,Math.round((Date.now()-t)/6e4))} menit lalu · <a class=lnk style="margin:0" onclick="loadCapHome(1)">Segarkan</a></span>`}</small>`;
 }
 
+
+/* Capaian SAP per departemen (Beranda): hanya pengawas terdaftar di Portal SAP; dihitung di server dari Portal SAP, di-cache 20 menit */
+const sapdCls=p=>p>=100?"grn":p>=50?"amb":"red";
+function sapdRender(d,t,segarkan){
+ const el=$("#sapd-home");if(!el)return;
+ const BL=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],tg=new Date((d.a||ymd(new Date()))+"T00:00:00");
+ const rows=(d.data||[]).map((x,i)=>{
+  const c=sapdCls(x.total),det=[["Inspeksi","insp"],["Observasi","obs"],["Safety talk","st"],["Hazard report","hz"]].map(([l,k])=>{const q=x.cat[k]||{},p=q.pct==null?null:q.pct,cc=p==null?"amb":sapdCls(p);return `<div><b>${l}</b> <span style="color:var(--${cc})">${p==null?"-":p+"%"}</span><div class=pb><i style="width:${Math.min(p||0,100)}%;background:var(--${cc})"></i></div><small>${q.act||0} / ${q.goal||0} laporan</small></div>`}).join("");
+  return `<div class="sd-row${x.saya?" me":""}" onclick="this.classList.toggle('open')"><div class=sd-top><span>${i+1}. ${esc(x.dept)}${x.saya?" · departemen Anda":""}</span><span style="color:var(--${c})">${x.total}%</span></div><div class=pb><i style="width:${Math.min(x.total,100)}%;background:var(--${c})"></i></div><small>${x.n} pengawas · ${x.penuh} sudah 100% · ketuk untuk rincian</small><div class=sd-det>${det}</div></div>`}).join("");
+ const r=d.ringkas||{};
+ el.innerHTML=`<h3 class=sec>Capaian SAP per departemen</h3><div class=fcard>
+  <small style="display:block;margin-bottom:10px">${BL[tg.getMonth()]} ${tg.getFullYear()} · hanya pengawas yang terdaftar di Portal SAP${r.dibaca?` (${r.dibaca} pengawas terbaca)`:""}</small>
+  ${rows||`<p class=note>Belum ada data capaian pengawas pada periode ini.</p>`}
+  <small style="display:flex;align-items:center;gap:6px;margin-top:6px">${segarkan?`<span class="spin" style="width:12px;height:12px"></span><span>Memperbarui data terbaru...</span>`:`<span>Diperbarui ${Math.max(0,Math.round((Date.now()-t)/6e4))} menit lalu · <a class=lnk style="margin:0" onclick="sapdHome(1)">Segarkan</a></span>`}</small></div>`;
+}
+async function sapdHome(paksa,coba){
+ if(!$("#sapd-home"))return;
+ const {a,b}=curMonthRange(),k=a+"|"+b,C=S.sapdCur,ada=C&&C.k==k&&C.d;
+ if(ada){sapdRender(C.d,C.t,paksa||Date.now()-C.t>=6e5);if(!paksa&&Date.now()-C.t<6e5)return}
+ else $("#sapd-home").innerHTML=`<h3 class=sec>Capaian SAP per departemen</h3><div class=fcard><div class=skel style="height:14px;width:55%;margin-bottom:12px"></div><div class=skel style="height:44px;margin-bottom:8px"></div><div class=skel style="height:44px;margin-bottom:8px"></div><div class=skel style="height:44px"></div></div>`;
+ try{
+  const r=await post({action:"sahabatSapDept",token:S.token,a,b,paksa:paksa?1:0},{quiet:true,timeout:120000});
+  if(r.auth===false)return;
+  if(r.sedang){if((coba||0)<6)setTimeout(()=>sapdHome(false,(coba||0)+1),8000);return}
+  if(!r.success)throw new Error(r.message||"gagal");
+  S.sapdCur={k,t:Date.now(),d:r};save();
+  sapdRender(r,S.sapdCur.t,false);
+  if(paksa)toast("Capaian SAP departemen diperbarui","ok",2200);
+ }catch(e){
+  const el=$("#sapd-home");
+  if(!ada&&el)el.innerHTML=`<h3 class=sec>Capaian SAP per departemen</h3><div class=fcard><small>Belum dapat dimuat: ${esc(e.message)} · <a class=lnk style="margin:0" onclick="sapdHome(1)">Coba lagi</a></small></div>`;
+  else if(paksa)toast("Gagal menyegarkan: "+e.message,"err");
+ }
+}
+
 async function loadCapHome(paksa){
  if(HSE()||!$("#cap-home"))return;
  const {a,b}=curMonthRange(),k=a+"|"+b,C=S.capCur,adaCache=C&&C.k==k&&C.d;
@@ -804,9 +840,11 @@ function menu(){if(!navigator.onLine)return menuOff();document.body.classList.re
 <div id=apr-alert></div><div id=kg-alert></div><div id=dv-alert></div><div id=kual-home></div><div id=pwa-slot></div>${P.email||S.emx?"":`<a class=nudge onclick="emailForm()">${ic("mail")}<span>Lengkapi email Anda agar temuan departemen langsung masuk ke email Anda</span></a>`}
 <h3 class=sec>Buat laporan</h3><div class="tiles cp">${T("hazard","alert","Hazard report","Laporkan bahaya","a1")}${T("inspeksi","clip","Inspeksi","Temuan inspeksi","a2")}${T("observasi","eye","Observasi","Pekerjaan","a3")}${T("safetytalk","users","Safety talk","P5M & materi","a4")}</div>
 <div class="hm ${HSE()?"":"two"}">${HSE()?"":`<div><h3 class=sec style="margin-top:0">Capaian SAP bulan ini</h3><div class=fcard id=cap-home>${skelCap()}</div></div>`}<div class=do><h3 class=sec style="margin-top:0">Status temuan departemen</h3><div class=fcard id=rs></div></div></div>
+<div id=sapd-home></div>
 <div id=kual-sum></div>
 <p id=q class=note></p>${Q().length?`<a class=lnk onclick="ask('Laporan yang belum terkirim akan dihapus dari HP ini dan tidak akan terkirim.',{judul:'Hapus laporan belum terkirim?',ok:'Hapus',bahaya:1}).then(y=>{if(y){setQ([]);menu()}})">Hapus ${Q().length} laporan yang belum terkirim</a>`:""}`,"Beranda");
  if(!HSE())loadCapHome(false);
+ sapdHome(false);
  ringkas();aprPoll();pwaRender();
  if(S.ts)badge(S.tot??S.ts.length);
  Date.now()-(S.tt||0)>3e5&&post({action:"sahabatTemuanSaya",token:S.token,dept:S.dpt||""},{quiet:true}).then(r=>{if(r.success){S.ts=r.data;S.dpt=r.dept;S.tot=(r.ringkas||{})[r.dept]??r.data.length;S.tt=Date.now();save();badge(S.tot);ringkas()}}).catch(()=>{});
