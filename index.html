@@ -1790,8 +1790,11 @@ function clFotoUpd(){
  if(typeof upd==="function"&&cur==="inspeksi")upd();
 }
 // ---- membuat gambar checklist terisi (1-3 halaman JPEG) ----
+/* Logo perusahaan untuk kop PDF (diambil dari PT_LOGO_B64, dimuat sekali) */
+let _logoP=null;
+function logoImg(){return _logoP||(_logoP=new Promise(ok=>{try{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src="data:image/png;base64,"+PT_LOGO_B64}catch(e){ok(null)}}))}
 async function clGambar(ttdCanvas){
- const t=CL.tpl.find(x=>x.n===CL.nama),W=1100,M=30,FS=15,LH=20,P=S.profil||{};
+ const LOGO=await logoImg(),LX=LOGO?210:0,t=CL.tpl.find(x=>x.n===CL.nama),W=1100,M=30,FS=15,LH=20,P=S.profil||{};
  const col=[["No",40],["HAL YANG DIPERIKSA",230],["STANDAR REFERENSI",370],["TIDAK ADA",70],["RUSAK/KURANG",90],["BAIK",60],["N/A",50],["KODE",50]];
  const sum=col.reduce((s,c)=>s+c[1],0),sc=(W-2*M)/sum;col.forEach(c=>c[1]=Math.round(c[1]*sc));
  const m=document.createElement("canvas").getContext("2d");m.font=`${FS}px Arial`;
@@ -1812,8 +1815,9 @@ async function clGambar(ttdCanvas){
   const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="top";
   let y=M-6;
   if(p===0){
-   x.fillStyle="#0B2559";x.font="bold 22px Arial";x.fillText("CEKLIS INSPEKSI TERENCANA (KONDISI FISIK)",M,y);y+=32;
-   x.font="bold 19px Arial";x.fillStyle="#1747A8";x.fillText(t.j,M,y);y+=30;
+   if(LOGO)x.drawImage(LOGO,M,y-2,185,Math.round(185*LOGO.height/LOGO.width));
+   x.fillStyle="#0B2559";x.font="bold 22px Arial";x.fillText("CEKLIS INSPEKSI TERENCANA (KONDISI FISIK)",M+LX,y+2);y+=32;
+   x.font="bold 19px Arial";x.fillStyle="#1747A8";x.fillText(t.j,M+LX,y+2);y+=LOGO?34:30;
    x.font=`${FS}px Arial`;x.fillStyle="#0F1B33";
    x.fillText("Hari/Tanggal : "+tglT,M,y);x.fillText("Departemen : "+dept,M+420,y);y+=LH+4;
    x.fillText("Lokasi : "+lok,M,y);x.fillText("Inspektur : "+(P.nama||"-")+" (NIK "+(P.nik||"-")+")",M+420,y);y+=LH+8;
@@ -2362,7 +2366,7 @@ async function inspUnduh(id,a){
   if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
   const muat=f=>new Promise(ok=>{if(!f)return ok(null);const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src="data:"+(f.mime||"image/jpeg")+";base64,"+f.b64});
   const fotos=(await Promise.all((r.fotos||[]).map(muat))).filter(Boolean),ttd=await muat(r.ttd);
-  const imgs=inspGambar(r,fotos,ttd);
+  const imgs=inspGambar(r,fotos,ttd,await logoImg());
   const us=imgs.map(d=>{const b=atob(d.split(",")[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{u,inf:jpgInfo(u)}});
   const nm="Form_Inspeksi_"+String(r.area||"inspeksi").replace(/[^A-Za-z0-9]+/g,"_")+"_"+(r.tgl||"");
   if(us.every(x=>x.inf&&(x.inf.c===1||x.inf.c===3)))simpanBlob(pdfJpeg(us.map(x=>({u:x.u,w:x.inf.w,h:x.inf.h,c:x.inf.c}))),nm+".pdf");
@@ -2371,8 +2375,8 @@ async function inspUnduh(id,a){
  }catch(e){toast("Gagal mengunduh: "+(e&&e.message||"koneksi terputus"),"err")}
  finally{a.textContent=t0;delete a.dataset.b}
 }
-function inspGambar(r,fotos,ttd){
- const W=1100,M=30,FS=15,LH=20,BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+function inspGambar(r,fotos,ttd,LOGO){
+ const LX=LOGO?210:0,W=1100,M=30,FS=15,LH=20,BLN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],HARI=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
  const tg=new Date((r.tgl||ymd(new Date()))+"T00:00:00"),tglT=HARI[tg.getDay()]+", "+tg.getDate()+" "+BLN[tg.getMonth()]+" "+tg.getFullYear();
  const fd=s=>{if(!s)return "-";const d=new Date(s+"T00:00:00");return isNaN(d)?s:d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()};
  const col=[["NO",40],["TEMUAN",270],["TINDAKAN PERBAIKAN",250],["PIC",150],["RENCANA",90],["AKTUAL",90],["STATUS",70]];
@@ -2395,8 +2399,9 @@ function inspGambar(r,fotos,ttd){
   const x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.textBaseline="top";
   let y=M-6;
   if(p===0){
-   x.fillStyle="#0B2559";x.font="bold 22px Arial";x.fillText("PT. DIZAMARTA POWERINDO",M,y);y+=30;
-   x.font="bold 19px Arial";x.fillStyle="#1747A8";x.fillText((G?"FORMULIR INSPEKSI GABUNGAN":"FORMULIR INSPEKSI")+(r.judul?" - "+String(r.judul).replace(/^\[GABUNGAN\]\s*/,""):""),M,y);y+=32;
+   if(LOGO)x.drawImage(LOGO,M,y-2,185,Math.round(185*LOGO.height/LOGO.width));
+   x.fillStyle="#0B2559";x.font="bold 22px Arial";x.fillText(LOGO?"FORMULIR INSPEKSI"+(G?" GABUNGAN":""):"PT. DIZAMATRA POWERINDO",M+LX,y+2);y+=30;
+   x.font="bold 19px Arial";x.fillStyle="#1747A8";x.fillText((LOGO?"":(G?"FORMULIR INSPEKSI GABUNGAN":"FORMULIR INSPEKSI")+(r.judul?" - ":""))+(r.judul?String(r.judul).replace(/^\[GABUNGAN\]\s*/,""):""),M+LX,y+2);y+=LOGO?36:32;
    x.font=`${FS}px Arial`;x.fillStyle="#0F1B33";
    x.fillText("Hari/Tanggal : "+tglT,M,y);x.fillText("Waktu : "+(G?fj(G.mulai)+" - "+fj(G.selesai):(r.waktu||"-")),M+420,y);y+=LH+4;
    x.fillText("Area : "+(r.area||"-"),M,y);x.fillText("Lokasi : "+(r.lokasi||"-"),M+420,y);y+=LH+4;
