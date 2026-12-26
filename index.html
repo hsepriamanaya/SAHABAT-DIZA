@@ -1640,7 +1640,7 @@ function pad(c){if(!c)return;const g=c.getContext("2d");clr();g.lineWidth=3;g.li
 
 
 /* ================= CHECKLIST INSPEKSI ONLINE ================= */
-const CL_PETA_DEF={"OFFICE":["Office","Klinik","Parkiran"],"PIT":["Pit Stop","Overburden","Top Soil","Jalan Tambang","Sump"],"DISPOSAL":["Disposal"],"ROM":["ROM / Stock Yard","Conveyor Crusher"],"JALAN HAULING":["Jalan Hauling"],"TPS LB3":["TPS LB3"],"WORKSHOP / PIT SHOP":["Plant Workshop"],"WAREHOUSE":["Gudang"],"SETLING POND":["Settling Pond (KPL)","Liming"],"MESS":["MESS"],"KANTIN":["Dapur dan Kantin"],"TANGKI TIMBUN":["Fuel Maintank","Unloading Fuel"],"CONTAINER YARD (CY)":["Container Yard"],"NURSERY":["Nursery"],"LAINNYA":["*"]};
+const CL_PETA_DEF={"OFFICE":["Office","Klinik","Parkiran"],"PIT":["Pit Stop","Overburden","Top Soil","Front Loading","Coal Getting","Jalan Tambang","Sump"],"DISPOSAL":["Disposal"],"ROM":["ROM / Stock Yard","Conveyor Crusher"],"JALAN HAULING":["Jalan Hauling"],"TPS LB3":["TPS LB3"],"WORKSHOP / PIT SHOP":["Plant Workshop"],"WAREHOUSE":["Gudang"],"SETLING POND":["Settling Pond (KPL)","Liming"],"MESS":["MESS"],"KANTIN":["Dapur dan Kantin"],"TANGKI TIMBUN":["Fuel Maintank","Unloading Fuel"],"CONTAINER YARD (CY)":["Container Yard"],"NURSERY":["Nursery"],"LAINNYA":["*"]};
 let CL={tpl:null,peta:null,nama:"",ans:{},done:false,_c:0};
 const CL_OP=[["tidak","Tidak ada"],["rusak","Rusak / Kurang"],["baik","Baik"],["na","N/A"]],CL_KODE=["AA","A","B","C"];
 async function clMuat(){
