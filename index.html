@@ -151,6 +151,14 @@ body.dlg-on{overflow:hidden}
 .sos-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:12px;font-weight:700;font-size:13.5px;padding:0 12px;transition:transform .12s,filter .15s}.sos-btn:active{transform:scale(.97)}
 .sos-wa{background:#E7F8EE;color:#0E7A3E;border:1.5px solid #9EE2BA}.sos-call{background:#FEECEA;color:#B42318;border:1.5px solid #F5B5AF}
 .cap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
+.sd-tabs{display:flex;gap:6px;margin-bottom:10px}.sd-tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font:600 13px inherit;color:var(--mut)}.sd-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.sd-cols{display:block}.sd-c{display:none}.sd-c.show{display:block}.sd-ct{display:block;font-size:13px;margin-bottom:6px;color:var(--navy)}
+.sd-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}.sd-lbl{font:600 11.5px Poppins,Arial,sans-serif;fill:var(--ink)}.sd-val{font:800 13px Poppins,Arial,sans-serif}.sd-ax{font:10px Poppins,Arial,sans-serif;fill:#667085}.sd-ax2{font:600 9.5px Poppins,Arial,sans-serif;fill:var(--ink)}
+.sd-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.sd-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin-bottom:4px}.sd-leg i,.sd-dc i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.sd-bar.sel rect:not([fill="transparent"]){filter:brightness(.92)}.sd-detail{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px}.sd-dh{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.sd-dg{display:grid;grid-template-columns:1fr;gap:6px 14px;margin-top:8px}.sd-dc span{white-space:nowrap}.sd-geser{display:block;text-align:right;margin-top:2px}.sd-dc{display:grid;grid-template-columns:auto 1fr auto auto;gap:6px;align-items:center;font-size:12.5px}.sd-dc small{color:var(--mut)}
+@media(min-width:560px){.sd-dg{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.sd-geser{display:none}.sd-tabs{display:none}.sd-cols{display:grid;grid-template-columns:1fr 1.25fr;gap:22px}.sd-c{display:block}.sd-dg{grid-template-columns:repeat(4,1fr)}}
 .sd-row{background:var(--bg);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}.sd-row.me{box-shadow:inset 0 0 0 2px var(--navy)}.sd-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:700}.sd-top small{font-weight:500;color:var(--mut,#667085)}.sd-det{display:none;margin-top:8px;grid-template-columns:1fr 1fr;gap:8px}.sd-row.open .sd-det{display:grid}.sd-det div{font-size:12px}
 .cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cap-item{background:var(--bg);border-radius:12px;padding:10px 12px}
 .cap-item-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700}
@@ -754,18 +762,46 @@ function renderCapHome(d,a,b,t,segarkan){
 
 /* Capaian SAP per departemen (Beranda): hanya pengawas terdaftar di Portal SAP; dihitung di server dari Portal SAP, di-cache 20 menit */
 const sapdCls=p=>p>=100?"grn":p>=50?"amb":"red";
+const SD_KAT=[["Inspeksi","insp","#1747A8"],["Observasi","obs","#0F9D8A"],["Safety talk","st","#F79009"],["Hazard","hz","#7A5AF8"]];
+const sdLbl=(t,n)=>{const w=String(t).split(" "),L=[];let c="";w.forEach(x=>{if((c+" "+x).trim().length>n&&c){L.push(c);c=x}else c=(c+" "+x).trim()});if(c)L.push(c);if(L.length>2){L.length=2;L[1]=L[1].slice(0,n-1)+"…"}return L};
+function sdTotalSvg(D){
+ const W=360,LW=140,RW=44,rh=42,H=D.length*rh+26,pw=W-LW-RW,x100=LW+pw;
+ const rows=D.map((x,i)=>{
+  const y=i*rh+8,w=Math.max(2,Math.min(x.total,100)/100*pw),c=sapdCls(x.total),lb=sdLbl(x.dept,20);
+  return `<g class=sd-bar data-i="${i}" style="cursor:pointer"><rect x=0 y=${y-4} width=${W} height=${rh-2} fill=transparent />
+  <text x=0 y=${y+(lb.length>1?9:15)} class=sd-lbl>${lb.map((l,k)=>`<tspan x=0 dy="${k?12:0}">${esc(l)}</tspan>`).join("")}</text>
+  <rect x=${LW} y=${y+3} width=${pw} height=20 rx=5 fill="#E6ECF6" /><rect x=${LW} y=${y+3} width=${w} height=20 rx=5 style="fill:var(--${c})" ${x.saya?'stroke="#0B2559" stroke-width="2.5"':""}/>
+  <text x=${LW+pw+6} y=${y+18} class=sd-val style="fill:var(--${c})">${x.total}%</text></g>`}).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" class=sd-svg role=img aria-label="Capaian SAP total per departemen">${rows}<line x1=${x100} x2=${x100} y1=0 y2=${H-18} stroke="#667085" stroke-dasharray="4 3" stroke-width=1 /><text x=${x100} y=${H-5} text-anchor=end class=sd-ax>target 100%</text></svg>`;
+}
+function sdKatSvg(D){
+ const gw=64,W=Math.max(360,D.length*gw+34),H=250,T=14,B=52,L=30,ph=H-T-B,bw=13,gap=2;
+ const grid=[0,25,50,75,100].map(v=>{const y=T+ph-v/100*ph;return `<line x1=${L} x2=${W-6} y1=${y} y2=${y} stroke="${v==100?"#667085":"#E6ECF6"}" ${v==100?'stroke-dasharray="4 3"':""} /><text x=${L-4} y=${y+3} text-anchor=end class=sd-ax>${v}</text>`}).join("");
+ const g=D.map((x,i)=>{
+  const cx=L+8+i*gw,bars=SD_KAT.map((k,j)=>{const q=(x.cat||{})[k[1]]||{},p=Math.min(q.pct==null?0:q.pct,100),h=p/100*ph;return `<rect x=${cx+j*(bw+gap)} y=${T+ph-h} width=${bw} height=${Math.max(h,1)} rx=2 fill="${k[2]}" ${q.pct==null?'opacity=".25"':""}/>`}).join("");
+  const lb=sdLbl(x.dept,10);
+  return `<g class=sd-bar data-i="${i}" style="cursor:pointer"><rect x=${cx-4} y=${T} width=${gw-6} height=${ph+B-6} fill=transparent />${bars}<text class=sd-ax2 ${x.saya?'style="font-weight:800;fill:#0B2559"':""}>${lb.map((l,k)=>`<tspan x=${cx+27} y=${T+ph+14+k*11} text-anchor=middle>${esc(l)}</tspan>`).join("")}</text></g>`}).join("");
+ return `<div class=sd-scroll><svg viewBox="0 0 ${W} ${H}" style="min-width:${W>360?W:0}px;width:100%" class=sd-svg role=img aria-label="Capaian SAP per kategori">${grid}${g}</svg></div>${D.length>4?`<small class=sd-geser>Geser ke samping untuk melihat departemen lainnya →</small>`:""}`;
+}
+function sdDetail(x){
+ if(!x)return"";
+ const det=SD_KAT.map(k=>{const q=x.cat[k[1]]||{},p=q.pct==null?null:q.pct,c=p==null?"amb":sapdCls(p);return `<div class=sd-dc><i style="background:${k[2]}"></i><span>${k[0]}</span><b style="color:var(--${c})">${p==null?"-":p+"%"}</b><small>${q.act||0}/${q.goal||0}</small></div>`}).join("");
+ return `<div class=sd-dh><b>${esc(x.dept)}${x.saya?" · departemen Anda":""}</b><span style="color:var(--${sapdCls(x.total)});font-weight:800">${x.total}%</span></div><small>${x.n} pengawas Portal SAP · ${x.penuh} sudah mencapai 100%</small><div class=sd-dg>${det}</div>`;
+}
 function sapdRender(d,t,segarkan){
  const el=$("#sapd-home");if(!el)return;
- const BL=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],tg=new Date((d.a||ymd(new Date()))+"T00:00:00");
- const rows=(d.data||[]).map((x,i)=>{
-  const c=sapdCls(x.total),det=[["Inspeksi","insp"],["Observasi","obs"],["Safety talk","st"],["Hazard report","hz"]].map(([l,k])=>{const q=x.cat[k]||{},p=q.pct==null?null:q.pct,cc=p==null?"amb":sapdCls(p);return `<div><b>${l}</b> <span style="color:var(--${cc})">${p==null?"-":p+"%"}</span><div class=pb><i style="width:${Math.min(p||0,100)}%;background:var(--${cc})"></i></div><small>${q.act||0} / ${q.goal||0} laporan</small></div>`}).join("");
-  return `<div class="sd-row${x.saya?" me":""}" onclick="this.classList.toggle('open')"><div class=sd-top><span>${i+1}. ${esc(x.dept)}${x.saya?" · departemen Anda":""}</span><span style="color:var(--${c})">${x.total}%</span></div><div class=pb><i style="width:${Math.min(x.total,100)}%;background:var(--${c})"></i></div><small>${x.n} pengawas · ${x.penuh} sudah 100% · ketuk untuk rincian</small><div class=sd-det>${det}</div></div>`}).join("");
- const r=d.ringkas||{};
+ const BL=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"],tg=new Date((d.a||ymd(new Date()))+"T00:00:00"),D=d.data||[],r=d.ringkas||{};
+ const tab=el.dataset.tab||"total";
  el.innerHTML=`<h3 class=sec>Capaian SAP per departemen</h3><div class=fcard>
   <small style="display:block;margin-bottom:10px">${BL[tg.getMonth()]} ${tg.getFullYear()} · hanya pengawas yang terdaftar di Portal SAP${r.dibaca?` (${r.dibaca} pengawas terbaca)`:""}</small>
-  ${rows||`<p class=note>Belum ada data capaian pengawas pada periode ini.</p>`}
-  <small style="display:flex;align-items:center;gap:6px;margin-top:6px">${segarkan?`<span class="spin" style="width:12px;height:12px"></span><span>Memperbarui data terbaru...</span>`:`<span>Diperbarui ${Math.max(0,Math.round((Date.now()-t)/6e4))} menit lalu · <a class=lnk style="margin:0" onclick="sapdHome(1)">Segarkan</a></span>`}</small></div>`;
+  ${D.length?`<div class=sd-tabs><button class="${tab=="total"?"on":""}" onclick="sdTab('total')">Total</button><button class="${tab=="kat"?"on":""}" onclick="sdTab('kat')">Per kategori</button></div>
+  <div class=sd-cols><div class="sd-c sd-c1${tab=="total"?" show":""}"><b class=sd-ct>Total per departemen</b>${sdTotalSvg(D)}</div>
+  <div class="sd-c sd-c2${tab=="kat"?" show":""}"><b class=sd-ct>Per kategori SAP</b><div class=sd-leg>${SD_KAT.map(k=>`<span><i style="background:${k[2]}"></i>${k[0]}</span>`).join("")}</div>${sdKatSvg(D)}</div></div>
+  <div class=sd-detail id=sd-detail>${sdDetail(D.find(x=>x.saya)||D[0])}</div><small style="display:block;margin-top:2px">Ketuk batang atau departemen untuk melihat rinciannya.</small>`:`<p class=note>Belum ada data capaian pengawas pada periode ini.</p>`}
+  <small style="display:flex;align-items:center;gap:6px;margin-top:8px">${segarkan?`<span class="spin" style="width:12px;height:12px"></span><span>Memperbarui data terbaru...</span>`:`<span>Diperbarui ${Math.max(0,Math.round((Date.now()-t)/6e4))} menit lalu · <a class=lnk style="margin:0" onclick="sapdHome(1)">Segarkan</a></span>`}</small></div>`;
+ el.querySelectorAll(".sd-bar").forEach(g=>g.addEventListener("click",()=>{const x=D[+g.dataset.i];$("#sd-detail").innerHTML=sdDetail(x);el.querySelectorAll(".sd-bar").forEach(q=>q.classList.toggle("sel",q.dataset.i===g.dataset.i))}));
 }
+function sdTab(t){const el=$("#sapd-home");if(!el)return;el.dataset.tab=t;const C=S.sapdCur;if(C&&C.d)sapdRender(C.d,C.t,false)}
 async function sapdHome(paksa,coba){
  if(!$("#sapd-home"))return;
  const {a,b}=curMonthRange(),k=a+"|"+b,C=S.sapdCur,ada=C&&C.k==k&&C.d;
