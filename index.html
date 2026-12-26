@@ -488,7 +488,7 @@ const skelStat=()=>`<div class="st-agrid">${Array.from({length:2},()=>`<div clas
 async function post(b,opts={}){
  if(!opts.quiet)progStart();
  const ctl=typeof AbortController!=="undefined"?new AbortController():null,tm=ctl?setTimeout(()=>ctl.abort(),opts.timeout||90000):0;
- const tulis=/^(sahabatForm|sahabatClosing|sahabatBanding|sahabatApprovalPutus|sahabatPicaUpdate|sahabatEvt)/.test(b.action||""),idem=b.action==="sahabatForm";
+ const tulis=/^(sahabatForm|sahabatClosing|sahabatBanding|sahabatApprovalPutus|sahabatPicaUpdate|sahabatTiUpdate|sahabatEvt)/.test(b.action||""),idem=b.action==="sahabatForm";
  try{
   for(let n=0;;n++){
    let r=null,galatJson=false;
@@ -534,7 +534,7 @@ function shell(judul,isi,aktif,balik){
  const P=S.profil||{},c=(S.masters||{}).cfg||{},f=/^https:/.test(c.FOLLOWUP_URL||"")?c.FOLLOWUP_URL:TRACKER;
  const curBadge=$(".tb:not(.tb2):not(.kb)")?.textContent||"",curBadge2=$(".tb2")?.textContent||"",curKb=$(".kb")?.textContent||"";
  const G=[
-  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["scan","Scan QR","bukaScan()"],["inbox","Temuan departemen","temuan()"],["list","Aktivitas saya","aktivitas()"],["check","Approval saya","approvalSaya()"],["clip","Monitoring PICA","picaMon()"],["bar","Statistik","statistik()"],...((HSE()||DEV())?[["eye","Kualitas laporan","kualitas()"]]:[]),...(HSE()?[]:[["chart","Capaian SAP saya","capaian()"]])]],
+  ["Menu Utama",[["home","Beranda","menu()"],["qr","Kegiatan QR","kegiatan()"],["scan","Scan QR","bukaScan()"],["inbox","Temuan departemen","temuan()"],["list","Aktivitas saya","aktivitas()"],["check","Approval saya","approvalSaya()"],["clip","Monitoring PICA","picaMon()"],["alert","Temuan inspeksi","tiMon()"],["bar","Statistik","statistik()"],...((HSE()||DEV())?[["eye","Kualitas laporan","kualitas()"]]:[]),...(HSE()?[]:[["chart","Capaian SAP saya","capaian()"]])]],
   ...(DEV()?[["Administrasi Sistem",[["dev","Mode Developer","bukaDev()"]]]]:[]),
   ["Lainnya",[["link","Follow up","",f],["mail","Email notifikasi","emailForm()"]]]
  ];
@@ -832,6 +832,7 @@ function lainnya(){
  <h3 class=sec style="margin-top:14px">Perlu tindakan</h3><div class="tiles cp">
  ${I("check","Approval saya",n>0?n+" closing menunggu":"Closing temuan Anda",'onclick="approvalSaya()"',1)}
  ${I("clip","Monitoring PICA","Tindak lanjut temuan",'onclick="picaMon()"')}
+ ${I("alert","Temuan inspeksi","Temuan inspeksi mandiri",'onclick="tiMon()"')}
  </div>
  <h3 class=sec>Kegiatan & laporan</h3><div class="tiles cp">
  ${I("list","Aktivitas saya","Laporan yang sudah Anda kirim",'onclick="aktivitas()"')}
@@ -934,7 +935,7 @@ function akRender(){
  const risk=r=>/high/i.test(r)?"h":/med/i.test(r)?"m":"l";
  const fmt=t=>{const m=String(t||"").match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}-${m[2]}-${m[1]}`:esc(t||"")};
  const pend=q.map(x=>`<div class="ak-i wait"><b>${esc((x.f&&(x.f.bahaya||x.f.judul||x.f.materi||x.f.deskripsi))||AK_T[AK_TAB])}</b><small>${fmt(x.f&&x.f.tanggal)} · ${esc((x.f&&x.f.area)||"")}</small><em class=ak-st>Menunggu terkirim</em></div>`).join("");
- const list=(AK_DATA.data[AK_TAB]||[]).map(x=>`<div class="ak-i"><div class=ak-h><b>${esc(x.judul||"-")}</b>${x.status?`<em class="ak-st s-${/closed/i.test(x.status)?"c":"o"}">${esc(x.status)}</em>`:""}</div><small>${fmt(x.tgl)} · ${esc(x.sub)}</small>${x.info?`<small>${esc(x.info)}</small>`:""}${x.nilai?`<small style="display:block;margin-top:4px"><b style="display:inline;color:${x.nilai==="VALID"?"#067647":x.nilai==="PERLU"?"#B26A00":"#B42318"}">Penilaian HSE: ${esc(KQ_N[x.nilai]||x.nilai)}</b>${x.catatanHse?" · "+esc(x.catatanHse):""}</small>`:""}${x.risiko?`<span class="r r${risk(x.risiko)}" style="margin-top:6px;display:inline-block">${esc(x.risiko)}</span>`:""}<small class=ak-id>ID ${esc(x.id)}</small></div>`).join("");
+ const list=(AK_DATA.data[AK_TAB]||[]).map(x=>`<div class="ak-i"><div class=ak-h><b>${esc(x.judul||"-")}</b>${x.status?`<em class="ak-st s-${/closed/i.test(x.status)?"c":"o"}">${esc(x.status)}</em>`:""}</div><small>${fmt(x.tgl)} · ${esc(x.sub)}</small>${x.info?`<small>${esc(x.info)}</small>`:""}${x.cl?`<a class=lnk style="margin:6px 0 0;display:inline-block" onclick="clUnduh('${esc(x.id)}',this)">Unduh bukti checklist (PDF)</a>`:""}${x.nilai?`<small style="display:block;margin-top:4px"><b style="display:inline;color:${x.nilai==="VALID"?"#067647":x.nilai==="PERLU"?"#B26A00":"#B42318"}">Penilaian HSE: ${esc(KQ_N[x.nilai]||x.nilai)}</b>${x.catatanHse?" · "+esc(x.catatanHse):""}</small>`:""}${x.risiko?`<span class="r r${risk(x.risiko)}" style="margin-top:6px;display:inline-block">${esc(x.risiko)}</span>`:""}<small class=ak-id>ID ${esc(x.id)}</small></div>`).join("");
  b.innerHTML=`<div class="seg aks" style="margin-bottom:12px">${tabs}</div>${pend}${list||(pend?"":`<p class=note>Belum ada ${AK_T[AK_TAB].toLowerCase()} yang Anda laporkan.</p>`)}${(T[AK_TAB]||0)>60?`<p class=note>Menampilkan 60 laporan terbaru.</p>`:""}<p class=note style="margin-top:14px"><a class=lnk onclick="AK_DATA=null;aktivitas()">Segarkan</a></p>`;
 }
 function detail(i){const t=(S.ts||[])[i];if(!t)return temuan();const w=/approval/i.test(t.status),P=S.profil,R=(a,b)=>b?`<div><small>${a}</small><div>${esc(b)}</div></div>`:"";
@@ -1766,7 +1767,7 @@ function clTemuan(t){
    if(!m){if($("#tm").children.length>=15)return;tmb(false);m=$("#tm").lastElementChild}
    n++;
   }
-  m.dataset.cl=key(i);m.querySelector(".d").value=txt;
+  m.dataset.cl=key(i);m.dataset.kode=a.k||"";m.querySelector(".d").value=txt;
  });
  clNomor();return n;
 }
@@ -1880,7 +1881,7 @@ async function kirimF(e,n){S.kgt=0;
   }
   const fotoc=await fl("fotoc","Memproses foto closing...",50,65);
   getEffectiveFields(n).forEach(x=>{const t=x.t||"text",el=$("#f_"+x.k);
-   if(t=="temuan")f.temuan=[...document.querySelectorAll(".tm")].map(m=>({d:m.querySelector(".d").value,t:m.querySelector(".t").value,p:m.querySelector(".p").value,dp:m.querySelector(".dp").value,s:m.querySelector(".s2").value}));
+   if(t=="temuan")f.temuan=[...document.querySelectorAll(".tm")].map(m=>({d:m.querySelector(".d").value,t:m.querySelector(".t").value,p:m.querySelector(".p").value,dp:m.querySelector(".dp").value,s:m.querySelector(".s2").value,k:m.dataset.kode||""}));
    else if(t=="chk"){f.sub=[...document.querySelectorAll("[data-k=sub] input:checked")].map(c=>c.value);const o=$("#f_oth")?.value.trim();if(o)f.sub.push(o)}
    else if(x.custom&&el&&!el.disabled){f._custom[x.l]=el.value}
    else if(!["file","ttd","risk"].includes(t)&&el&&!el.disabled)f[x.k]=el.value});
@@ -2008,19 +2009,21 @@ function aprAlert(n){
 }
 function kgAlert(){
  const el=$("#kg-alert");if(!el)return;const L=S.kg||[],O=S.kgo||[],PC=S.kgp||{n:0,telat:0,me:0,meTelat:0};
+ const TI=S.kgti||{n:0,telat:0};
+ const tiA=TI.n?`<a class="apr-alert kg" onclick="tiMon()" style="margin-top:8px"><span class=ti style="background:#fff;color:#B42318">${ic("alert")}</span><div><b>${TI.n} temuan inspeksi Anda belum ditutup${TI.telat?` (${TI.telat} terlambat)`:""}</b><small>Anda yang menginspeksi, jadi Anda yang menutup temuan setelah diperbaiki. Ketuk untuk membuka daftar.</small></div></a>`:"";
  const pcA=(PC.me||PC.n)?`<a class="apr-alert kg" onclick="picaMon()" style="margin-top:8px"><span class=ti style="background:#fff;color:#B42318">${ic("clip")}</span><div>${PC.me?`<b>${PC.me} temuan inspeksi gabungan atas nama Anda${PC.meTelat?` (${PC.meTelat} terlambat)`:""}</b><small>Anda tercatat sebagai PIC. Ketuk untuk membuka Monitoring PICA.</small>`:""}${PC.n>PC.me||(!PC.me&&PC.n)?`<b${PC.me?` style="font-weight:600;font-size:13px;margin-top:6px;display:block"`:""}>${PC.n} temuan ${HSE()?"terlambat ":"departemen "}inspeksi gabungan${PC.telat?` (${PC.telat} terlambat)`:""}</b>${PC.me?"":"<small>Menunggu tindak lanjut. Ketuk untuk membuka Monitoring PICA.</small>"}`:""}</div></a>`:"";
  const ob=O.length?`<a class="apr-alert kg" onclick="obsForm(${esc(JSON.stringify(O[0]))})" style="margin-top:8px"><span class=ti style="background:#fff;color:#1D4ED8">${ic("eye")}</span><div><b>${O.length} observasi belum diisi</b><small>${esc(O[0].judul)} · ${esc(O[0].mulai.slice(5,10).split("-").reverse().join("/"))}. Ketuk untuk mengisi laporan observasi Anda.${O[0].batas?` Batas isi: ${esc(O[0].batas.slice(8,10)+"/"+O[0].batas.slice(5,7)+" "+O[0].batas.slice(11))}.`:""}</small>${O.length>1?`<small>dan ${O.length-1} lainnya</small>`:""}</div></a>`:"";
- if(!L.length){el.innerHTML=ob+pcA;return}
+ if(!L.length){el.innerHTML=ob+pcA+tiA;return}
  const w=x=>x.mulai.slice(5,10).split("-").reverse().join("/")+" "+x.mulai.slice(11,16);
  const baris=L.slice(0,3).map(x=>`<small style="display:block">${x.tipe==="st"?"Safety talk":"Inspeksi gabungan"} · ${esc(x.judul)} · ${w(x)}${x.status==="Berlangsung"?" · <b>sedang berlangsung</b>":""}</small>`).join("");
- el.innerHTML=`<a class="apr-alert kg" onclick="kgBuka()"><span class=ti style="background:#fff;color:#0B6B5F">${ic("qr")}</span><div><b>${L.length} kegiatan QR${L.some(x=>x.status==="Berlangsung")?" berlangsung":" terjadwal"}</b>${baris}${L.length>3?`<small>dan ${L.length-3} lainnya</small>`:""}</div></a>`+ob+pcA;
+ el.innerHTML=`<a class="apr-alert kg" onclick="kgBuka()"><span class=ti style="background:#fff;color:#0B6B5F">${ic("qr")}</span><div><b>${L.length} kegiatan QR${L.some(x=>x.status==="Berlangsung")?" berlangsung":" terjadwal"}</b>${baris}${L.length>3?`<small>dan ${L.length-3} lainnya</small>`:""}</div></a>`+ob+pcA+tiA;
 }
 function kgBuka(){const L=S.kg||[],t=new Set(L.map(x=>x.tipe));if(t.size===1)(L[0].tipe==="st"?stQr:gabungan)();else kegiatan()}
 async function kgPoll(force){
  if(!force&&Date.now()-(S.kgt||0)<15e3){kgAlert();return}
  try{
   const r=await post({action:"sahabatKegiatanAktif",token:S.token},{quiet:true});
-  if(r.success){S.kg=r.data||[];S.kgo=r.obs||[];S.kgp=r.pica||{n:0,telat:0};S.kgt=Date.now();save();kgAlert()}
+  if(r.success){S.kg=r.data||[];S.kgo=r.obs||[];S.kgp=r.pica||{n:0,telat:0};S.kgti=r.ti||{n:0,telat:0};S.kgt=Date.now();save();kgAlert()}
  }catch(e){kgAlert()}
 }
 function dvAlert(){
@@ -2233,6 +2236,123 @@ async function picaExport(){
   a.download="Monitoring_PICA_"+ymd(new Date())+".xlsx";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   await procDone("Excel berhasil dibuat",L.length+" temuan diekspor");
  }catch(e){procHide();toast("Gagal membuat Excel: "+e.message,"err")}
+}
+
+// ==================== TEMUAN INSPEKSI MANDIRI (ditutup oleh pengawas yang menginspeksi) ====================
+let TI=[],TI_HSE=false;
+async function tiMon(){
+ shell("Temuan inspeksi",`<div id=m0><div class="skel" style="height:96px;width:100%;margin-bottom:10px"></div>${skelList(4)}</div>`,"Temuan inspeksi","menu()");
+ try{
+  const r=await post({action:"sahabatTiList",token:S.token});
+  if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
+  TI=r.data||[];TI_HSE=!!r.hse;
+  shell("Temuan inspeksi",`<p class=note style="margin-top:0">${TI_HSE?"Menampilkan seluruh temuan inspeksi mandiri.":"Temuan dari inspeksi Anda, dan temuan yang ditujukan ke departemen / PIC Anda ("+esc(r.deptSaya||"-")+"). Hanya pengawas yang menginspeksi yang dapat menutup temuannya."}</p>
+<div id=ti-sum></div>
+<div class=ev-fbox><div class=ev-fgrid><input id=ti-q class=w placeholder="Cari temuan, PIC, atau lokasi..." oninput="tiRender()"><select id=ti-st onchange="tiRender()"><option value="_buka">Belum Closed</option><option value="">Semua status</option><option value="_telat">Terlambat</option><option>Open</option><option>Progress</option><option>Closed</option></select>${TI_HSE?"":`<select id=ti-pr onchange="tiRender()"><option value="">Semua yang terkait</option><option value="saya">Inspeksi saya</option><option value="dept">Untuk departemen saya</option></select>`}</div>
+<div class=ev-fbar><span id=ti-count></span><a class=lnk style="margin:0" onclick="tiMon()">Segarkan</a></div></div>
+<div id=ti-list></div>`,"Temuan inspeksi","menu()");
+  tiRender();
+ }catch(e){const m=$("#m0");if(m)m.innerHTML=`<p class=note>Gagal memuat: ${esc(e.message)}</p>`}
+}
+function tiFiltered(){
+ const q=($("#ti-q")?.value||"").trim().toLowerCase(),st=$("#ti-st")?.value??"_buka",pr=$("#ti-pr")?.value||"";
+ return TI.filter(x=>{
+  if(q&&!(x.d+" "+x.t+" "+x.p+" "+x.dp+" "+x.lokasi+" "+x.area+" "+x.nama).toLowerCase().includes(q))return false;
+  if(st==="_buka"&&x.s==="Closed")return false;
+  if(st==="_telat"&&!x.telat)return false;
+  if(st&&st[0]!=="_"&&x.s!==st)return false;
+  if(pr==="saya"&&!x.saya)return false;
+  if(pr==="dept"&&!(x.dept&&!x.saya))return false;
+  return true;
+ });
+}
+function tiRender(){
+ const L=tiFiltered(),all=pr=>TI.filter(pr),n=s=>L.filter(x=>x.s===s).length,tl=L.filter(x=>x.telat).length,pct=L.length?Math.round(n("Closed")*100/L.length):0;
+ const sum=$("#ti-sum");if(sum)sum.innerHTML=`<div class=fcard style="margin-top:12px"><div class=cap-head><div><small>Tingkat penyelesaian</small><div class=big>${pct}%</div></div><small>${n("Closed")} dari ${L.length} temuan sudah Closed</small></div><div class=pb><i style="width:${pct}%;background:var(--grn)"></i></div><div class=st-tiles><div class=st-tile><b>${L.length}</b><span>Total</span></div><div class=st-tile><b>${n("Open")+n("Progress")}</b><span>Belum Closed</span></div><div class=st-tile><b style="color:${tl?"#B42318":"inherit"}">${tl}</b><span>Terlambat</span></div></div></div>`;
+ const cnt=$("#ti-count");if(cnt)cnt.innerHTML=`Menampilkan <b>${L.length}</b> dari ${TI.length} temuan`;
+ const box=$("#ti-list");if(!box)return;
+ const KB={AA:"#7F1D1D",A:"#B42318",B:"#B26A00",C:"#8A6D00"};
+ const kartu=x=>{
+  const i=TI.indexOf(x),T=fmtTglIndo,bisa=x.bisa&&(x.s!=="Closed"||TI_HSE);
+  const th=(u,c)=>`<a class=pk-th href="${esc(u)}" data-cap="${c}"><img src="${esc(u)}" alt="${c}" loading=lazy><span>Ketuk untuk perbesar</span></a>`;
+  return `<div class="cd pk ${x.telat?"h":x.s=="Progress"?"b":x.s=="Open"?"m":""}" id=ti-${i} style="margin-bottom:10px">
+  <div class=pk-h><span class="ev-pill ${PICA_PILL[x.s]||""}">${esc(x.s==="Progress"?"In Progress":x.s)}</span>${x.kode?`<span class=ev-pill style="background:${KB[x.kode]};color:#fff">Kode ${esc(x.kode)}</span>`:""}${x.telat?`<span class="ev-pill ev-p-Dibatalkan">Terlambat ${x.telat} hari</span>`:""}<span class=ev>${esc(x.area)} · ${esc(x.tgl?T(x.tgl):"")}</span></div>
+  <div class=pk-t>${esc(x.d)}</div>
+  <div class=pk-ac><small>Tindakan perbaikan</small>${esc(x.t||"-")}</div>
+  <div class=kv><div><small>PIC</small><span>${esc(x.p||"-")}</span></div><div><small>Departemen PIC</small><span>${esc(x.dp||"-")}</span></div><div><small>Inspektur</small><span>${esc(x.nama||"-")}${x.saya?" (Anda)":""}</span></div><div><small>Lokasi</small><span>${esc(x.lokasi||"-")}</span></div><div><small>Target selesai</small><span class="${x.telat?"tl":""}">${esc(x.tr?T(x.tr):"-")}</span></div><div><small>Aktual selesai</small><span>${esc(x.ta?T(x.ta):"-")}</span></div></div>
+  ${x.tu&&x.cat?`<div class=pk-au><small>Catatan terakhir</small><p style="margin:2px 0 0;font-size:13px">${esc(x.cat)} <small>(${esc(x.tu)} · ${esc(x.oleh)})</small></p></div>`:""}
+  <div class=pk-ph2><figure><figcaption>Foto dokumentasi inspeksi</figcaption>${x.foto?th(x.foto,"Foto dokumentasi inspeksi"):`<div class=pk-em>Tidak ada foto</div>`}</figure><figure><figcaption>Bukti perbaikan (closing)</figcaption>${x.fc?th(x.fc,"Bukti perbaikan"):`<div class=pk-em ${bisa?`onclick="tiEdit(${i})"`:""}>${bisa?"+ Unggah bukti":"Belum ada bukti"}</div>`}</figure></div>
+  ${bisa?`<button type=button class="go pk-full" onclick="tiEdit(${i})">${x.s==="Closed"?"Ubah status (HSE)":"Update / tutup temuan"}</button>`:(x.s!=="Closed"?`<p class=note style="margin:8px 0 0">Hanya ${esc(x.nama||"pengawas yang menginspeksi")} yang dapat menutup temuan ini.</p>`:"")}
+  <div id=ti-f-${i}></div></div>`};
+ box.innerHTML=L.length?L.map(kartu).join(""):"<p class=note style=margin-top:14px>Tidak ada temuan sesuai filter.</p>";
+}
+function tiEdit(i){
+ const x=TI[i],b=$("#ti-f-"+i);if(!x||!b)return;
+ if(b.innerHTML){b.innerHTML="";return}
+ b.innerHTML=`<form class=tm style="margin-top:8px" onsubmit="tiSimpan(event,${i})">
+ <label>Status<select id=tf-s-${i} required>${["Open","Progress","Closed"].map(s=>`<option${s===x.s?" selected":""}>${s}</option>`).join("")}</select></label>
+ <label>Catatan perbaikan<textarea id=tf-c-${i} placeholder="Apa yang sudah diperbaiki / diverifikasi?">${esc(x.cat||"")}</textarea></label>
+ <label>Foto bukti perbaikan (wajib bila Closed)<input type=file id=tf-f-${i} accept="image/*"></label>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="go sm-btn">Simpan</button><button type=button class="ghost sm-btn" onclick="document.getElementById('ti-f-${i}').innerHTML=''">Batal</button></div></form>`;
+}
+async function tiSimpan(e,i){
+ e.preventDefault();const x=TI[i],s=$("#tf-s-"+i).value,f=$("#tf-f-"+i).files[0];
+ if(s==="Closed"&&!f)return toast("Foto bukti perbaikan wajib untuk status Closed","warn");
+ const card=$("#ti-"+i),done=busy(card,"Menyimpan...");
+ try{
+  const foto=f?await kompresFile(f):"";
+  const r=await post({action:"sahabatTiUpdate",token:S.token,id:x.id,no:x.no,status:s,catatan:$("#tf-c-"+i).value,foto});
+  if(r.auth===false)return login();
+  if(!r.success){done();toast(r.message||"Gagal menyimpan","err");return}
+  TI[i]=r.item;toast(r.message,"ok");S.kgt=0;tiRender();
+ }catch(err){done();toast("Gagal: "+err.message,"err")}
+}
+
+// ---- unduh bukti checklist inspeksi (PDF disusun di aplikasi dari gambar checklist) ----
+function jpgInfo(u){
+ if(u[0]!==0xFF||u[1]!==0xD8)return null;
+ let i=2;
+ while(i+9<u.length){
+  if(u[i]!==0xFF){i++;continue}
+  const m=u[i+1];
+  if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC)return{h:(u[i+5]<<8)|u[i+6],w:(u[i+7]<<8)|u[i+8],c:u[i+9]};
+  i+=2+((u[i+2]<<8)|u[i+3]);
+ }
+ return null;
+}
+function pdfJpeg(imgs){
+ const enc=new TextEncoder(),ch=[],off=[];let pos=0;
+ const w=x=>{const u=typeof x==="string"?enc.encode(x):x;ch.push(u);pos+=u.length};
+ const n=imgs.length;
+ w("%PDF-1.4\n");
+ off[1]=pos;w("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+ off[2]=pos;w(`2 0 obj\n<< /Type /Pages /Kids [${imgs.map((_,k)=>(3+3*k)+" 0 R").join(" ")}] /Count ${n} >>\nendobj\n`);
+ imgs.forEach((im,k)=>{
+  const pg=3+3*k,xi=pg+1,ct=pg+2,PW=595,PH=Math.round(PW*im.h/im.w*100)/100;
+  off[pg]=pos;w(`${pg} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im${k} ${xi} 0 R >> >> /Contents ${ct} 0 R >>\nendobj\n`);
+  off[xi]=pos;w(`${xi} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${im.w} /Height ${im.h} /ColorSpace /${im.c===1?"DeviceGray":"DeviceRGB"} /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.u.length} >>\nstream\n`);w(im.u);w("\nendstream\nendobj\n");
+  const cs=`q ${PW} 0 0 ${PH} 0 0 cm /Im${k} Do Q`;
+  off[ct]=pos;w(`${ct} 0 obj\n<< /Length ${cs.length} >>\nstream\n${cs}\nendstream\nendobj\n`);
+ });
+ const total=3+3*n,xr=pos;
+ let t=`xref\n0 ${total}\n0000000000 65535 f \n`;
+ for(let i=1;i<total;i++)t+=String(off[i]).padStart(10,"0")+" 00000 n \n";
+ w(t+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);
+ return new Blob(ch,{type:"application/pdf"});
+}
+function simpanBlob(blob,nama){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nama;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
+async function clUnduh(id,a){
+ if(a.dataset.b)return;a.dataset.b=1;const t0=a.textContent;a.textContent="Menyiapkan berkas...";
+ try{
+  const r=await post({action:"sahabatChecklistUnduh",token:S.token,id});
+  if(r.auth===false)return login();if(!r.success)throw new Error(r.message||"gagal");
+  const us=r.files.map(f=>{const b=atob(f.b64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return{u,mime:f.mime,inf:jpgInfo(u)}});
+  const nm="Checklist_"+String(r.area||"inspeksi").replace(/[^A-Za-z0-9]+/g,"_")+"_"+(r.tgl||"");
+  if(us.every(x=>x.inf&&(x.inf.c===1||x.inf.c===3)))simpanBlob(pdfJpeg(us.map(x=>({u:x.u,w:x.inf.w,h:x.inf.h,c:x.inf.c}))),nm+".pdf");
+  else us.forEach((x,i)=>simpanBlob(new Blob([x.u],{type:x.mime}),nm+"_"+(i+1)+".jpg"));
+  toast("Bukti checklist diunduh","ok");
+ }catch(e){toast("Gagal mengunduh: "+(e&&e.message||"koneksi terputus"),"err")}
+ finally{a.textContent=t0;delete a.dataset.b}
 }
 
 // ==================== MODE DEVELOPER (KHUSUS NIK 002.24.01287) ====================
